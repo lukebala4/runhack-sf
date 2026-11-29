@@ -262,7 +262,7 @@ html:not(.js) .cover .line{top:var(--bar)}
 .lane-2{top:48.8%;height:34.4%}
 .lane-3{top:84.8%;height:15.2%}
 
-.distance{height:clamp(520px,60vw,calc(100svh - var(--bar)))}
+.distance{height:max(520px,calc(100svh - var(--bar)))}
 .distance .lane-1{justify-content:space-between;gap:var(--gap)}
 .distance .lane-1 .h{font-size:var(--d1)}
 .distance .lane-1 .sub{font-size:var(--lead);padding-top:1.5em;text-align:right}
@@ -271,7 +271,6 @@ html:not(.js) .cover .line{top:var(--bar)}
 .strip img{height:100%;width:auto;aspect-ratio:var(--ar,1.5);object-fit:cover;object-position:var(--pos,50% 50%);flex:none;max-width:none}
 .distance .lane-3 .h{font-size:var(--d3)}
 @media (max-width:760px){
-  .distance{height:max(540px,140vw)}
   .distance .lane-1{flex-direction:column;align-items:flex-start;justify-content:center;gap:.5em}
   .distance .lane-1 .sub{padding-top:0;text-align:left}
   .strip .wide-only{display:none}
@@ -361,10 +360,11 @@ html:not(.js) .cover .line{top:var(--bar)}
       photograph and its film. (What used to be a wipe across the screen is now the page itself.)
    2. Opening. The London film opens out of the runner's window above it; Barcelona's photograph opens from a lane.
    3. Lanes. Whatever is in a lane runs sideways with the scroll: the strip of photographs from London to
-      Barcelona, and the hedgehog on the empty track. On a wide screen photographs also travel a little inside
+      Barcelona (the board holds still until they have all gone by), and the hedgehog on the empty track. On a wide screen photographs also travel a little inside
       their windows, the way the runners go.
    4. Ink. The impact figures fill with ink as they come up the screen, the way the wordmark does on arrival. */
 .stack{position:relative}
+.hold{position:relative;background:var(--track)}
 .stack>.cover{position:sticky;top:0;z-index:0}
 .stack>.rule,.stack>.bfilm{z-index:1}
 .bar-line{position:absolute;left:0;top:calc(var(--bar)*-1);width:1px;height:var(--bar);pointer-events:none}
@@ -382,6 +382,13 @@ html:not(.js) .cover .line{top:var(--bar)}
     }
     /* 3. lanes */
     .strip{animation:strip linear both;animation-timeline:--lane;animation-range:cover 0% cover 100%}
+    /* The board holds while its photographs run across: the track is position: sticky inside a taller box, and the
+       strip's whole journey from London to Barcelona is mapped onto exactly the stretch for which it is held. */
+    @media (min-height:560px){
+      .hold{height:calc(250svh - var(--bar));view-timeline:--hold block;view-timeline-inset:var(--bar) 0px}
+      .hold>.distance{position:sticky;top:var(--bar)}
+      .hold .strip{animation-timeline:--hold;animation-range:contain 0% contain 100%}
+    }
     .sf{view-timeline:--track block}
     .hogx{left:0;animation:hog linear both;animation-timeline:--track;animation-range:cover 8% cover 60%}
     @media (max-width:960px){.hogx{animation-name:hog-narrow;animation-range:cover 8% cover 76%}}
