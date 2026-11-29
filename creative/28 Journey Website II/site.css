@@ -1,8 +1,8 @@
-/* Running Hackathon San Francisco: an ordinary page that scrolls.
-   Sections sit in the document one after another and the bar at the top links to them. Nothing is pinned to the
-   screen and nothing waits for the reader. One thing answers the scroll: the strip of photographs running along a
-   lane of the track, which the browser moves by itself (a CSS view timeline, transform only). Two lines hold their
-   place with position: sticky while pictures pass ("It rained," and the megaphone rider).
+/* Running Hackathon San Francisco: an ordinary page that scrolls, with a little of the old film left in it.
+   Sections sit in the document one after another and the bar at the top links to them. The reader's scroll is
+   never held and nothing waits for it. What answers the scroll is listed at the foot of this file ("how the page
+   moves"): bands rise over the cover photograph, the London film opens out of the runner's window, whatever is
+   in a lane runs sideways, and the impact figures fill with ink. All of it is CSS the browser runs by itself.
    The first half of this file is the type, the colours and the components (buttons, menu, film card, press
    clipping); the second half is the page. */
 
@@ -115,12 +115,12 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--bar);background:var(--ink)}
 @media (hover:hover) and (pointer:fine){html{scrollbar-width:none}html::-webkit-scrollbar{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{overflow-x:clip}
-main>section{position:relative}
+main section{position:relative}
 .wrap{padding-inline:var(--m)}
 .rule .wrap,.quote,.rain,.reach .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
 
 /* a photograph in a window */
-.win{margin:0;overflow:hidden;border-radius:var(--r);background:rgba(21,23,28,.12)}
+.win{margin:0;overflow:hidden;overflow:clip;border-radius:var(--r);background:rgba(21,23,28,.12)}
 .win img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
 .win picture{display:block;width:100%;height:100%}
 
@@ -158,7 +158,7 @@ main>section{position:relative}
 @media (prefers-reduced-motion:reduce){.bar,.bar-nav a::after{transition:none}}
 
 /* ---------- cover: a little shorter than the screen, so the next section shows at its foot ---------- */
-.cover{height:92svh;min-height:460px;overflow:hidden;background:var(--ink);color:#fff}
+.cover{height:92svh;min-height:460px;overflow:hidden;overflow:clip;background:var(--ink);color:#fff}
 .cover .photo{position:absolute;inset:0;display:block}
 .cover .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .cover h1{position:absolute;left:21.5%;top:calc(var(--bar)*.84);width:min(33.5%,60svh)}
@@ -167,7 +167,6 @@ main>section{position:relative}
 /* without script the bar is solid from the start, so the cover's own words step below it */
 html:not(.js) .cover h1{top:calc(var(--bar) + 14px)}
 html:not(.js) .cover .line{top:var(--bar)}
-.cover-mark{position:absolute;left:0;top:0;width:1px;height:36%;pointer-events:none}
 @media (max-width:760px){.cover .photo img{object-position:50% 50%}}
 @media (max-width:960px) and (orientation:portrait){
   .cover .line,html:not(.js) .cover .line{right:auto;left:var(--m);top:calc(var(--bar) + 6px);height:auto;font-size:clamp(1.0625rem,2.6vw,1.5rem)}
@@ -191,7 +190,7 @@ html:not(.js) .cover .line{top:var(--bar)}
 .london{background:var(--ink);color:#fff;padding:clamp(28px,4vw,64px) 0 var(--block)}
 .film{position:relative;margin:0}
 .film video{display:block;width:100%;height:100%;object-fit:cover;background:#0c0d10}
-.film-live{aspect-ratio:2.3/1;border-color:#fff}
+.film-live{aspect-ratio:2.3/1;border-color:transparent}
 .film-live .disc{width:clamp(56px,6.2vw,104px)}
 .film-live .play{left:1em;bottom:1em;font-size:clamp(.875rem,1.2vw,1.1875rem)}
 .film-pause{position:absolute;right:.9em;bottom:.9em;width:2.6em;height:2.6em;border:0;border-radius:.26em;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:.26em;padding:0;cursor:pointer;font-size:var(--barfs)}
@@ -255,7 +254,7 @@ html:not(.js) .cover .line{top:var(--bar)}
 /* ---------- the track: the empty-track photograph is the ground and its three white lines are the layout ----------
    The photograph always fills the field's height, so its lines sit at fixed fractions of that height:
    lanes run 0 to 17.2%, 18.6 to 47.3%, 48.8 to 83.2% and 84.8 to 100%. */
-.field{overflow:hidden;background:var(--track);color:var(--ink);isolation:isolate}
+.field{overflow:hidden;overflow:clip;background:var(--track);color:var(--ink);isolation:isolate}
 .field>.ground{position:absolute;z-index:-1;top:0;left:50%;height:100%;width:auto;min-width:100%;max-width:none;transform:translateX(-50%);object-fit:fill}
 .lane{position:absolute;left:var(--m);right:var(--m);display:flex;align-items:center}
 .lane-0{top:0;height:17.2%}
@@ -279,7 +278,7 @@ html:not(.js) .cover .line{top:var(--bar)}
 }
 
 /* ---------- Barcelona ---------- */
-.barcelona{height:clamp(520px,56.25vw,calc(100svh - var(--bar)));overflow:hidden;background:var(--ink);color:#fff}
+.barcelona{height:clamp(520px,56.25vw,calc(100svh - var(--bar)));overflow:hidden;overflow:clip;background:var(--ink);color:#fff}
 .barcelona .photo{position:absolute;inset:0;display:block}
 .barcelona .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
 .bcn-words{position:absolute;left:var(--m);top:9%;width:min(36vw,34rem)}
@@ -309,11 +308,9 @@ html:not(.js) .cover .line{top:var(--bar)}
 .sf .sit{height:clamp(44px,calc(var(--fh)*.289 - 9.6vw),96px)}
 .sf .filmcard{position:absolute;right:0;top:4%;height:92%}
 .hogrun{position:absolute;left:0;right:0;top:84.8%;height:15.2%;pointer-events:none}
-.hogx{position:absolute;left:0;bottom:4%;height:112%;aspect-ratio:1;animation:hogrun 13s linear -2.4s infinite}
+.hogx{position:absolute;left:46%;bottom:4%;height:112%;aspect-ratio:1}
 .hog{width:100%;height:100%}
-.js .sf.rest .hogx,.js .sf.rest .hog{animation-play-state:paused}
-@keyframes hogrun{from{transform:translateX(-30vw)}to{transform:translateX(112vw)}}
-@media (prefers-reduced-motion:reduce){.hogx{animation:none;left:46%}}
+.js .sf.rest .hog{animation-play-state:paused}
 @media (max-width:960px){
   .sf{--fh:max(calc(100svh - var(--bar)),580px)}
   .sf .gitlog{font-size:.8125rem;white-space:pre-wrap}
@@ -326,7 +323,6 @@ html:not(.js) .cover .line{top:var(--bar)}
   .sf .filmcard{left:0;right:0;top:auto;bottom:3%;height:22%;aspect-ratio:auto}
   .sf .filmcard .disc,.sf .filmcard:hover .disc,.sf .filmcard:focus-visible .disc{left:10px;top:50%;width:40px;transform:translateY(-50%)}
   .sf .filmcard .play{left:60px;bottom:auto;top:50%;transform:translateY(-50%);font-size:.875rem}
-  @keyframes hogrun{from{transform:translateX(-60vw)}to{transform:translateX(130vw)}}
 }
 
 /* ---------- the foot ---------- */
@@ -350,18 +346,60 @@ html:not(.js) .cover .line{top:var(--bar)}
   .foot-col p{padding:.7em 0}
 }
 
-/* ---------- the one thing that moves with the page (compositor only; a hand-moved row where unsupported) ---------- */
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    .strip{animation:strip linear both;animation-timeline:--lane;animation-range:cover 0% cover 100%}
-  }
-}
-@keyframes strip{from{transform:translateX(0)}to{transform:translateX(calc(100vw - 100%))}}
-@supports not (animation-timeline:view()){.distance .lane-2{overflow-x:auto;scrollbar-width:none}}
-@media (prefers-reduced-motion:reduce){.distance .lane-2{overflow-x:auto;scrollbar-width:none}}
 
 /* ---------- arriving: the cover wordmark inks in ----------
    Its fill follows the real load (the typeface, then the cover photograph). Nothing is covered and nothing is
    locked; on a fast connection it is over in about half a second. The class is set in the head before first paint. */
 .ink .cover h1 .mark{opacity:0}
 .ink .cover h1::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff calc(var(--f,0)*100%),rgba(255,255,255,.26) calc(var(--f,0)*100%));-webkit-mask:url(../../assets/catalogue/running-hackathon-wordmark.svg) 0 0/100% 100% no-repeat;mask:url(../../assets/catalogue/running-hackathon-wordmark.svg) 0 0/100% 100% no-repeat}
+
+/* ==================== how the page moves ====================
+   The page scrolls by itself; these are the few things that answer it. All of them are the browser's own
+   (position: sticky, and CSS animations on a scroll or view timeline that change transform or clip only), none is
+   script, and with reduced motion or without support the page is simply still.
+   1. Covering. The cover photograph stays where it is and the next band rises over it; the same for Barcelona's
+      photograph and its film. (What used to be a wipe across the screen is now the page itself.)
+   2. Opening. The London film opens out of the runner's window above it; Barcelona's photograph opens from a lane.
+   3. Lanes. Whatever is in a lane runs sideways with the scroll: the strip of photographs from London to
+      Barcelona, and the hedgehog on the empty track. On a wide screen photographs also travel a little inside
+      their windows, the way the runners go.
+   4. Ink. The impact figures fill with ink as they come up the screen, the way the wordmark does on arrival. */
+.stack{position:relative}
+.stack>.cover{position:sticky;top:0;z-index:0}
+.stack>.rule,.stack>.bfilm{z-index:1}
+.bar-line{position:absolute;left:0;top:calc(var(--bar)*-1);width:1px;height:var(--bar);pointer-events:none}
+@media (min-width:761px){.stack>.barcelona{position:sticky;top:var(--bar);z-index:0}}
+
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    @media (min-width:761px){
+      /* 2. opening */
+      .film-live{animation:gate linear both;animation-timeline:view();animation-range:entry 25% contain 40%}
+      .barcelona .photo{animation:lane-open linear both;animation-timeline:view();animation-range:entry 15% entry 80%}
+      /* 3. travelling inside windows */
+      .cover .photo img{animation:travel-cover linear both;animation-timeline:scroll(root);animation-range:0 100svh}
+      .win:not(.reach-photo) img{animation:travel linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    }
+    /* 3. lanes */
+    .strip{animation:strip linear both;animation-timeline:--lane;animation-range:cover 0% cover 100%}
+    .sf{view-timeline:--track block}
+    .hogx{left:0;animation:hog linear both;animation-timeline:--track;animation-range:cover 8% cover 60%}
+    @media (max-width:960px){.hogx{animation-name:hog-narrow;animation-range:cover 8% cover 76%}}
+    /* 4. ink: site.js lays a second, inked copy of the line over the pale one; its window slides in from the left
+       while the copy slides the other way by the same amount, so the words stand still and only the edge moves */
+    .fill-on{position:relative;color:rgba(21,23,28,.24);view-timeline:--fill block}
+    .fill-win{position:absolute;inset:-.22em 0;overflow:hidden;overflow:clip;pointer-events:none;-webkit-user-select:none;user-select:none;animation:fill-win linear both;animation-timeline:--fill;animation-range:cover 10% cover 38%}
+    .fill-ink{display:block;padding:.22em 0;color:var(--ink);animation:fill-ink linear both;animation-timeline:--fill;animation-range:cover 10% cover 38%}
+  }
+}
+@keyframes gate{from{clip-path:inset(0 0 0 59.5% round var(--r))}to{clip-path:inset(0 0 0 0 round var(--r))}}
+@keyframes lane-open{from{clip-path:inset(10% 0 54% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes travel-cover{from{transform:scale(1.05) translateX(1.6%)}to{transform:scale(1.05) translateX(-1.6%)}}
+@keyframes travel{from{transform:scale(1.06) translateX(2.4%)}to{transform:scale(1.06) translateX(-2.4%)}}
+@keyframes strip{from{transform:translateX(0)}to{transform:translateX(calc(100vw - 100%))}}
+@keyframes hog{from{transform:translateX(-30vw)}to{transform:translateX(52vw)}}
+@keyframes hog-narrow{from{transform:translateX(-62vw)}to{transform:translateX(52vw)}}
+@keyframes fill-win{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes fill-ink{from{transform:translateX(100%)}to{transform:none}}
+@supports not (animation-timeline:view()){.distance .lane-2{overflow-x:auto;scrollbar-width:none}}
+@media (prefers-reduced-motion:reduce){.distance .lane-2{overflow-x:auto;scrollbar-width:none}}

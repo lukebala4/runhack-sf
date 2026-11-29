@@ -60,9 +60,9 @@
   const io = 'IntersectionObserver' in window;
   const bar = document.getElementById('bar');
 
-  // the bar: clear while the top of the cover is on screen, solid after
-  const mark = document.querySelector('.cover-mark');
-  if (bar && mark && io) new IntersectionObserver(([e]) => bar.classList.toggle('solid', !e.isIntersecting)).observe(mark);
+  // the bar: clear over the cover photograph, solid from the moment the next band has risen to meet it
+  const line = document.querySelector('.bar-line');
+  if (bar && line && io) new IntersectionObserver(([e]) => bar.classList.toggle('solid', e.boundingClientRect.top <= 1), { threshold: [0, 0.5, 0.98, 1] }).observe(line);
   else if (bar) bar.classList.add('solid');
 
   // which section is under the reader's eye (a line 40% of the way down the screen)
@@ -78,7 +78,7 @@
   };
   if (io) {
     const spy = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) here(e.target.dataset.nav); }, { rootMargin: '-40% 0px -59% 0px' });
-    for (const s of document.querySelectorAll('main > section[data-nav]')) spy.observe(s);
+    for (const s of document.querySelectorAll('main section[data-nav]')) spy.observe(s);
     addEventListener('scroll', () => { settled = true; }, { passive: true, once: true });
   }
 
@@ -110,10 +110,21 @@
   if (clip && io) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { clip.classList.add('seen'); o.disconnect(); } }, { threshold: 0.6 }).observe(clip);
   else if (clip) clip.classList.add('seen');
 
-  // the hedgehog only runs while its track is on screen
+  // the hedgehog only strides while its track is on screen
   const sf = document.querySelector('.sf');
   if (sf && io) new IntersectionObserver(([e]) => sf.classList.toggle('rest', !e.isIntersecting)).observe(sf);
   else if (sf) sf.classList.remove('rest');
+
+  // the impact figures fill with ink as they come up the screen: lay an inked copy of each line over the pale one
+  // (the movement itself is CSS on a view timeline; without that, or with reduced motion, the lines are simply ink)
+  if (window.CSS && CSS.supports('animation-timeline: view()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const el of document.querySelectorAll('.reach-words .h, .distance .lane-1 .h')) {
+      const win = document.createElement('span'), ink = document.createElement('span');
+      win.className = 'fill-win'; win.setAttribute('aria-hidden', 'true');
+      ink.className = 'fill-ink'; ink.innerHTML = el.innerHTML;
+      win.append(ink); el.append(win); el.classList.add('fill-on');
+    }
+  }
 })();
 
 /* The cover wordmark inks in as the page arrives: the fill follows the typeface and the cover photograph, never
