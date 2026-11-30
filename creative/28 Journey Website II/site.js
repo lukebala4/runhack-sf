@@ -41,58 +41,71 @@
   const player = document.getElementById('player');
   if (!player || !player.showModal) return;
   const film = player.querySelector('video');
+  let opener = null;
   for (const a of document.querySelectorAll('[data-film]')) a.addEventListener('click', e => {
     e.preventDefault();
+    opener = a.closest('#menu-list') ? document.querySelector('.menu-btn') : a;
     player.showModal();
     const p = film.play(); if (p && p.catch) p.catch(() => {});
   });
-  player.addEventListener('close', () => film.pause());
+  player.addEventListener('close', () => { film.pause(); if (opener) opener.focus({ preventScroll: true }); });
   player.querySelector('.player-close').addEventListener('click', () => player.close());
   player.addEventListener('click', e => { if (e.target === player) player.close(); });
 })();
 
 /* The page scrolls by itself. This file only reacts to things coming on and off screen:
    it clears the bar over the cover, marks the section you are in (in the bar, the menu and the address),
-   starts a film when it is on screen and stops it when it is not, draws the highlighter once,
-   and rests the hedgehog when it is out of sight. Nothing here runs while the reader scrolls. */
+   starts a film when it is on screen and stops it when it is not, and draws the highlighter once.
+   Nothing here runs while the reader scrolls. */
 (() => {
   'use strict';
   const io = 'IntersectionObserver' in window;
   const bar = document.getElementById('bar');
 
   // the bar: clear over the cover photograph, solid from the moment the next band has risen to meet it
+  // (.bar-line stands over the cover and is off the top of the screen from exactly that moment)
   const line = document.querySelector('.bar-line');
-  if (bar && line && io) new IntersectionObserver(([e]) => bar.classList.toggle('solid', e.boundingClientRect.top <= 1), { threshold: [0, 0.5, 0.98, 1] }).observe(line);
+  if (bar && line && io) new IntersectionObserver(([e]) => bar.classList.toggle('solid', !e.isIntersecting)).observe(line);
   else if (bar) bar.classList.add('solid');
 
-  // which section is under the reader's eye (a line 40% of the way down the screen)
+  // which section the reader is in: the one crossing a line a little under the bar (22% of the way down the screen),
+  // so a section is marked as soon as a link has brought it under the bar, however short it is
   const links = [...document.querySelectorAll('.bar-nav a, .menu-here a')];
   let current = null, settled = false;
   const here = id => {
     if (id === current) return;
     current = id;
     for (const a of links) { if (id && a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
-    // keep the address on the section in view, so copying it shares that part (never on the first report, which
-    // would overwrite the address the visitor arrived with)
+    // keep the address on the section in view, so copying it shares that part (only once the visitor has done
+    // something, so the address they arrived with is not overwritten by the page settling)
     if (settled && history.replaceState) { try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {} }
   };
   if (io) {
-    const spy = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) here(e.target.dataset.nav); }, { rootMargin: '-40% 0px -59% 0px' });
-    for (const s of document.querySelectorAll('main section[data-nav]')) spy.observe(s);
-    addEventListener('scroll', () => { settled = true; }, { passive: true, once: true });
+    // several sections can be on the line at once (the cover stays put under the ones that rise over it):
+    // the last of them in the page's order is the one being read
+    const secs = [...document.querySelectorAll('main section[data-nav]')], on = new Set();
+    const spy = new IntersectionObserver(es => {
+      for (const e of es) { if (e.isIntersecting) on.add(e.target); else on.delete(e.target); }
+      const last = secs.filter(s => on.has(s)).pop();
+      if (last) here(last.dataset.nav);
+      else if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) here(secs[secs.length - 1].dataset.nav);   // the foot of the page
+    }, { rootMargin: '-22% 0px -77% 0px' });
+    for (const s of secs) spy.observe(s);
+    for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, () => { settled = true; }, { passive: true, once: true });
   }
 
   // films: fetched when near, playing only while on screen, with a pause button
-  const tall = matchMedia('(max-width: 760px)').matches;
+  const tall = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
   const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
   for (const fig of document.querySelectorAll('.film')) {
     const v = fig.querySelector('video.loop'), btn = fig.querySelector('.film-pause');
     if (!v) continue;
     let want = !quiet, seen = false, loaded = false;
-    if (tall && v.dataset.posterTall) v.poster = v.dataset.posterTall;
+    v.addEventListener('loadeddata', () => fig.classList.add('rolling'), { once: true });   // until then the still shows
     const load = () => { if (loaded) return; loaded = true; v.src = tall ? v.dataset.tall : v.dataset.wide; };
     const sync = () => {
-      if (seen && want && !document.hidden) { load(); const p = v.play(); if (p && p.catch) p.catch(() => { want = false; if (btn) btn.setAttribute('aria-pressed', 'true'); }); }
+      // only a refusal to play by itself switches the loop off; a play cut short by scrolling on is not one
+      if (seen && want && !document.hidden) { load(); const p = v.play(); if (p && p.catch) p.catch(err => { if (!err || err.name !== 'NotAllowedError') return; want = false; if (btn) btn.setAttribute('aria-pressed', 'true'); }); }
       else if (!v.paused) v.pause();
       if (btn) btn.setAttribute('aria-pressed', String(!want));
     };
@@ -110,17 +123,12 @@
   if (clip && io) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { clip.classList.add('seen'); o.disconnect(); } }, { threshold: 0.6 }).observe(clip);
   else if (clip) clip.classList.add('seen');
 
-  // the hedgehog only strides while its track is on screen
-  const sf = document.querySelector('.sf');
-  if (sf && io) new IntersectionObserver(([e]) => sf.classList.toggle('rest', !e.isIntersecting)).observe(sf);
-  else if (sf) sf.classList.remove('rest');
-
   // the impact figures fill with ink as they come up the screen: lay an inked copy of each line over the pale one
   // (the movement itself is CSS on a view timeline; without that, or with reduced motion, the lines are simply ink)
   if (window.CSS && CSS.supports('animation-timeline: view()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     for (const el of document.querySelectorAll('.reach-words .h, .distance .lane-1 .h')) {
       const win = document.createElement('span'), ink = document.createElement('span');
-      win.className = 'fill-win'; win.setAttribute('aria-hidden', 'true');
+      win.className = 'fill-win'; win.setAttribute('aria-hidden', 'true'); win.inert = true;
       ink.className = 'fill-ink'; ink.innerHTML = el.innerHTML;
       win.append(ink); el.append(win); el.classList.add('fill-on');
     }

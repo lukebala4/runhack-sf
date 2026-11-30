@@ -17,9 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/catalogue/running-hackathon-wordmark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/inter-tight-latin.woff2">
-  <link rel="stylesheet" href="site.css?v=1129c">
+  <link rel="stylesheet" href="site.css?v=1130a">
   <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("ink");setTimeout(function(){d.classList.remove("ink")},5000)}})(document.documentElement)</script>
-  <script src="site.js?v=1129c" defer></script>
+  <script src="site.js?v=1130a" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#sponsor">Skip to sponsor details</a>
@@ -74,20 +74,19 @@
       </div>
       <figure class="win rule-photo">
         <picture>
-          <source media="(max-width: 760px)" srcset="../../assets/journey/runner-phone-tall-800.webp" width="800" height="1000">
+          <source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/journey/runner-phone-tall-800.webp" width="800" height="1000">
           <img src="../../assets/journey/runner-phone-1280.webp" srcset="../../assets/journey/runner-phone-768.webp 768w, ../../assets/journey/runner-phone-1280.webp 1280w, ../../assets/journey/runner-phone-1920.webp 1920w" sizes="75vw" alt="A runner on the London track looking down at his phone mid-stride." width="1920" height="1080" loading="lazy" decoding="async">
         </picture>
       </figure>
     </div>
   </section>
 
-  </div>
-
   <section class="london" id="london" data-nav="london">
     <div class="wrap">
       <figure class="film" id="film">
         <a class="filmcard film-live" href="https://djjr1drlf4hlxylk.public.blob.vercel-storage.com/videos/runhack-overview-20260912-1080p.mp4" data-film>
-          <video class="loop" muted playsinline loop preload="none" poster="../../assets/film/runs-1600.jpg" data-wide="../../assets/journey/london-loop-wide.mp4" data-tall="../../assets/film/runs-portrait.mp4" data-poster-tall="../../assets/film/runs-portrait.jpg" aria-hidden="true" tabindex="-1"></video>
+          <picture class="film-still"><source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/film/runs-portrait.jpg" width="720" height="1278"><img src="../../assets/film/runs-1600.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></picture>
+          <video class="loop" muted playsinline loop preload="none" data-wide="../../assets/journey/london-loop-wide.mp4" data-tall="../../assets/film/runs-portrait.mp4" aria-hidden="true" tabindex="-1"></video>
           <span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5l12.5 7.5L8 19.5z" fill="currentColor"/></svg></span><span class="play">Watch London in 90 seconds</span>
         </a>
         <button type="button" class="film-pause" aria-label="Pause the moving picture" aria-pressed="false"><i></i><i></i></button>
@@ -104,20 +103,22 @@
         <p class="h rain-a" aria-hidden="true">It rained,</p>
         <figure class="win rain-1">
           <picture>
-            <source media="(max-width: 760px)" srcset="../../assets/journey/track-from-above-tall-800.webp" width="800" height="1000">
-            <img src="../../assets/journey/track-from-above-1280.webp" srcset="../../assets/journey/track-from-above-768.webp 768w, ../../assets/journey/track-from-above-1280.webp 1280w, ../../assets/journey/track-from-above-1920.webp 1920w" sizes="62vw" alt="The London track from above in the rain, runners on the wet lanes." width="1920" height="1080" loading="lazy" decoding="async">
+            <source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/journey/track-from-above-tall-800.webp" width="800" height="1000">
+            <img src="../../assets/journey/track-from-above-left-1000.webp" srcset="../../assets/journey/track-from-above-left-1000.webp 1000w, ../../assets/journey/track-from-above-left-1500.webp 1500w" sizes="62vw" alt="The London track from above in the rain, runners on the wet lanes." width="1500" height="1080" loading="lazy" decoding="async">
           </picture>
         </figure>
         <p class="h rain-b" aria-hidden="true">so we hired <br class="wide">a sauna.</p>
         <figure class="win rain-2">
           <picture>
-            <source media="(max-width: 760px)" srcset="../../assets/journey/sauna-tall-800.webp" width="800" height="1000">
+            <source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/journey/sauna-tall-800.webp" width="800" height="1000">
             <img src="../../assets/catalogue/london/sauna-break-1200.webp" srcset="../../assets/catalogue/london/sauna-break-640.webp 640w, ../../assets/catalogue/london/sauna-break-1200.webp 1200w, ../../assets/catalogue/london/sauna-break-2000.webp 2000w" sizes="62vw" alt="A participant in pink shorts climbing out of a black pop-up sauna tent, a second tent beside it." width="2000" height="1333" loading="lazy" decoding="async">
           </picture>
         </figure>
       </div>
     </div>
   </section>
+
+  </div>
 
   <section class="reach" id="impact" data-nav="impact"><span id="numbers"></span>
     <div class="wrap">
@@ -146,16 +147,16 @@
       <h2 class="h">They ran 1,177 km.</h2>
       <p class="sub">32 teams, five and a half hours.</p>
     </div>
-    <div class="lane lane-2" aria-hidden="true"><div class="strip">
-      <img src="../../assets/journey/laughing-lap-c-768.webp" style="--ar:1.6;--pos:42% 60%" alt="" width="768" height="432" loading="lazy" decoding="async">
-      <img src="../../assets/journey/mic-on-the-run-768.webp" style="--ar:1.5;--pos:36% 50%" alt="" width="768" height="432" loading="lazy" decoding="async">
-      <img class="wide-only" src="../../assets/catalogue/london/arsenal-running-interview-640.webp" style="--ar:1.2;--pos:50% 40%" alt="" width="640" height="960" loading="lazy" decoding="async">
-      <img src="../../assets/catalogue/london/team-on-track-640.webp" style="--ar:1.7;--pos:50% 38%" alt="" width="640" height="427" loading="lazy" decoding="async">
-      <img class="wide-only" src="../../assets/catalogue/london/pitch-on-track-640.webp" style="--ar:1.5" alt="" width="640" height="427" loading="lazy" decoding="async">
-      <img src="../../assets/catalogue/barcelona/playful-route-640.webp" style="--ar:1.7;--pos:50% 45%" alt="" width="640" height="359" loading="lazy" decoding="async">
-      <img src="../../assets/catalogue/barcelona/runner-640.webp" style="--ar:1.25;--pos:50% 18%" alt="" width="640" height="1140" loading="lazy" decoding="async">
-      <img class="wide-only" src="../../assets/catalogue/barcelona/wall-selfie-edit-640.webp" style="--ar:1.7;--pos:50% 50%" alt="" width="640" height="358" loading="lazy" decoding="async">
-      <img src="../../assets/catalogue/barcelona/full-stride-640.webp" style="--ar:1.25;--pos:50% 45%" alt="" width="640" height="1140" loading="lazy" decoding="async">
+    <div class="lane lane-2" aria-hidden="true" tabindex="-1"><div class="strip">
+      <img src="../../assets/journey/laughing-lap-c-768.webp" srcset="../../assets/journey/laughing-lap-c-768.webp 768w, ../../assets/journey/laughing-lap-c-1280.webp 1280w" sizes="(max-width: 760px) 80vw, (orientation: portrait) 75vw, 30vw" style="--ar:1.6;--pos:42% 60%" alt="" width="768" height="432" loading="lazy" decoding="async">
+      <img src="../../assets/journey/mic-on-the-run-768.webp" srcset="../../assets/journey/mic-on-the-run-768.webp 768w, ../../assets/journey/mic-on-the-run-1280.webp 1280w" sizes="(max-width: 760px) 80vw, (orientation: portrait) 75vw, 30vw" style="--ar:1.5;--pos:36% 50%" alt="" width="768" height="432" loading="lazy" decoding="async">
+      <img class="wide-only" src="../../assets/catalogue/london/arsenal-running-interview-640.webp" srcset="../../assets/catalogue/london/arsenal-running-interview-640.webp 640w, ../../assets/catalogue/london/arsenal-running-interview-1200.webp 1200w" sizes="(max-width: 760px) 80vw, (orientation: portrait) 75vw, 30vw" style="--ar:1.2;--pos:50% 40%" alt="" width="640" height="960" loading="lazy" decoding="async">
+      <img src="../../assets/catalogue/london/team-on-track-640.webp" srcset="../../assets/catalogue/london/team-on-track-640.webp 640w, ../../assets/catalogue/london/team-on-track-1200.webp 1200w" sizes="(max-width: 760px) 80vw, (orientation: portrait) 75vw, 30vw" style="--ar:1.7;--pos:50% 38%" alt="" width="640" height="427" loading="lazy" decoding="async">
+      <img class="wide-only" src="../../assets/catalogue/london/pitch-on-track-640.webp" srcset="../../assets/catalogue/london/pitch-on-track-640.webp 640w, ../../assets/catalogue/london/pitch-on-track-1200.webp 1200w" sizes="(max-width: 760px) 80vw, (orientation: portrait) 75vw, 30vw" style="--ar:1.5" alt="" width="640" height="427" loading="lazy" decoding="async">
+      <img src="../../assets/catalogue/barcelona/playful-route-640.webp" srcset="../../assets/catalogue/barcelona/playful-route-640.webp 640w, ../../assets/catalogue/barcelona/playful-route-1200.webp 1200w" sizes="(max-width: 760px) 80vw, (orientation: portrait) 75vw, 30vw" style="--ar:1.7;--pos:50% 45%" alt="" width="640" height="359" loading="lazy" decoding="async">
+      <img src="../../assets/catalogue/barcelona/runner-640.webp" srcset="../../assets/catalogue/barcelona/runner-640.webp 640w, ../../assets/catalogue/barcelona/runner-1200.webp 1200w" sizes="(max-width: 760px) 80vw, (orientation: portrait) 75vw, 30vw" style="--ar:1.25;--pos:50% 18%" alt="" width="640" height="1140" loading="lazy" decoding="async">
+      <img class="wide-only" src="../../assets/catalogue/barcelona/wall-selfie-edit-640.webp" srcset="../../assets/catalogue/barcelona/wall-selfie-edit-640.webp 640w, ../../assets/catalogue/barcelona/wall-selfie-edit-1200.webp 1200w" sizes="(max-width: 760px) 80vw, (orientation: portrait) 75vw, 30vw" style="--ar:1.7;--pos:50% 50%" alt="" width="640" height="358" loading="lazy" decoding="async">
+      <img src="../../assets/catalogue/barcelona/full-stride-640.webp" srcset="../../assets/catalogue/barcelona/full-stride-640.webp 640w, ../../assets/catalogue/barcelona/full-stride-1200.webp 1200w" sizes="(max-width: 760px) 80vw, (orientation: portrait) 75vw, 30vw" style="--ar:1.25;--pos:50% 45%" alt="" width="640" height="1140" loading="lazy" decoding="async">
     </div></div>
     <div class="lane lane-3">
       <p class="h">The same distance as London <span class="to"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h20M15 2l7 6-7 6"/></svg><span class="sr">to</span></span> Barcelona.</p>
@@ -163,9 +164,9 @@
   </section>
   </div>
 
-  <div class="stack">
-  <section class="barcelona" id="barcelona" data-nav="barcelona">
-    <picture class="photo"><source media="(max-width: 760px)" srcset="../../assets/catalogue/barcelona/seafront-pace-640.webp 640w, ../../assets/catalogue/barcelona/seafront-pace-1200.webp 1200w" sizes="100vw" width="1200" height="2133"><img src="../../assets/journey/seafront-wide-1280.webp" srcset="../../assets/journey/seafront-wide-768.webp 768w, ../../assets/journey/seafront-wide-1280.webp 1280w, ../../assets/journey/seafront-wide-1920.webp 1920w" sizes="100vw" alt="Two shirtless runners in caps under a blue Barcelona sky, one checking his phone." width="1920" height="1080" loading="lazy" decoding="async"></picture>
+  <div class="stack" id="barcelona">
+  <section class="barcelona" data-nav="barcelona">
+    <picture class="photo"><source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/catalogue/barcelona/seafront-pace-640.webp 640w, ../../assets/catalogue/barcelona/seafront-pace-1200.webp 1200w" sizes="100vw" width="1200" height="2133"><img src="../../assets/journey/seafront-wide-1280.webp" srcset="../../assets/journey/seafront-wide-768.webp 768w, ../../assets/journey/seafront-wide-1280.webp 1280w, ../../assets/journey/seafront-wide-1920.webp 1920w" sizes="100vw" alt="Two shirtless runners in caps under a blue Barcelona sky, one checking his phone." width="1920" height="1080" loading="lazy" decoding="async"></picture>
     <div class="bcn-words">
       <h2 class="h">So we flew to Barcelona and did it again.</h2>
       <p class="sub">September 2026, with the <span class="cch"><img src="../../assets/deck/23-claude-house-star.png" alt="" width="64" height="64" loading="lazy">Claude Community House.</span></p>
@@ -177,7 +178,8 @@
   <section class="bfilm" id="barcelona-film" data-nav="barcelona">
     <div class="wrap">
       <figure class="film film-b">
-        <video class="loop" muted playsinline loop preload="none" poster="../../assets/film/barcelona-wide.jpg" data-wide="../../assets/journey/barcelona-loop-wide.mp4" data-tall="../../assets/film/barcelona-runs.mp4" data-poster-tall="../../assets/film/barcelona-runs.jpg" aria-label="Runners on the Barcelona seafront talking to their phones, from the event film."></video>
+        <picture class="film-still"><source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/film/barcelona-runs.jpg" width="720" height="1280"><img src="../../assets/film/barcelona-wide.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+        <video class="loop" muted playsinline loop preload="none" data-wide="../../assets/journey/barcelona-loop-wide.mp4" data-tall="../../assets/film/barcelona-runs.mp4" aria-label="Runners on the Barcelona seafront talking to their phones, from the event film."></video>
         <button type="button" class="film-pause" aria-label="Pause the moving picture" aria-pressed="false"><i></i><i></i></button>
       </figure>
     </div>
@@ -185,7 +187,7 @@
 
   </div>
 
-  <section class="field sf rest" id="san-francisco" data-nav="san-francisco">
+  <section class="field sf" id="san-francisco" data-nav="san-francisco">
     <span id="end"></span>
     <img class="ground" src="../../assets/journey/empty-track-1280.webp" srcset="../../assets/journey/empty-track-768.webp 768w, ../../assets/journey/empty-track-1280.webp 1280w, ../../assets/journey/empty-track-1920.webp 1920w" sizes="(max-width: 760px) 250vw, 100vw" alt="An empty red running track with white lane lines." width="1920" height="1080" loading="lazy" decoding="async">
     <div class="lane lane-0">
@@ -199,7 +201,7 @@ fatal: your current branch 'san-francisco' does not have any commits yet</pre>
       <p class="where"><b>San Francisco,</b> spring 2027.</p>
       <p class="links"><a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=runninghackathon@gmail.com&amp;su=Sponsorship%20enquiry%20%7C%20Running%20Hackathon%20San%20Francisco&amp;body=Hi%20Running%20Hackathon%20team%2C%0A%0AI'm%20%5Bname%5D%20from%20%5Bcompany%5D.%20We'd%20like%20to%20hear%20more%20about%20sponsoring%20Running%20Hackathon%20San%20Francisco%20in%20spring%202027.%20Could%20you%20send%20the%20sponsor%20deck%20and%20a%20few%20times%20to%20talk%3F%0A%0AThanks" target="_blank" rel="noopener noreferrer"><img class="sit" src="../../assets/journey/devin-240.webp" alt="" width="240" height="219" loading="lazy" decoding="async">Join as a sponsor<span class="sr"> (opens a draft email in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a><span class="mailrow"><span class="mail">runninghackathon@gmail.com</span><button type="button" class="copy" data-copy="runninghackathon@gmail.com" aria-label="Copy the email address" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></svg></button><span class="copied" role="status"></span></span></p>
     </div>
-    <div class="hogrun" aria-hidden="true"><div class="hogx"><img class="hog striding" src="../../assets/deck/34-posthog-marathon-hog.svg" alt="" width="1000" height="1000" loading="lazy"></div></div>
+    <div class="hogrun" aria-hidden="true"><div class="hogx"><img class="hog" src="../../assets/deck/34-posthog-marathon-hog.svg" alt="" width="1000" height="1000" loading="lazy"></div></div>
   </section>
 </main>
 
@@ -224,8 +226,8 @@ fatal: your current branch 'san-francisco' does not have any commits yet</pre>
 </footer>
 
 <dialog class="player" id="player" aria-label="The London Running Hackathon in 90 seconds">
-  <video controls playsinline preload="none" src="https://djjr1drlf4hlxylk.public.blob.vercel-storage.com/videos/runhack-overview-20260912-1080p.mp4"></video>
   <button type="button" class="player-close">Close</button>
+  <video controls playsinline preload="none" autofocus src="https://djjr1drlf4hlxylk.public.blob.vercel-storage.com/videos/runhack-overview-20260912-1080p.mp4"></video>
 </dialog>
 </body>
 </html>
