@@ -1,9 +1,9 @@
 /* Running Hackathon San Francisco: an ordinary page that scrolls, with a little of the old film left in it.
    Sections sit in the document one after another and the bar at the top links to them. The reader's scroll is
    never held and nothing waits for it. What answers the scroll is listed at the foot of this file ("how the page
-   moves"): bands rise over the cover photograph, the London film opens out of the runner's window, whatever is
-   in a lane runs sideways (the board holds while its photographs go by), and the impact figures fill with ink.
-   All of it is CSS the browser runs by itself.
+   moves"): bands rise over the cover photograph, a cover slides off the London film, the impact figures fill with
+   ink, and the hedgehog runs in once. All of it is CSS that the browser runs on its graphics thread. The
+   photographs on the track board are a strip the visitor scrolls sideways by hand.
    The first half of this file is the type, the colours and the components (buttons, menu, film card, press
    clipping); the second half is the page. */
 
@@ -45,7 +45,7 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
 .menu-btn.on-dark[aria-expanded="true"]{background:var(--track)}
 .btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 /* white controls sit on the ink bar, on photographs and on film: an ink gap, then a white ring, shows on all three */
-.btn.on-dark:focus-visible,.menu-btn.on-dark:focus-visible,.film-pause:focus-visible,.player-close:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.btn.on-dark:focus-visible,.menu-btn.on-dark:focus-visible,.film-pause:focus-visible,.player-close:focus-visible,.pick button:focus-visible,.step button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
 @media (prefers-reduced-motion:reduce){.btn svg{transition:none}}
 
 /* ---------- the three-line menu ---------- */
@@ -105,7 +105,7 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
 .cch img{display:inline-block;width:1.05em;height:1.05em;margin-right:.28em;vertical-align:-.16em}
 /* Devin sits on the sponsor button (the button must be position:relative, which .btn is) */
 .sit{position:absolute;right:.55em;bottom:calc(100% - .2em);height:clamp(64px,6.4vw,104px);width:auto;max-width:none;pointer-events:none}
-/* the hedgehog's stride: two poses (it is run by the scroll, see "how the page moves") */
+/* the hedgehog's stride: two poses (it runs in once, see "how the page moves") */
 @keyframes stride{50%{transform:translateY(-5%) rotate(-2deg)}}
 
 /* ==================== the page ==================== */
@@ -198,6 +198,7 @@ html:not(.js) .cover .line{top:var(--bar)}
 .film-still img{width:100%;height:100%;object-fit:cover}
 .film video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;visibility:hidden}
 .film.rolling video{visibility:visible}
+.shutter{display:none;position:absolute;left:0;top:0;bottom:0;width:59.5%;background:var(--ink)}
 .film-live{aspect-ratio:2.3/1;border-color:#fff}
 /* never taller than the screen, so the whole card (and its fully opened picture) is in view wherever a link lands;
    the width is stated so the limit trims the picture instead of narrowing the card */
@@ -269,7 +270,8 @@ html:not(.js) .film-pause{display:none}
    The photograph always fills the field's height, so its lines sit at fixed fractions of that height:
    lanes run 0 to 17.2%, 18.6 to 47.3%, 48.8 to 83.2% and 84.8 to 100%. */
 .field{overflow:hidden;overflow:clip;background:var(--track);color:var(--ink);isolation:isolate}
-.field>.ground{position:absolute;z-index:-1;top:0;left:50%;height:100%;width:auto;min-width:100%;max-width:none;transform:translateX(-50%);object-fit:fill}
+.field>.ground{position:absolute;z-index:-1;inset:0;display:block}
+.field>.ground img{position:absolute;top:0;left:50%;height:100%;width:auto;min-width:100%;max-width:none;transform:translateX(-50%);object-fit:fill}
 .lane{position:absolute;left:var(--m);right:var(--m);display:flex;align-items:center}
 .lane-0{top:0;height:17.2%}
 .lane-1{top:18.6%;height:28.7%}
@@ -280,16 +282,47 @@ html:not(.js) .film-pause{display:none}
 .distance .lane-1{flex-wrap:wrap;align-items:baseline;align-content:center;justify-content:space-between;gap:6px var(--gap)}
 .distance .lane-1 .h{font-size:var(--d1)}
 .distance .lane-1 .sub{font-size:var(--lead)}
-.distance .lane-2{left:0;right:0;display:block;view-timeline:--lane block}
-.strip{display:flex;height:100%;width:max-content}
-.strip img{height:100%;width:auto;aspect-ratio:var(--ar,1.5);object-fit:cover;object-position:var(--pos,50% 50%);flex:none;max-width:none}
+.distance .lane-2{left:0;right:0;display:block}
+/* The photographs: a strip the visitor scrolls sideways by hand (swipe, trackpad, drag or the two buttons). It never
+   ends (site.js lays the set three times and steps back to the middle copy whenever it comes to rest), London and
+   Barcelona are shown separately, and scrolling down the page simply carries on past it. Nothing here is animated. */
+.reel-view{height:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.reel-view::-webkit-scrollbar{display:none}
+.reel-view:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.reel:has(.reel-view:focus-visible)::after{content:"";position:absolute;z-index:1;inset:0;border:3px solid #fff;outline:3px solid var(--ink);outline-offset:-6px;pointer-events:none}
+.strip{display:flex;height:100%;width:max-content;margin:0;padding:0;list-style:none}
+.strip li{flex:none;height:100%}
+.strip img{height:100%;width:auto;aspect-ratio:var(--ar,1.5);object-fit:cover;object-position:var(--pos,50% 50%);max-width:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+/* its controls sit on the photographs, as the film's do: which city, and (where there is a mouse) back and forward */
+.pick,.step{position:absolute;z-index:2;bottom:clamp(12px,1vw,16px);display:flex}
+/* one white edge round the pair, as the film card has, so the unlit half keeps its shape on a dark photograph */
+.pick{left:var(--m);border-radius:.26em;box-shadow:0 0 0 2px #fff}
+.pick button,.step button{height:44px;margin:0;border:0;font:800 clamp(.875rem,1.2vw,1.1875rem)/1 'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.012em;cursor:pointer;transition:background-color .18s}
+.pick button{padding:0 .8em;background:var(--ink);color:#fff}
+.pick button:first-child{border-radius:.26em 0 0 .26em}
+.pick button:last-child{border-radius:0 .26em .26em 0}
+.pick button[aria-pressed="true"]{background:#fff;color:var(--ink);cursor:default}
+.step{right:var(--m);gap:6px;display:none}
+.step button{width:44px;display:grid;place-items:center;padding:0;border-radius:.26em;background:#fff;color:var(--ink)}
+.step svg{width:18px;height:18px}
+.step-back svg{transform:scaleX(-1)}
+.pick button:focus-visible,.step button:focus-visible{position:relative;z-index:1}
+@media (hover:hover){.pick button[aria-pressed="false"]:hover{background:#000}.step button:hover{background:var(--track)}}
+@media (any-pointer:fine){.reel.live .step{display:flex}.reel.live .reel-view{cursor:grab}.reel.live .reel-view.dragging{cursor:grabbing}}
+/* Until the strip's own script has taken hold (it marks the strip .live), and if it never does, there is no loop and
+   there are no controls: the two cities simply follow one another in one strip that scrolls sideways. */
+.reel:not(.live) .pick{display:none}
+.reel:not(.live){display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.reel:not(.live) .reel-view,.reel:not(.live) .reel-view[hidden]{display:block;flex:none;overflow:visible}
+/* (its focus ring is then drawn by a frame that stays put while the long strip scrolls under it) */
+.reel:not(.live):has(.reel-view:focus-visible)::after{position:sticky;left:0;inset-block:auto;right:auto;flex:none;order:-1;align-self:stretch;box-sizing:border-box;width:100%;margin-right:-100%}
+.reel:not(.live) .reel-view:focus-visible{outline:0}
+/* in a forced-colours (high contrast) mode the lit half is the highlight colour and every control has an edge */
+@media (forced-colors:active){.pick{box-shadow:none}.pick button,.step button{border:1px solid ButtonText}.pick button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}}
 .distance .lane-3 .h{font-size:var(--d3)}
 @media (max-width:760px){
   .distance .lane-1{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:.5em}
 }
-/* nine photographs where the screen is wide for its height, six where it is not, so they cross at about the same
-   pace everywhere (their width follows the screen's height, the distance they travel its width) */
-@media (max-width:760px),(max-aspect-ratio:3/2){.strip .wide-only{display:none}}
 
 /* ---------- Barcelona ---------- */
 .barcelona{height:clamp(520px,56.25vw,calc(100svh - var(--bar)));overflow:hidden;overflow:clip;background:var(--ink);color:#fff}
@@ -383,21 +416,22 @@ html:not(.js) .film-pause{display:none}
 .ink .cover h1::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff calc(var(--f,0)*100%),rgba(255,255,255,.26) calc(var(--f,0)*100%));-webkit-mask:url(../../assets/catalogue/running-hackathon-wordmark.svg) 0 0/100% 100% no-repeat;mask:url(../../assets/catalogue/running-hackathon-wordmark.svg) 0 0/100% 100% no-repeat}
 
 /* ==================== how the page moves ====================
-   The page scrolls by itself; these are the few things that answer it. All of them are the browser's own
-   (position: sticky, and CSS animations on a scroll or view timeline that change transform or clip only), none is
-   script, and with reduced motion or without support the page is simply still.
-   1. Covering. The cover photograph stays where it is and the next band rises over it; the same for Barcelona's
-      photograph and its film. (What used to be a wipe across the screen is now the page itself.)
-   2. Opening. The London film's picture opens inside its frame, out of the column of the runner's window above it.
-   3. Lanes. Whatever is in a lane runs sideways with the scroll: the strip of photographs from London to
-      Barcelona (the board holds still until they have all gone by), and the hedgehog on the empty track, whose
-      legs move only while the page does. On a wide screen photographs also travel a little inside their windows,
-      the way the runners go.
-   4. Ink. The impact figures fill with ink as they come up the screen, the way the wordmark does on arrival. */
+   The page scrolls by itself and nothing holds it. What answers it is the browser's own and changes transform
+   only, so it runs on the graphics thread; with reduced motion, or where a browser cannot do it, the page is still.
+   1. Covering. The cover photograph stays where it is and the bands rise over it; the same for Barcelona's
+      photograph and its film. That is position: sticky; nothing is animated.
+   2. Opening. As the London film comes up the screen a cover slides off its picture, out of the column of the
+      runner's window above it. The frame, the play button and the label never move.
+   3. Ink. The impact figures fill with ink as they come up the screen, the way the wordmark does on arrival.
+   4. The hedgehog runs in once, by itself, when its lane comes on screen.
+   (The photographs on the track board are not moved by the page at all: the visitor scrolls them sideways.) */
 .stack{position:relative}
-.hold{position:relative;background:var(--track)}
+main>.stack:first-child{background:var(--ink)}
 .stack>.cover{position:sticky;top:0;z-index:0}
 .stack>.rule,.stack>.london,.stack>.bfilm{z-index:1}
+/* once the pink band has met the bar the cover is wholly behind it and the bar: stop drawing its photograph (site.js
+   sets the class; the wordmark heading and the date stay, for assistive technology and find-in-page) */
+.past-cover .stack>.cover .photo{visibility:hidden}
 /* an unseen column standing over the cover, from far above the page down to one pixel short of where the pink band
    meets the bar: while any of it is on screen the bar is clear, and site.js watches for the moment none is (a jump
    straight past it is caught too, which a thin line would miss) */
@@ -408,53 +442,29 @@ html:not(.js) .film-pause{display:none}
 
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
+    /* 2. opening: an ink cover over the left of the picture slides away to the left as the card comes up the screen */
     @media (min-width:761px){
-      /* 2. opening */
       .film-live{view-timeline:--film block}
-      .film-live .film-still,.film-live video{animation:gate linear both;animation-timeline:--film;animation-range:entry 20% entry 88%}
-      /* 3. travelling inside windows */
-      .cover .photo img{animation:travel-cover linear both;animation-timeline:scroll(root);animation-range:0 100svh}
-      .win:not(.reach-photo) img{animation:travel linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+      .film-live .shutter{display:block;animation:shutter linear both;animation-timeline:--film;animation-range:entry 20% entry 88%}
     }
-    /* 3. lanes */
-    .strip{animation:strip linear both;animation-timeline:--lane;animation-range:cover 0% cover 100%}
-    /* The board holds while its photographs run across: the track is position: sticky inside a taller box, and the
-       strip's whole journey from London to Barcelona is mapped onto exactly the stretch for which it is held. */
-    @media (min-height:588px){
-      .hold{height:calc(250svh - var(--bar));view-timeline:--hold block;view-timeline-inset:var(--bar) 0px}
-      .hold>.distance{position:sticky;top:var(--bar)}
-      /* the first photograph is seen at rest as the board arrives, and the last one rests a moment before it lets go */
-      .hold .strip{animation-timeline:--hold;animation-range:contain 2% contain 93%}
-    }
-    /* the hedgehog's lane is its own timeline: it comes in from the left edge as the lane comes on screen and is
-       across before the page ends; its two poses are stepped by the same scroll, so it runs while the page moves
-       and stands when the page stands */
-    .hogrun{view-timeline:--hoglane block}
-    .hogx{left:0;animation:hog linear both;animation-timeline:--hoglane;animation-range:cover 0% cover 60%}
-    .hog{animation:stride steps(1) 4 both;animation-timeline:--hoglane;animation-range:cover 0% cover 60%}
-    @media (min-width:761px){
-      .hogx{animation-range:cover 0% cover 38%}
-      .hog{animation-iteration-count:6;animation-range:cover 0% cover 38%}
-    }
-    /* 4. ink: site.js lays a second, inked copy of the line over the pale one; its window slides in from the left
+    /* 3. ink: site.js lays a second, inked copy of the line over the pale one; its window slides in from the left
        while the copy slides the other way by the same amount, so the words stand still and only the edge moves.
-       The pale state is still readable (3:1 or better), a line starts once it is wholly on screen, and the board's
-       headline is finished before the board comes to rest. */
+       The pale state is still readable (3:1 or better) and a line starts once it is wholly on screen. */
     .fill-on{position:relative;color:rgba(21,23,28,.5);view-timeline:--fill block}
     .distance .fill-on{color:rgba(21,23,28,.56)}
     .fill-on .fill-win{display:block;position:absolute;inset:-.22em 0;overflow:hidden;overflow:clip;pointer-events:none;-webkit-user-select:none;user-select:none;animation:fill-win linear both;animation-timeline:--fill;animation-range:cover 20% cover 46%}
     .fill-ink{display:block;padding:.22em 0;color:var(--ink);animation:fill-ink linear both;animation-timeline:--fill;animation-range:cover 20% cover 46%}
-    .distance .fill-win,.distance .fill-ink{animation-range:cover 12vh cover 46vh}
   }
 }
-@keyframes gate{from{clip-path:inset(0 0 0 59.5%)}to{clip-path:inset(0 0 0 0)}}
-@keyframes travel-cover{from{transform:scale(1.05) translateX(1.6%)}to{transform:scale(1.05) translateX(-1.6%)}}
-@keyframes travel{from{transform:scale(1.06) translateX(2.4%)}to{transform:scale(1.06) translateX(-2.4%)}}
-@keyframes strip{from{transform:translateX(0)}to{transform:translateX(calc(100vw - 100%))}}
-@keyframes hog{from{transform:translateX(-100%)}to{transform:translateX(52vw)}}
-@keyframes fill-win{from{transform:translateX(-100%)}to{transform:none}}
-@keyframes fill-ink{from{transform:translateX(100%)}to{transform:none}}
-@supports not (animation-timeline:view()){.distance .lane-2{overflow-x:auto;scrollbar-width:none}}
-@media (prefers-reduced-motion:reduce){.distance .lane-2{overflow-x:auto;scrollbar-width:none}}
-/* on paper: every line in ink, the board at its natural height */
-@media print{.fill-on{color:inherit}.fill-on .fill-win{display:none}.hold{height:auto!important}.hold>.distance{position:static!important}}
+@keyframes shutter{from{transform:translateX(0)}to{transform:translateX(-101%)}}
+@keyframes fill-win{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes fill-ink{from{transform:translateX(100%)}to{transform:translateX(0)}}
+/* 4. the hedgehog waits off the left edge and runs in once (site.js marks the lane .ready, then .run when it is on
+   screen); without that script or with reduced motion it simply stands in its lane */
+@media (prefers-reduced-motion:no-preference){
+  .hogrun.ready .hogx{left:0;transform:translateX(-100%)}
+  .hogrun.ready.run .hogx{transform:translateX(52vw);transition:transform 2.4s cubic-bezier(.22,.7,.3,1)}
+  .hogrun.ready.run .hog{animation:stride .34s steps(1) -.17s 7}
+}
+/* on paper: every line in ink, every photograph of the strip that fits */
+@media print{.past-cover .stack>.cover .photo{visibility:visible}.shutter{display:none!important}.fill-on{color:inherit}.fill-on .fill-win{display:none}.reel-view{overflow:visible}.pick,.step{display:none}}

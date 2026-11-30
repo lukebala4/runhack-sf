@@ -1,4 +1,4 @@
-/* Running Hackathon San Francisco. Plain script, no dependencies, nothing that runs while the reader scrolls. */
+/* Running Hackathon San Francisco. Plain script, no dependencies, nothing that runs while the reader scrolls the page. */
 
 /* On a phone the sponsor buttons hand over to the phone's own mail app; on a computer they open a Gmail draft. */
 (() => {
@@ -55,8 +55,8 @@
 
 /* The page scrolls by itself. This file only reacts to things coming on and off screen:
    it clears the bar over the cover, marks the section you are in (in the bar, the menu and the address),
-   starts a film when it is on screen and stops it when it is not, and draws the highlighter once.
-   Nothing here runs while the reader scrolls. */
+   starts a film when it is on screen and stops it when it is not, draws the highlighter once and sends the
+   hedgehog on its run. Nothing here runs while the reader scrolls. */
 (() => {
   'use strict';
   const io = 'IntersectionObserver' in window;
@@ -65,7 +65,8 @@
   // the bar: clear over the cover photograph, solid from the moment the next band has risen to meet it
   // (.bar-line stands over the cover and is off the top of the screen from exactly that moment)
   const line = document.querySelector('.bar-line');
-  if (bar && line && io) new IntersectionObserver(([e]) => bar.classList.toggle('solid', !e.isIntersecting)).observe(line);
+  // (the same moment is when the cover photograph is wholly hidden, so it can stop being drawn)
+  if (bar && line && io) new IntersectionObserver(es => { const e = es[es.length - 1]; bar.classList.toggle('solid', !e.isIntersecting); document.documentElement.classList.toggle('past-cover', !e.isIntersecting); }).observe(line);
   else if (bar) bar.classList.add('solid');
 
   // which section the reader is in: the one crossing a line a little under the bar (22% of the way down the screen),
@@ -110,8 +111,8 @@
       if (btn) btn.setAttribute('aria-pressed', String(!want));
     };
     if (io) {
-      new IntersectionObserver(([e]) => { if (e.isIntersecting && want) load(); }, { rootMargin: '60% 0px' }).observe(fig);
-      new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { threshold: 0.35 }).observe(fig);
+      new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting && want) load(); }, { rootMargin: '60% 0px' }).observe(fig);
+      new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.35 }).observe(fig);
     }
     if (btn) btn.addEventListener('click', () => { want = !want; sync(); });
     document.addEventListener('visibilitychange', sync);
@@ -123,6 +124,10 @@
   if (clip && io) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { clip.classList.add('seen'); o.disconnect(); } }, { threshold: 0.6 }).observe(clip);
   else if (clip) clip.classList.add('seen');
 
+  // the hedgehog runs in once, when its lane has come on screen
+  const lane = document.querySelector('.hogrun');
+  if (lane && io) { lane.classList.add('ready'); new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { lane.classList.add('run'); o.disconnect(); } }, { threshold: 0.6 }).observe(lane); }
+
   // the impact figures fill with ink as they come up the screen: lay an inked copy of each line over the pale one
   // (the movement itself is CSS on a view timeline; without that, or with reduced motion, the lines are simply ink)
   if (window.CSS && CSS.supports('animation-timeline: view()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -133,6 +138,110 @@
       win.append(ink); el.append(win); el.classList.add('fill-on');
     }
   }
+})();
+
+/* The photographs on the track board: a strip to scroll sideways by hand, London and Barcelona separately.
+   It never ends. Each city's set is laid several times in a row (three copies before the one the visitor starts in,
+   one after) and whenever the strip comes to rest it is stepped back to that home copy by a whole number of sets,
+   so the same pictures stay under the eye. Going forward, another copy is added at the far end whenever the end
+   comes near, which moves nothing, so a run of quick flicks can never reach it; going back there are two and a half
+   sets of runway. The strip is never moved by script while a finger is on it or while it is still gliding: on an
+   iPhone that stops the glide or makes it jump, and other browsers ignore it. */
+(() => {
+  const reel = document.querySelector('[data-reel]');
+  if (!reel) return;
+  reel.classList.add('live');   // from here on the strip has its controls and its loop (see site.css)
+  const BEFORE = 3;             // copies laid before the home copy
+  const views = [...reel.querySelectorAll('.reel-view')], picks = [...reel.querySelectorAll('.pick button')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const st = new Map(views.map(v => [v, { built: false, w: 0, left: null, touch: false, drag: null, t: 0, extra: 0 }]));
+  let active = views.find(v => !v.hidden) || views[0];
+
+  // one set's width, measured (it is a fraction of a pixel on most screens); a hidden view keeps its last width
+  const measure = v => { const s = st.get(v); if (!s.built) return 0; const w = s.after.getBoundingClientRect().left - s.first.getBoundingClientRect().left; if (w > 0) s.w = w; return w; };
+  // lay the copies and bring the pictures in (the copies are the same files, so they cost no extra download)
+  const build = v => {
+    const s = st.get(v); if (s.built) return; s.built = true;
+    const list = v.querySelector('.strip'), items = [...list.children];
+    for (const img of list.querySelectorAll('img')) img.loading = 'eager';
+    s.list = list; s.n = items.length;
+    s.copy = () => items.map(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); const img = c.querySelector('img'); if (img) img.alt = ''; return c; });
+    for (let i = 0; i < BEFORE; i++) list.prepend(...s.copy());
+    list.append(...s.copy());
+    s.first = items[0]; s.after = list.children[s.n * (BEFORE + 1)];
+    // start with the last picture of the set showing at the left edge, and make sure the right edge cuts a picture
+    // too (not the join between two), so both edges say there is more
+    if (measure(v)) {
+      const cw = v.clientWidth; let peek = Math.max(32, Math.min(120, cw * 0.1)), x = 0;
+      // d = how far the join after this picture sits past the right edge; if it is within 32 px of the edge, shift
+      // the start so that join is 48 px past it and the next picture is plainly cut
+      for (const li of items) { x += li.getBoundingClientRect().width; const d = x + peek - cw; if (Math.abs(d) < 32) { peek += 48 - d; break; } if (d > 0) break; }
+      v.scrollLeft = s.w * BEFORE - peek;
+    }
+  };
+  // while it moves forward: keep at least a set of pictures ahead by adding a copy at the far end (nothing shifts)
+  const grow = v => { const s = st.get(v); if (s.built && s.w && s.extra < 60 && v.scrollLeft > v.scrollWidth - v.clientWidth - s.w) { s.list.append(...s.copy()); s.extra++; } };
+  // at rest only: step back into the home copy, then take away the copies that were added ahead
+  const settle = v => {
+    const s = st.get(v); if (!s.built || s.touch || s.drag || !(measure(v) > 0)) return;
+    const lo = s.w * (BEFORE - 0.5), x = v.scrollLeft, to = ((x - lo) % s.w + s.w) % s.w + lo;
+    if (Math.abs(to - x) > 1) v.scrollLeft = to;
+    for (; s.extra > 0; s.extra--) for (let i = 0; i < s.n; i++) s.list.lastElementChild.remove();
+  };
+  // 'at rest' is decided twice over: the browser's own scrollend where it sends one, and in any case a pause in the
+  // scroll events followed by a second look a moment later (some engines send no scrollend for a wheel or a trackpad)
+  const rest = v => { const s = st.get(v); clearTimeout(s.t); s.t = setTimeout(() => { const x = v.scrollLeft; s.t = setTimeout(() => { if (v.scrollLeft === x) settle(v); else rest(v); }, 90); }, 170); };
+
+  for (const v of views) {
+    const s = st.get(v);
+    v.addEventListener('scrollend', () => { clearTimeout(s.t); settle(v); });
+    v.addEventListener('scroll', () => { grow(v); rest(v); }, { passive: true });
+    // a finger coming down stops any glide, so that is a moment of rest too: step back before the finger takes hold
+    // (the step is by whole sets, so nothing is seen to move)
+    v.addEventListener('touchstart', () => { clearTimeout(s.t); settle(v); s.touch = true; }, { passive: true });
+    for (const t of ['touchend', 'touchcancel']) v.addEventListener(t, e => { s.touch = [...e.touches].some(f => v.contains(f.target)); if (!s.touch) rest(v); }, { passive: true });
+    // a mouse can drag the strip (a finger and a trackpad scroll it natively)
+    const drop = () => { if (!s.drag) return; s.drag = null; v.classList.remove('dragging'); settle(v); };
+    v.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0 || !s.built) return; s.drag = { x: e.clientX, left: v.scrollLeft, moved: false, id: e.pointerId }; });
+    v.addEventListener('pointermove', e => {
+      const d = s.drag; if (!d) return;
+      if (e.pointerId !== d.id || !(e.buttons & 1)) { drop(); return; }   // the button was let go somewhere else
+      const dx = e.clientX - d.x; if (!d.moved) { if (Math.abs(dx) < 6) return; d.moved = true; v.classList.add('dragging'); try { v.setPointerCapture(d.id); } catch (err) {} }
+      let x = d.left - dx; if (s.w) { const lo = s.w * (BEFORE - 0.5); while (x < lo) { x += s.w; d.left += s.w; } while (x >= lo + s.w) { x -= s.w; d.left -= s.w; } }
+      v.scrollLeft = x; e.preventDefault();
+    });
+    for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) v.addEventListener(t, drop);
+    addEventListener('pointerup', drop); addEventListener('blur', drop);
+  }
+  // back and forward: most of a screenful at a time
+  for (const b of reel.querySelectorAll('.step button')) b.addEventListener('click', () => {
+    if (!st.get(active).built) build(active);
+    settle(active);
+    active.scrollBy({ left: +b.dataset.step * active.clientWidth * 0.8, behavior: still.matches ? 'auto' : 'smooth' });
+  });
+  // the other city's pictures: its first few once the board has been looked at for a moment, all of them as soon as
+  // the visitor reaches for the toggle (so the switch is instant), none at all for a visitor who is saving data
+  const other = () => views.find(v => v !== active && !st.get(v).built);
+  const warm = all => { const v = other(); if (!v || (navigator.connection && navigator.connection.saveData)) return; const imgs = [...v.querySelectorAll('.strip img')]; for (const img of all ? imgs : [imgs[imgs.length - 1], ...imgs.slice(0, 4)]) if (img) img.loading = 'eager'; };
+  const pick = reel.querySelector('.pick');
+  if (pick) for (const t of ['pointerenter', 'focusin', 'touchstart']) pick.addEventListener(t, () => warm(true), { passive: true });
+  // which city: each keeps its own place
+  for (const b of picks) b.addEventListener('click', () => {
+    const next = views.find(v => v.dataset.set === b.dataset.city);
+    if (!next || next === active) return;
+    const was = st.get(active); was.left = active.scrollLeft; was.touch = false; was.drag = null; clearTimeout(was.t); active.classList.remove('dragging');
+    active.hidden = true; next.hidden = false; active = next;
+    for (const p of picks) p.setAttribute('aria-pressed', String(p === b));
+    const s = st.get(next);
+    if (!s.built) build(next);
+    else { const old = s.w; if (s.left !== null) next.scrollLeft = measure(next) > 0 && old ? s.left * s.w / old : s.left; settle(next); }
+  });
+  // the pictures are fetched when the board is a screen away; a resize keeps the same pictures in view
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { build(active); o.disconnect(); } }, { rootMargin: '100% 0px' }).observe(reel);
+    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { setTimeout(warm, 1200); o.disconnect(); } }, { threshold: 0.5 }).observe(reel);
+  } else build(active);
+  if ('ResizeObserver' in window) new ResizeObserver(() => { const s = st.get(active); if (!s.built || !s.w) return; const was = s.w, at = active.scrollLeft; if (measure(active) > 0 && Math.abs(s.w - was) > 0.5) active.scrollLeft = at * s.w / was; }).observe(reel);
 })();
 
 /* The cover wordmark inks in as the page arrives: the fill follows the typeface and the cover photograph, never
