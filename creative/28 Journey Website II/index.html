@@ -17,9 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/catalogue/running-hackathon-wordmark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/inter-tight-latin.woff2">
-  <link rel="stylesheet" href="site.css?v=1130b">
+  <link rel="stylesheet" href="site.css?v=1130c">
   <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("ink");setTimeout(function(){d.classList.remove("ink")},5000)}})(document.documentElement)</script>
-  <script src="site.js?v=1130b" defer></script>
+  <script src="site.js?v=1130c" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#sponsor">Skip to sponsor details</a>
@@ -55,7 +55,7 @@
 </header>
 
 <main>
-  <div class="stack">
+  <div class="cover-hold">
   <section class="cover" id="cover" data-nav="">
     <picture class="photo">
       <source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/journey/evening-lap-tall-750.webp" width="750" height="1333">
@@ -64,6 +64,7 @@
     <h1><img class="mark" src="../../assets/catalogue/running-hackathon-wordmark.svg" alt="Running Hackathon" width="126" height="46"></h1>
     <p class="line">San Francisco, spring 2027</p>
   </section>
+  </div>
 
   <section class="rule" id="rule" data-nav="rule">
     <span class="bar-line" aria-hidden="true"></span>
@@ -87,7 +88,7 @@
         <a class="filmcard film-live" href="https://djjr1drlf4hlxylk.public.blob.vercel-storage.com/videos/runhack-overview-20260912-1080p.mp4" data-film>
           <picture class="film-still"><source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/film/runs-portrait.jpg" width="720" height="1278"><img src="../../assets/film/runs-1600.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></picture>
           <video class="loop" muted playsinline loop preload="none" data-wide="../../assets/journey/london-loop-wide.mp4" data-tall="../../assets/journey/london-loop-tall.mp4" aria-hidden="true" tabindex="-1"></video><span class="shutter" aria-hidden="true"></span>
-          <span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5l12.5 7.5L8 19.5z" fill="currentColor"/></svg></span><span class="play">Watch London in 90 seconds</span>
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5l12.5 7.5L8 19.5z" fill="currentColor"/></svg>Watch London in 90 seconds</span>
         </a>
         <button type="button" class="film-pause" aria-label="Pause the moving picture" aria-pressed="false"><i></i><i></i></button>
       </figure>
@@ -118,8 +119,6 @@
     </div>
   </section>
 
-  </div>
-
   <section class="reach" id="impact" data-nav="impact"><span id="numbers"></span>
     <div class="wrap">
       <div class="reach-words">
@@ -147,9 +146,9 @@
       <p class="sub">32 teams, five and a half hours.</p>
     </div>
     <div class="lane lane-2 reel" data-reel>
-      <div class="pick" role="group" aria-label="Photographs from"><button type="button" aria-pressed="true" data-city="london">London</button><button type="button" aria-pressed="false" data-city="barcelona">Barcelona</button></div>
-      <div class="step"><button type="button" class="step-back" aria-label="Previous photographs" data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button><button type="button" aria-label="Next photographs" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button></div>
-      <div class="reel-view" role="group" tabindex="0" aria-label="Photographs from London" data-set="london"><ul class="strip">
+      <div class="pick" role="group" aria-label="Photographs from"><button type="button" aria-pressed="true" aria-controls="photos-london" data-city="london">London</button><button type="button" aria-pressed="false" aria-controls="photos-barcelona" data-city="barcelona">Barcelona</button></div>
+      <div class="step"><button type="button" class="step-back" aria-label="Previous photographs" aria-controls="photos-london" data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button><button type="button" aria-label="Next photographs" aria-controls="photos-london" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button></div>
+      <div class="reel-view" id="photos-london" role="group" tabindex="0" aria-label="Photographs from London" data-set="london"><ul class="strip">
         <li><img src="../../assets/journey/strip/laughing-lap-c-960.webp" style="--ar:1.6;--pos:42% 60%" alt="A runner laughs and waves, phone in hand, with London Stadium behind her." width="960" height="540" loading="lazy" decoding="async" draggable="false"></li>
         <li><img src="../../assets/journey/strip/london-welcome-560.webp" style="--ar:0.8" alt="People at the welcome table beside the Running Hackathon banner and the pink London Marathon Community Track sign." width="560" height="700" loading="lazy" decoding="async" draggable="false"></li>
         <li><img src="../../assets/journey/strip/welcome-talk-960.webp" style="--ar:1.5" alt="Two organisers, one in an Arsenal shirt, welcome participants beside the London Marathon Community Track sign." width="960" height="640" loading="lazy" decoding="async" draggable="false"></li>
@@ -167,7 +166,7 @@
         <li><img src="../../assets/journey/strip/pitch-on-track-960.webp" style="--ar:1.5" alt="A participant kneels with a microphone while presenting a project beside a screen on the London track." width="960" height="640" loading="lazy" decoding="async" draggable="false"></li>
         <li><img src="../../assets/journey/strip/celebrate-960.webp" style="--ar:1.5" alt="Three participants jump in celebration in front of the London audience." width="960" height="640" loading="lazy" decoding="async" draggable="false"></li>
       </ul></div>
-      <div class="reel-view" role="group" tabindex="0" aria-label="Photographs from Barcelona" data-set="barcelona" hidden><ul class="strip">
+      <div class="reel-view" id="photos-barcelona" role="group" tabindex="0" aria-label="Photographs from Barcelona" data-set="barcelona" hidden><ul class="strip">
         <li><img src="../../assets/journey/strip/sagrada-familia-560.webp" style="--ar:0.8" alt="The spires of the Sagrada Família in Barcelona lit by late sun against a deep blue sky." width="560" height="700" loading="lazy" decoding="async" draggable="false"></li>
         <li><img src="../../assets/journey/strip/rooftop-banner-560.webp" style="--ar:0.8" alt="The Running Hackathon v.02 Barcelona banner standing on the sunny rooftop terrace among trees and aloe plants." width="560" height="700" loading="lazy" decoding="async" draggable="false"></li>
         <li><img src="../../assets/journey/strip/co-hosting-560.webp" style="--ar:0.8" alt="An organiser speaks into a microphone on the Barcelona rooftop while a co-host in a lilac sports top looks on." width="560" height="700" loading="lazy" decoding="async" draggable="false"></li>
@@ -199,15 +198,17 @@
   <section class="barcelona" data-nav="barcelona">
     <picture class="photo"><source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/catalogue/barcelona/seafront-pace-640.webp 640w, ../../assets/catalogue/barcelona/seafront-pace-1200.webp 1200w" sizes="100vw" width="1200" height="2133"><img src="../../assets/journey/seafront-wide-1280.webp" srcset="../../assets/journey/seafront-wide-768.webp 768w, ../../assets/journey/seafront-wide-1280.webp 1280w, ../../assets/journey/seafront-wide-1920.webp 1920w" sizes="100vw" alt="Two shirtless runners in caps under a blue Barcelona sky, one checking his phone." width="1920" height="1080" loading="lazy" decoding="async"></picture>
     <div class="bcn-words">
+      <div class="bcn-sky">
       <h2 class="h">So we flew to Barcelona and did it again.</h2>
       <p class="sub">September 2026, with the <span class="cch"><img src="../../assets/deck/23-claude-house-star.png" alt="" width="64" height="64" loading="lazy">Claude Community House.</span></p>
-      <pre class="gitlog" aria-hidden="true">$ git log --oneline -1
-● 240926b  barcelona: second run, on the seafront</pre>
+      </div>
     </div>
   </section>
 
   <section class="bfilm" id="barcelona-film" data-nav="barcelona">
     <div class="wrap">
+      <pre class="gitlog" aria-hidden="true">$ git log --oneline -1
+● 240926b  barcelona: second run, on the seafront</pre>
       <figure class="film film-b">
         <picture class="film-still"><source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/film/barcelona-runs.jpg" width="720" height="1280"><img src="../../assets/film/barcelona-wide.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
         <video class="loop" muted playsinline loop preload="none" data-wide="../../assets/journey/barcelona-loop-wide.mp4" data-tall="../../assets/journey/barcelona-loop-tall.mp4" aria-label="Runners on the Barcelona seafront talking to their phones, from the event film."></video>
