@@ -1,7 +1,7 @@
 /* Running Hackathon San Francisco: an ordinary page that scrolls, with a little of the old film left in it.
    Sections sit in the document one after another and the bar at the top links to them. The reader's scroll is
    never held and nothing waits for it. What answers the scroll is listed at the foot of this file ("how the page
-   moves"): the pink band rises over the cover photograph, a cover slides off the London film, and the hedgehog
+   moves"): the first track board rises over the cover photograph, a cover slides off the London film, and the hedgehog
    runs in once. All of it is CSS that the browser runs on its graphics thread. The photographs on the track
    board are a strip the visitor scrolls sideways by hand.
    The first half of this file is the type, the colours and the components (buttons, menu, film card, press
@@ -118,7 +118,8 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
 /* ==================== the page ==================== */
 :root{--m:clamp(20px,5vw,96px);--bar:clamp(56px,4.5vw,68px);--barfs:clamp(.875rem,1.02vw,1rem);--gap:clamp(14px,1.8vw,28px);
   --d1:clamp(2.6rem,6.2vw,6.6rem);--d2:clamp(2.1rem,4.4vw,4.6rem);--d3:clamp(1.5rem,3vw,3.1rem);
-  --lead:clamp(1.0625rem,1.55vw,1.6rem);--small:clamp(1rem,1.05vw,1.0625rem);--block:clamp(64px,9vw,150px);--svh:1vh;--cover:max(calc(var(--svh)*92),460px)}
+  --lead:clamp(1.0625rem,1.55vw,1.6rem);--small:clamp(1rem,1.05vw,1.0625rem);--block:clamp(64px,9vw,150px);--svh:1vh;--cover:max(calc(var(--svh)*92),460px);
+  --board:max(520px,calc(var(--svh)*100 - var(--bar)));--runner:calc((var(--board) - 3px)*.9728)}   /* --board: a track board is one screen under the bar; --runner: the widest the runner's photograph on the first board may be, 1.9 times its height (51.2% of the board inside its 3px top line) */
 /* --svh is a hundredth of the screen's height with the browser's bars showing; an iPhone too old to know that unit
    (before iOS 15.4) gets the plain height, so no section built on it loses its height there */
 @supports (height:100svh){:root{--svh:1svh}}
@@ -132,7 +133,7 @@ html{scroll-padding-top:var(--bar);background:var(--ink)}
 body{overflow-x:clip}
 main section{position:relative}
 .wrap{padding-inline:var(--m)}
-.rule .wrap,.quote,.rain,.reach .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.quote,.rain,.reach .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
 
 /* a photograph in a window */
 .win{margin:0;overflow:hidden;overflow:clip;border-radius:var(--r);background:rgba(21,23,28,.12)}
@@ -188,17 +189,30 @@ html:not(.js) .cover .line{top:var(--bar)}
   .cover h1,html:not(.js) .cover h1{left:var(--m);top:calc(var(--bar) + 6px + clamp(1.9rem,4.6vw,2.6rem));width:min(62%,30rem)}
 }
 
-/* ---------- the rule ---------- */
-.rule{background:var(--track);border-top:3px solid #fff;padding-top:clamp(40px,6.4vw,112px)}
-.rule .wrap{align-items:end}
-.rule-words{grid-column:1/8;align-self:start;padding:clamp(0px,2.4vw,44px) 0 clamp(40px,6vw,110px)}
-.rule h2{font-size:var(--d1);max-width:8.4em}
-.rule .sub{font-size:var(--lead);margin-top:1.15em;max-width:20em}
-.rule-photo{grid-column:8/13;aspect-ratio:10/11;border-radius:var(--r) var(--r) 0 0;--pos:58% 100%}
+/* ---------- the rule: the first of the three track boards (the lanes are set out under "the track", below) ----------
+   One screen of track. The sentence has the second lane to itself. In the third, the second line sits on the
+   track and the runner's photograph stands beside it, from that lane's top line down to the foot of the board
+   and from the eighth column to the right edge of the screen, so his whole stride and the track under his feet
+   are in the picture. The photograph is 16:9 and his hair and shoes are 2% and 5% from its edges, so its box is
+   never wider than 1.9 times its height (--runner): on a short or very wide window it keeps to the right edge
+   and starts a little right of the eighth column. The London film under it opens out of the photograph's column,
+   wherever that is (.shutter). On a phone the board takes a closer look at the track,
+   which leaves three lanes: the sentence, the runner from edge to edge, the second line. */
+.field.rule{height:var(--board);border-top:3px solid #fff;overflow:visible;
+  --c8:calc(var(--m) + (100% - 2*var(--m) - 11*var(--gap))*7/12 + 7*var(--gap))}   /* .field.rule, to outrank .field further down: this board must not be clipped (.bar-line stands above it and site.js watches for it), so only its ground is; --c8 is where the eighth of twelve columns starts */
+.rule>.ground{overflow:hidden;overflow:clip}
+.rule .lane-1 .h{font-size:var(--d1)}
+.rule .lane-2{right:auto;width:calc((100% - 2*var(--m) - 11*var(--gap))/2 + 5*var(--gap))}   /* six columns */
+.rule .sub{font-size:var(--lead);max-width:25em;text-wrap:balance}   /* two even lines where the lane is wide enough */
+.rule-photo{position:absolute;top:48.8%;bottom:0;right:0;width:min(calc(100% - var(--c8)),var(--runner));--pos:56% 27%}
 @media (max-width:760px){
-  .rule .wrap{display:block}
-  .rule-words{padding-bottom:clamp(28px,8vw,48px)}
-  .rule-photo{aspect-ratio:4/5;--pos:50% 100%}
+  /* at one and a half times the height the photograph's lines fall at 25.8 to 27.9% and 71 to 73.2% of the board */
+  .field.rule>.ground img{height:150%}
+  .rule .lane-1{top:0;height:25.8%}
+  .rule .lane-1 .h{font-size:min(var(--d1),12.5vw)}   /* the width cap only bites when the visitor has set a larger text size: two lines must stay inside the lane */
+  .rule-photo{top:27.9%;bottom:auto;height:43.1%;left:0;width:auto;--pos:56% 50%}
+  .rule .lane-2{top:73.2%;height:26.8%;right:var(--m);width:auto}
+  .rule .sub{max-width:none;font-size:min(1.1875rem,5.94vw)}
 }
 
 /* ---------- London ---------- */
@@ -210,7 +224,8 @@ html:not(.js) .cover .line{top:var(--bar)}
 .film-still img{width:100%;height:100%;object-fit:cover}
 .film video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;visibility:hidden}
 .film.rolling video{visibility:visible}
-.shutter{display:none;position:absolute;left:0;top:0;bottom:0;width:59.5%;background:var(--ink)}
+.shutter{display:none;position:absolute;left:0;top:0;bottom:0;background:var(--ink);
+  width:calc(100% + var(--m) - min(100% + var(--m) - (100% - 11*var(--gap))*7/12 - 7*var(--gap),var(--runner)))}   /* up to the left edge of the runner's photograph on the board above: the eighth column, or further right when that photograph is at its widest */
 .film-live{aspect-ratio:2.3/1}
 /* never taller than the screen, so the whole card (and its fully opened picture) is in view wherever a link lands;
    the width is stated so the limit trims the picture instead of narrowing the card */
@@ -306,9 +321,11 @@ html:not(.js) .film-pause{display:none}
 .strip li{flex:none;height:100%}
 .strip img{height:100%;width:auto;aspect-ratio:var(--ar,1.5);object-fit:cover;object-position:var(--pos,50% 50%);max-width:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 /* Its controls sit on the photographs on a slab of the bar's ink and speak as the bar does: both cities in white,
-   the one being shown underlined; where there is a mouse, a back and a forward arrow on the same ink. */
+   the one being shown underlined; beside them a back and a forward arrow on the same ink. The arrows are there on
+   every kind of screen: on a phone they are what says the strip moves sideways. */
 .pick,.step{position:absolute;z-index:2;bottom:clamp(12px,1vw,16px);display:flex;background:var(--ink)}
 .pick{left:var(--m);padding:0 .35em}
+@media (max-width:360px){.pick{padding:0 .1em}.pick button{padding:0 .4em;font-size:min(.875rem,4.4vw)}.pick button::after{left:.4em;right:.4em}}   /* a narrow phone: keep some photograph showing between the two slabs */
 .pick button,.step button{position:relative;height:44px;margin:0;border:0;background:none;color:#fff;font:800 clamp(.875rem,1.2vw,1.1875rem)/1 'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.012em;cursor:pointer}
 .pick button{padding:0 .55em;opacity:.72}
 .pick button::after{content:"";position:absolute;left:.55em;right:.55em;bottom:calc(50% - .5em - 6px);height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s cubic-bezier(.3,0,.1,1)}
@@ -321,7 +338,8 @@ html:not(.js) .film-pause{display:none}
 .pick button:focus-visible,.step button:focus-visible{z-index:1}
 @media (hover:hover){.pick button:hover{opacity:1}.step button:hover{background:var(--track);color:var(--ink)}}
 @media (prefers-reduced-motion:reduce){.pick button::after,.step button{transition:none}}
-@media (any-pointer:fine){.reel.live .step{display:flex}.reel.live .reel-view{cursor:grab}.reel.live .reel-view.dragging{cursor:grabbing}}
+.reel.live .step{display:flex}
+@media (any-pointer:fine){.reel.live .reel-view{cursor:grab}.reel.live .reel-view.dragging{cursor:grabbing}}
 /* Until the strip's own script has taken hold (it marks the strip .live), and if it never does, there is no loop and
    there are no controls: the two cities simply follow one another in one strip that scrolls sideways. */
 .reel:not(.live) .pick{display:none}
@@ -391,9 +409,11 @@ html:not(.js) .film-pause{display:none}
   .sf .sit{height:clamp(50px,14vw,72px)}
 }
 
-/* an upright tablet (761 to 960 px wide, taller than wide): the two track boards and the cover get sizes of their own */
+/* an upright tablet (761 to 960 px wide, taller than wide): the three track boards and the cover get sizes of their own */
 @media (min-width:761px) and (max-width:960px) and (orientation:portrait){
   .cover .photo img{object-position:64% 30%}
+  .rule .lane-1 .h{font-size:min(10.6vw,5.4rem)}
+  .rule .sub{font-size:clamp(1.0625rem,2.6vw,1.4rem)}
   .distance .lane-1 .h{font-size:min(10.6vw,5.4rem)}
   .distance .lane-3 .h{font-size:clamp(1.5rem,4.1vw,2.3rem)}
   .sf .lane-1 .h{font-size:clamp(3.3rem,11vw,5.6rem)}
@@ -403,10 +423,11 @@ html:not(.js) .film-pause{display:none}
 }
 /* a phone on its side (up to 760 px wide): the tall crops would each be two screens high, so the wide ones are used */
 @media (max-width:760px) and (orientation:landscape){
-  .rule-photo,.rain-1,.rain-2,.barcelona .photo{aspect-ratio:16/9}
+  .rain-1,.rain-2,.barcelona .photo{aspect-ratio:16/9}
   .film-live{aspect-ratio:2.3/1}
   .film-b{width:min(100%,calc(calc(var(--svh)*78)*16/9));aspect-ratio:16/9}
   .reach-photo{width:min(100%,calc(calc(var(--svh)*80)*8/9))}
+  .rule-photo{--pos:56% 5%}   /* the box is about three times as wide as it is high: keep his head and his phone */
   /* the wide photograph is used here, with the runners' caps a third of the way across: the headline keeps to the sky */
   .bcn-words h2{right:auto;width:36vw;font-size:clamp(1.5rem,4.4vw,2.1rem)}
 }
@@ -441,7 +462,7 @@ html:not(.js) .film-pause{display:none}
 /* ==================== how the page moves ====================
    The page scrolls by itself and nothing holds it. What answers it is the browser's own and changes transform
    only, so it runs on the graphics thread; with reduced motion, or where a browser cannot do it, the page is still.
-   1. Covering. The cover photograph stays where it is while the pink band rises over it; the same for Barcelona's
+   1. Covering. The cover photograph stays where it is while the first track board rises over it; the same for Barcelona's
       photograph and its film on a wide screen. That is position: sticky; nothing is animated.
    2. Opening. As the London film comes up a wide screen, a cover slides off its picture, out of the column of
       the runner's window above it. The label and the pause button never move.
@@ -449,7 +470,7 @@ html:not(.js) .film-pause{display:none}
    (The photographs on the track board are not moved by the page at all: the visitor scrolls them sideways. The
    figures are simply printed.) */
 /* The cover's box is twice the cover's height less the bar; the cover sticks at the top of it and everything after
-   is pulled up over the spare half. So the photograph stays put for exactly as long as the pink band takes to
+   is pulled up over the spare half. So the photograph stays put for exactly as long as the track board takes to
    reach the bar, whatever the band's own height, and then leaves with the page, out of sight behind the band and
    the bar. Nothing has to be switched off or on. */
 .cover-hold{position:relative;z-index:0;height:calc(var(--cover)*2 - var(--bar));background:var(--ink)}
@@ -458,7 +479,7 @@ html:not(.js) .film-pause{display:none}
 .rule,.london{z-index:1}
 .stack{position:relative}
 .stack>.bfilm{z-index:1}
-/* an unseen column standing over the cover, from far above the page down to one pixel short of where the pink band
+/* an unseen column standing over the cover, from far above the page down to one pixel short of where the track board
    meets the bar: while any of it is on screen the bar is clear, and site.js watches for the moment none is (a jump
    straight past it is caught too, which a thin line would miss) */
 .bar-line{position:absolute;left:0;width:1px;top:-400vh;bottom:calc(100% + var(--bar) + 4px);pointer-events:none}

@@ -239,7 +239,16 @@
     }
     active.scrollTo({ left: goal, behavior: still.matches ? 'auto' : 'smooth' });
   };
-  for (const b of steps) b.addEventListener('click', () => step(+b.dataset.step, false));
+  for (const b of steps) {
+    b.addEventListener('click', () => step(+b.dataset.step, false));
+    // On a touch screen a tap that lands while the strip is still gliding from a swipe is taken by the browser as
+    // "stop" and no click follows, so the arrow would seem dead: step when the finger lifts (if it has not moved),
+    // and call off the click that would otherwise follow.
+    let down = null;
+    b.addEventListener('touchstart', e => { const t = e.changedTouches[0]; down = { x: t.clientX, y: t.clientY }; }, { passive: true });
+    b.addEventListener('touchend', e => { const t = e.changedTouches[0], d = down; down = null; if (!d || !e.cancelable || Math.hypot(t.clientX - d.x, t.clientY - d.y) > 10) return; e.preventDefault(); step(+b.dataset.step, false); });
+    b.addEventListener('touchcancel', () => { down = null; }, { passive: true });
+  }
   // the left and right arrow keys do the same from anywhere in the strip or its controls
   reel.addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return; e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1, e.repeat); }, true);
   // the other city's pictures: its first few once the board has been looked at for a moment, all of them as soon as
