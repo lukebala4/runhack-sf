@@ -1,7 +1,7 @@
 /* Running Hackathon San Francisco: an ordinary page that scrolls, with a little of the old film left in it.
    Sections sit in the document one after another and the bar at the top links to them. The reader's scroll is
    never held and nothing waits for it. What answers the scroll is listed at the foot of this file ("how the page
-   moves"): the first track board rises over the cover photograph, a cover slides off the London film, and the hedgehog
+   moves"): the rule (a track board on a phone, a pink band on wider screens) rises over the cover photograph, a cover slides off the London film, and the hedgehog
    runs in once. All of it is CSS that the browser runs on its graphics thread. The photographs on the track
    board are a strip the visitor scrolls sideways by hand.
    The first half of this file is the type, the colours and the components (buttons, menu, film card, press
@@ -53,6 +53,12 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
   .bar-nav a:hover::after{transform:scaleX(1)}
 }
 .menu-btn.on-dark[aria-expanded="true"]{background:var(--track)}
+/* "Sign up" stands beside "Join as a sponsor" in the bar, so both are always in view. The sign-up page is still to
+   come: until the link has an address it is a placeholder (role and aria-disabled say so), drawn in the sponsor
+   button's shape but in outline, and it does nothing. Give the <a> an href and it becomes a working button. */
+.btn.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff;cursor:default}
+.btn.ghost[href]{cursor:pointer}
+@media (hover:hover){.btn.ghost:hover{background:none}.btn.ghost[href]:hover{background:#fff;color:var(--ink)}}
 .btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 /* white controls sit on the ink bar, on photographs and on film: an ink gap, then a white ring, shows on all three */
 .btn.on-dark:focus-visible,.menu-btn.on-dark:focus-visible,.film-pause:focus-visible,.player-close:focus-visible,.pick button:focus-visible,.step button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
@@ -118,8 +124,7 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
 /* ==================== the page ==================== */
 :root{--m:clamp(20px,5vw,96px);--bar:clamp(56px,4.5vw,68px);--barfs:clamp(.875rem,1.02vw,1rem);--gap:clamp(14px,1.8vw,28px);
   --d1:clamp(2.6rem,6.2vw,6.6rem);--d2:clamp(2.1rem,4.4vw,4.6rem);--d3:clamp(1.5rem,3vw,3.1rem);
-  --lead:clamp(1.0625rem,1.55vw,1.6rem);--small:clamp(1rem,1.05vw,1.0625rem);--block:clamp(64px,9vw,150px);--svh:1vh;--cover:max(calc(var(--svh)*92),460px);
-  --board:max(520px,calc(var(--svh)*100 - var(--bar)));--runner:calc((var(--board) - 3px)*.9728)}   /* --board: a track board is one screen under the bar; --runner: the widest the runner's photograph on the first board may be, 1.9 times its height (51.2% of the board inside its 3px top line) */
+  --lead:clamp(1.0625rem,1.55vw,1.6rem);--small:clamp(1rem,1.05vw,1.0625rem);--block:clamp(64px,9vw,150px);--svh:1vh;--cover:max(calc(var(--svh)*92),460px)}
 /* --svh is a hundredth of the screen's height with the browser's bars showing; an iPhone too old to know that unit
    (before iOS 15.4) gets the plain height, so no section built on it loses its height there */
 @supports (height:100svh){:root{--svh:1svh}}
@@ -133,7 +138,7 @@ html{scroll-padding-top:var(--bar);background:var(--ink)}
 body{overflow-x:clip}
 main section{position:relative}
 .wrap{padding-inline:var(--m)}
-.quote,.rain,.reach .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.quote,.sauna,.reach .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
 
 /* a photograph in a window */
 .win{margin:0;overflow:hidden;overflow:clip;border-radius:var(--r);background:rgba(21,23,28,.12)}
@@ -149,7 +154,7 @@ main section{position:relative}
 .bar-nav a::after{content:"";position:absolute;left:0;right:0;bottom:.18em;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s cubic-bezier(.3,0,.1,1)}
 .bar-nav a:focus-visible::after,.bar-nav a[aria-current]::after{transform:scaleX(1)}
 .bar-mark,.bar-nav{transition:opacity .18s}
-.bar-cta{margin-left:auto}
+.bar-signup{margin-left:auto}
 .bar .menu-list{box-shadow:0 0 0 1px rgba(255,255,255,.22)}
 .menu-film{margin-bottom:.8em;padding-bottom:.9em!important;border-bottom:1px solid rgba(255,255,255,.3)}
 .menu-list [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
@@ -163,6 +168,7 @@ main section{position:relative}
   .bar-mark{margin-right:auto}
   .bar .btn{min-height:44px;padding-block:0}
   .bar .menu-btn{min-width:44px;min-height:44px}
+  .bar-signup{margin-left:0}
   .bar .menu{position:static}
   .bar .menu-list{position:fixed;left:0;right:0;top:var(--bar);max-height:calc(100dvh - var(--bar));overflow:auto;overscroll-behavior:contain;min-width:0;border-radius:0;box-shadow:none;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22);padding:8px var(--m) 24px;font-size:1.25rem}
   .bar .menu-list a{padding:.62em 0}
@@ -170,6 +176,17 @@ main section{position:relative}
   .bar .menu-list .menu-mail{font-size:.85em;padding-block:1em .2em}
   .bar .menu-list a.menu-small{font-size:.8em}
   .menu-here{margin-bottom:.4em;padding-bottom:.4em;border-bottom:1px solid rgba(255,255,255,.3)}
+}
+/* a phone: the wordmark, both buttons and the menu share one row, so the buttons lose their arrow and some padding;
+   under 375px there is no room for the wordmark as well (the cover and the foot of the page still carry it) */
+@media (max-width:760px){
+  .bar{gap:6px}
+  .bar .btn{padding-inline:.72em}
+  .bar .btn svg{display:none}
+}
+@media (max-width:374px){
+  .bar-mark{display:none}
+  .bar-signup{margin-left:auto}
 }
 @media (prefers-reduced-motion:reduce){.bar,.bar-nav a::after{transition:none}}
 
@@ -179,7 +196,7 @@ main section{position:relative}
 .cover .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .cover h1{position:absolute;left:21.5%;top:calc(var(--bar)*.84);width:min(33.5%,calc(var(--svh)*60))}
 .cover .mark{width:100%;height:auto;filter:brightness(0) invert(1)}
-.cover .line{position:absolute;top:0;height:var(--bar);right:calc(var(--m) + var(--barfs)*15.2 + clamp(8px,1vw,16px));display:flex;align-items:center;font-weight:700;font-size:clamp(1rem,1.75vw,1.75rem);letter-spacing:-.012em;white-space:nowrap}
+.cover .line{position:absolute;top:0;height:var(--bar);right:calc(var(--m) + var(--barfs)*20.6 + clamp(8px,1vw,16px)*2);display:flex;align-items:center;font-weight:700;font-size:clamp(1rem,1.75vw,1.75rem);letter-spacing:-.012em;white-space:nowrap}
 /* without script the bar is solid from the start, so the cover's own words step below it */
 html:not(.js) .cover h1{top:calc(var(--bar) + 14px)}
 html:not(.js) .cover .line{top:var(--bar)}
@@ -189,30 +206,35 @@ html:not(.js) .cover .line{top:var(--bar)}
   .cover h1,html:not(.js) .cover h1{left:var(--m);top:calc(var(--bar) + 6px + clamp(1.9rem,4.6vw,2.6rem));width:min(62%,30rem)}
 }
 
-/* ---------- the rule: the first of the three track boards (the lanes are set out under "the track", below) ----------
-   One screen of track. The sentence has the second lane to itself. In the third, the second line sits on the
-   track and the runner's photograph stands beside it, from that lane's top line down to the foot of the board
-   and from the eighth column to the right edge of the screen, so his whole stride and the track under his feet
-   are in the picture. The photograph is 16:9 and his hair and shoes are 2% and 5% from its edges, so its box is
-   never wider than 1.9 times its height (--runner): on a short or very wide window it keeps to the right edge
-   and starts a little right of the eighth column. The London film under it opens out of the photograph's column,
-   wherever that is (.shutter). On a phone the board takes a closer look at the track,
-   which leaves three lanes: the sentence, the runner from edge to edge, the second line. */
-.field.rule{height:var(--board);border-top:3px solid #fff;overflow:visible;
-  --c8:calc(var(--m) + (100% - 2*var(--m) - 11*var(--gap))*7/12 + 7*var(--gap))}   /* .field.rule, to outrank .field further down: this board must not be clipped (.bar-line stands above it and site.js watches for it), so only its ground is; --c8 is where the eighth of twelve columns starts */
+/* ---------- the rule ----------
+   On a phone it is the first of three track boards (the lanes are set out under "the track", below): the board
+   takes a closer look at the track (the ground photograph at one and a half times the height, so its lines fall at
+   25.8 to 27.9% and 71 to 73.2% of the board), which leaves three lanes: the sentence, the runner from edge to
+   edge, the second line.
+   On wider screens it is a plain band of the track's pink: the sentence and its second line on the left, the
+   runner's photograph standing on the band's foot from the eighth column (the owner tried the board there too and
+   it looked off). The London film under it opens out of that column (.shutter).
+   The second line is set larger than the other second lines on the page: it is the rule itself, said in full. */
+.field.rule{border-top:3px solid #fff;overflow:visible}   /* .field.rule, to outrank .field further down: this section must not be clipped (.bar-line stands above it and site.js watches for it), so only its ground is */
 .rule>.ground{overflow:hidden;overflow:clip}
-.rule .lane-1 .h{font-size:var(--d1)}
-.rule .lane-2{right:auto;width:calc((100% - 2*var(--m) - 11*var(--gap))/2 + 5*var(--gap))}   /* six columns */
-.rule .sub{font-size:var(--lead);max-width:25em;text-wrap:balance}   /* two even lines where the lane is wide enough */
-.rule-photo{position:absolute;top:48.8%;bottom:0;right:0;width:min(calc(100% - var(--c8)),var(--runner));--pos:56% 27%}
 @media (max-width:760px){
-  /* at one and a half times the height the photograph's lines fall at 25.8 to 27.9% and 71 to 73.2% of the board */
+  .field.rule{height:max(520px,calc(calc(var(--svh)*100) - var(--bar)))}
   .field.rule>.ground img{height:150%}
   .rule .lane-1{top:0;height:25.8%}
   .rule .lane-1 .h{font-size:min(var(--d1),12.5vw)}   /* the width cap only bites when the visitor has set a larger text size: two lines must stay inside the lane */
-  .rule-photo{top:27.9%;bottom:auto;height:43.1%;left:0;width:auto;--pos:56% 50%}
-  .rule .lane-2{top:73.2%;height:26.8%;right:var(--m);width:auto}
-  .rule .sub{max-width:none;font-size:min(1.1875rem,5.94vw)}
+  .rule-photo{position:absolute;left:0;right:0;top:27.9%;height:43.1%;--pos:56% 50%}
+  .rule .lane-2{top:73.2%;height:26.8%}
+  .rule .sub{font-size:min(1.3125rem,6.2vw)}
+}
+@media (min-width:761px){
+  .field.rule{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:var(--gap);align-items:start;padding:clamp(40px,6.4vw,112px) var(--m) 0}
+  .field.rule>.ground{display:none}
+  .rule .lane{position:static;display:block;height:auto}
+  .rule .lane-1{grid-column:1/8;grid-row:1;padding-top:clamp(0px,2.4vw,44px)}
+  .rule .lane-1 .h{font-size:var(--d1);max-width:8.4em}
+  .rule .lane-2{grid-column:1/8;grid-row:2;padding-bottom:clamp(40px,6vw,110px)}
+  .rule .sub{font-size:clamp(1.375rem,2.25vw,2.4rem);margin-top:.9em;max-width:19em}
+  .rule-photo{grid-column:8/13;grid-row:1/3;align-self:end;aspect-ratio:10/11;--pos:58% 100%}
 }
 
 /* ---------- London ---------- */
@@ -224,8 +246,7 @@ html:not(.js) .cover .line{top:var(--bar)}
 .film-still img{width:100%;height:100%;object-fit:cover}
 .film video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;visibility:hidden}
 .film.rolling video{visibility:visible}
-.shutter{display:none;position:absolute;left:0;top:0;bottom:0;background:var(--ink);
-  width:calc(100% + var(--m) - min(100% + var(--m) - (100% - 11*var(--gap))*7/12 - 7*var(--gap),var(--runner)))}   /* up to the left edge of the runner's photograph on the board above: the eighth column, or further right when that photograph is at its widest */
+.shutter{display:none;position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:calc((100% - 11*var(--gap))*7/12 + 7*var(--gap))}   /* up to where the eighth of twelve columns starts, which is the left edge of the runner's photograph above (the card is the full content width) */
 .film-live{aspect-ratio:2.3/1}
 /* never taller than the screen, so the whole card (and its fully opened picture) is in view wherever a link lands;
    the width is stated so the limit trims the picture instead of narrowing the card */
@@ -253,23 +274,16 @@ html:not(.js) .film-pause{display:none}
   .quote .win{aspect-ratio:16/9;margin-inline:calc(var(--m)*-1);border-radius:0;--pos:50% 50%}
 }
 
-/* It rained, so we hired a sauna. The first half holds its place while the wet track scrolls away; the second half
-   arrives with the sauna and comes to rest under it. Both are ordinary position: sticky; nothing is animated. */
-.rain{row-gap:var(--gap);margin-top:var(--block)}
-.rain .h{font-size:var(--d2);white-space:nowrap}
-.rain-a{grid-column:1/5;grid-row:1/3;align-self:start;position:sticky;top:calc(var(--bar) + var(--gap));margin-bottom:2.1em}
-.rain-b{grid-column:1/5;grid-row:2;align-self:start;position:sticky;top:calc(var(--bar) + var(--gap) + 1.06em)}
-.rain-1{grid-column:5/13;grid-row:1;aspect-ratio:16/10}
-.rain-2{grid-column:5/13;grid-row:2;aspect-ratio:16/10}
+/* We hired a sauna: the sentence beside its photograph, above it on a phone. (It was "It rained, so we hired a
+   sauna." across two photographs, each half holding its place as the page moved; the owner cut it down to this.) */
+.sauna{row-gap:var(--gap);margin-top:var(--block);align-items:start}
+.sauna .h{grid-column:1/5;font-size:var(--d2);white-space:nowrap}
+.sauna-photo{grid-column:5/13;aspect-ratio:16/10}
 @media (max-width:760px){
-  .rain{display:block;--rf:min(9.2vw,2.5rem);--rh:calc(var(--rf)*1.62)}
-  .rain .h{font-size:var(--rf)}
-  .rain-a,.rain-b{z-index:2;height:var(--rh);margin:0 calc(var(--m)*-1);padding:calc(var(--rf)*.3) var(--m) 0;background:var(--ink)}
-  .rain-a{top:var(--bar);margin-bottom:var(--rh)}
-  .rain-b{top:calc(var(--bar) + var(--rh) - 1px)}
-  .rain-b br.wide{display:none}
-  .rain-1,.rain-2{margin-inline:calc(var(--m)*-1);border-radius:0;aspect-ratio:4/5}
-  .rain-1{margin-top:calc(var(--rh)*-1)}
+  .sauna{display:block}
+  .sauna .h{font-size:min(9.2vw,2.5rem);margin-bottom:.55em}
+  .sauna .h br.wide{display:none}
+  .sauna-photo{margin-inline:calc(var(--m)*-1);border-radius:0;aspect-ratio:4/5}
 }
 
 /* ---------- numbers and press: the figures are far apart so each holds the screen; the rider stays beside them ---------- */
@@ -409,11 +423,9 @@ html:not(.js) .film-pause{display:none}
   .sf .sit{height:clamp(50px,14vw,72px)}
 }
 
-/* an upright tablet (761 to 960 px wide, taller than wide): the three track boards and the cover get sizes of their own */
+/* an upright tablet (761 to 960 px wide, taller than wide): the two track boards it shows and the cover get sizes of their own */
 @media (min-width:761px) and (max-width:960px) and (orientation:portrait){
   .cover .photo img{object-position:64% 30%}
-  .rule .lane-1 .h{font-size:min(10.6vw,5.4rem)}
-  .rule .sub{font-size:clamp(1.0625rem,2.6vw,1.4rem)}
   .distance .lane-1 .h{font-size:min(10.6vw,5.4rem)}
   .distance .lane-3 .h{font-size:clamp(1.5rem,4.1vw,2.3rem)}
   .sf .lane-1 .h{font-size:clamp(3.3rem,11vw,5.6rem)}
@@ -423,7 +435,7 @@ html:not(.js) .film-pause{display:none}
 }
 /* a phone on its side (up to 760 px wide): the tall crops would each be two screens high, so the wide ones are used */
 @media (max-width:760px) and (orientation:landscape){
-  .rain-1,.rain-2,.barcelona .photo{aspect-ratio:16/9}
+  .sauna-photo,.barcelona .photo{aspect-ratio:16/9}
   .film-live{aspect-ratio:2.3/1}
   .film-b{width:min(100%,calc(calc(var(--svh)*78)*16/9));aspect-ratio:16/9}
   .reach-photo{width:min(100%,calc(calc(var(--svh)*80)*8/9))}
@@ -487,7 +499,7 @@ html:not(.js) .film-pause{display:none}
 /* ==================== how the page moves ====================
    The page scrolls by itself and nothing holds it. What answers it is the browser's own and changes transform
    only, so it runs on the graphics thread; with reduced motion, or where a browser cannot do it, the page is still.
-   1. Covering. The cover photograph stays where it is while the first track board rises over it; the same for Barcelona's
+   1. Covering. The cover photograph stays where it is while the rule rises over it; the same for Barcelona's
       photograph and its film on a wide screen. That is position: sticky; nothing is animated.
    2. Opening. As the London film comes up a wide screen, a cover slides off its picture, out of the column of
       the runner's window above it. The label and the pause button never move.
@@ -495,7 +507,7 @@ html:not(.js) .film-pause{display:none}
    (The photographs on the track board are not moved by the page at all: the visitor scrolls them sideways. The
    figures are simply printed.) */
 /* The cover's box is twice the cover's height less the bar; the cover sticks at the top of it and everything after
-   is pulled up over the spare half. So the photograph stays put for exactly as long as the track board takes to
+   is pulled up over the spare half. So the photograph stays put for exactly as long as the rule takes to
    reach the bar, whatever the band's own height, and then leaves with the page, out of sight behind the band and
    the bar. Nothing has to be switched off or on. */
 .cover-hold{position:relative;z-index:0;height:calc(var(--cover)*2 - var(--bar));background:var(--ink)}
@@ -504,7 +516,7 @@ html:not(.js) .film-pause{display:none}
 .rule,.london{z-index:1}
 .stack{position:relative}
 .stack>.bfilm{z-index:1}
-/* an unseen column standing over the cover, from far above the page down to one pixel short of where the track board
+/* an unseen column standing over the cover, from far above the page down to one pixel short of where the rule
    meets the bar: while any of it is on screen the bar is clear, and site.js watches for the moment none is (a jump
    straight past it is caught too, which a thin line would miss) */
 .bar-line{position:absolute;left:0;width:1px;top:-400vh;bottom:calc(100% + var(--bar) + 4px);pointer-events:none}
