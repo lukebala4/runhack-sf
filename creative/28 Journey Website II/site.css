@@ -453,9 +453,34 @@ html:not(.js) .film-pause{display:none}
 }
 
 
-/* ---------- arriving: the cover wordmark inks in ----------
-   Its fill follows the real load (the typeface, then the cover photograph). Nothing is covered and nothing is
-   locked; on a fast connection it is over in about half a second. The class is set in the head before first paint. */
+/* ---------- the cover's lights ----------
+   Arriving: the wordmark inks in from a faint white, its fill following the real load (the typeface, then the cover
+   photograph); the photograph lands under a veil of the page's ink and brightens; the date line comes up from the
+   same faint white once the wordmark is full. Nothing is covered and nothing is locked; on a fast connection it is
+   over in about a second. The class .ink is set in the head before first paint; site.js adds .lit when the
+   photograph is in and .lit2 when the wordmark is full, then takes all three away.
+   A photograph that is late (.veiled, kept until it has loaded) still lands under the veil and brightens.
+   Leaving: once the board that rises over the cover has taken more than half the screen (.away, set by site.js
+   while the marker .away-line is off the top of the screen), the wordmark and the line go back to faint and the
+   photograph goes back under its veil, slowly; back near the top they come on again, quickly, like a light.
+   Two states and a transition, on every screen; it is not tied to the scroll, and with reduced motion none of
+   it happens. */
+.cover .photo::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none}
+.away-line{position:absolute;left:0;top:0;width:1px;height:calc(var(--cover)*.52);pointer-events:none}
+.ink:not(.lit) .cover .photo::after,.veiled .cover .photo::after{opacity:.5}
+.ink:not(.lit2) .cover .line{color:rgba(255,255,255,.26)}
+@media (prefers-reduced-motion:no-preference){
+  /* coming on is quick (.28s for the type, .35s for the photograph), going down is slow; on arrival the photograph
+     takes as long as the wordmark's fill */
+  .cover .photo::after{transition:opacity .35s cubic-bezier(.2,.7,.2,1)}
+  .ink .cover .photo::after{transition:opacity .9s cubic-bezier(.2,.6,.2,1)}
+  .cover h1{transition:opacity .28s cubic-bezier(.2,.7,.2,1)}
+  .cover .line{transition:opacity .28s cubic-bezier(.2,.7,.2,1),color .4s}
+  .away .cover h1,.away .cover .line{opacity:.26;transition-duration:.6s}
+  .away .cover .photo::after{opacity:.42;transition:opacity .7s cubic-bezier(.3,0,.2,1)}
+}
+/* in a forced-colours (high contrast) mode nothing on the cover is veiled or dimmed */
+@media (forced-colors:active){.cover .photo::after{display:none}.away .cover h1,.away .cover .line{opacity:1}}
 .ink .cover h1 .mark{opacity:0}
 .ink .cover h1::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff calc(var(--f,0)*100%),rgba(255,255,255,.26) calc(var(--f,0)*100%));-webkit-mask:url(../../assets/catalogue/running-hackathon-wordmark.svg) 0 0/100% 100% no-repeat;mask:url(../../assets/catalogue/running-hackathon-wordmark.svg) 0 0/100% 100% no-repeat}
 
@@ -503,4 +528,4 @@ html:not(.js) .film-pause{display:none}
   .hogrun.ready.run .hog{animation:stride .34s steps(1) -.17s 7}
 }
 /* on paper: every line in ink, every photograph of the strip that fits */
-@media print{.cover-hold{height:auto!important}.rule{margin-top:0!important}.shutter{display:none!important}.reel-view{overflow:visible}.reel .pick,.reel.live .step,.menu,.film-pause,.skip{display:none!important}.bar{position:absolute}}
+@media print{.cover h1,.cover .line{opacity:1!important}.cover .photo::after{display:none}.cover-hold{height:auto!important}.rule{margin-top:0!important}.shutter{display:none!important}.reel-view{overflow:visible}.reel .pick,.reel.live .step,.menu,.film-pause,.skip{display:none!important}.bar{position:absolute}}

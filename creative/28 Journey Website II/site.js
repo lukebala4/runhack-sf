@@ -278,27 +278,48 @@
   if ('ResizeObserver' in window) new ResizeObserver(() => { const s = st.get(active); goal = null; if (!s.built || !s.w) return; const was = s.w, at = active.scrollLeft; if (measure(active) > 0 && Math.abs(s.w - was) > 0.5) active.scrollLeft = at * s.w / was; }).observe(reel);
 })();
 
-/* The cover wordmark inks in as the page arrives: the fill follows the typeface and the cover photograph, never
-   runs ahead of them, and takes at least half a second so it reads as one movement. It ends itself. */
+/* The cover's lights go down once the visitor is well into the board that rises over it, and come back on near the
+   top: .away is on while the marker .away-line (the top two fifths of the cover's height) is off the screen. */
+(() => {
+  const mark = document.querySelector('.away-line');
+  if (mark && 'IntersectionObserver' in window) new IntersectionObserver(es => { document.documentElement.classList.toggle('away', !es[es.length - 1].isIntersecting); }).observe(mark);
+})();
+
+/* The cover wordmark inks in as the page arrives: the fill follows the typeface and the cover photograph and takes
+   most of a second, so it reads as one movement; it waits for them for 1.2s at most and then finishes, so it never
+   sits part-filled like a stalled bar. The photograph brightens as it lands (.lit, or .veiled coming off if it is
+   late) and the date line comes up when the wordmark is full (.lit2). It ends itself. */
 (() => {
   const root = document.documentElement, h1 = document.querySelector('.cover h1');
   if (!root.classList.contains('ink')) return;
   let over = false;
-  const end = () => { if (over) return; over = true; root.classList.remove('ink'); if (h1) h1.style.removeProperty('--f'); };
+  const end = () => { if (over) return; over = true; root.classList.remove('ink', 'lit', 'lit2'); if (h1) h1.style.removeProperty('--f'); };
+  // this script's own limit is set before anything else, and only then is the head's safety timer (which is there
+  // for when this script never arrives, and could otherwise cut the fill short) called off
+  setTimeout(end, 4500); clearTimeout(window.__ink);
   if (!h1) { end(); return; }
   const img = document.querySelector('.cover .photo img');
   const arrived = !img ? Promise.resolve() : new Promise(done => { if (img.complete) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); } });
   const face = document.fonts && document.fonts.load ? document.fonts.load('800 1em "Inter Tight"').catch(() => {}) : Promise.resolve();
   let real = 0.12, shown = 0, last = performance.now();
-  face.then(() => { real += 0.28; });
-  arrived.then(() => { real += 0.6; });
+  face.then(() => { real = Math.min(1, real + 0.28); });
+  setTimeout(() => { real = 1; }, 1200);
+  // a photograph that has not landed yet keeps its veil even if the wordmark stops waiting for it (see end)
+  if (img && !img.complete) { root.classList.add('veiled'); setTimeout(() => root.classList.remove('veiled'), 15000); }
+  arrived.then(() => {
+    real = Math.min(1, real + 0.6);
+    // lift the veil only once the veiled photograph has been drawn (two frames on; the photograph can be in before
+    // the first frame, and then the class would land before the veil had ever been shown and nothing would move)
+    let lifted = false;
+    const lift = () => { if (lifted) return; lifted = true; if (!over) root.classList.add('lit'); root.classList.remove('veiled'); };
+    requestAnimationFrame(() => requestAnimationFrame(lift)); setTimeout(lift, 400);   // the timer is for a tab that is not being drawn
+  });
   const tick = now => {
     if (over) return;
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    shown = Math.min(real, shown + dt / 0.55);
+    const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;   // the first frame can be stamped a moment before the script started
+    shown = Math.min(real, shown + dt / 0.7);
     h1.style.setProperty('--f', shown.toFixed(3));
-    if (shown >= 0.999) end(); else requestAnimationFrame(tick);
+    if (shown >= 0.999) { root.classList.add('lit', 'lit2'); setTimeout(end, 520); } else requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
-  setTimeout(end, 4500);
 })();
