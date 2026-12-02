@@ -1,29 +1,10 @@
 # Running Hackathon San Francisco
 
-Static San Francisco website, published at https://lukebala4.github.io/runhack-sf/.
-
-GitHub Pages serves the root of the `main` branch. Push changes to `main` to publish. `.nojekyll` preserves the static files without Jekyll processing; there are no build dependencies.
+The live San Francisco website is https://www.runninghackathon.com/. GitHub Pages hosts the [creative archive](https://lukebala4.github.io/runhack-sf/creative/).
 
 ## Local preview
 
-Run `python3 -m http.server 5175 --bind 127.0.0.1` from this repository, then open http://127.0.0.1:5175/.
-
-The home page is `index.html`, styled by `study.css`, with inline video, the explorable twelve-photo catalogue and mascot interactions in `study.js`. Press coverage is part of the home page; `media.html` redirects old links to `/#media`. Sponsor and contact buttons open editable email drafts and send nothing automatically.
-
-## One public website
-
-Use **https://lukebala4.github.io/runhack-sf/** as the canonical shareable link. GitHub Pages still serves only `main` at `/`; deployment records are revisions of this same site. The home page does not expose internal version selectors. Existing `creative/` routes are preserved historical studies, not separate deployments.
-
-To update only the public home page from the approved local study:
-
-```sh
-python3 scripts/sync_public_study.py --source '/path/to/Runninghack SF Planning/24 Meadow Lilac'
-node --check study.js
-```
-
-This copies referenced assets and licence files into `assets/catalogue/`, strips internal workspace links, adds share metadata, and writes `publication-manifest.json` with file hashes. It preserves the Creative Warehouse, original shared assets and unrelated files. Review the changes, verify desktop and phone behavior, then push the scoped commit to `main`.
-
-Since 2 December 2026 the home page (`index.html`, `study.css`) also carries edits made in this repository by hand: the new Running Hackathon logo and tab icons, and the Devin mascot removed. They are not in the source study, so running the sync again would undo them until the same edits are made there. `publication-manifest.json` records the last sync, not these edits.
+Run `python3 -m http.server 5175 --bind 127.0.0.1` from this repository and open [Journey Website II](http://127.0.0.1:5175/creative/28%20Journey%20Website%20II/).
 
 ## runninghackathon.com
 
