@@ -329,11 +329,16 @@ html:not(.js) .film-pause{display:none}
 .lane-2{top:48.8%;height:34.4%}
 .lane-3{top:84.8%;height:15.2%}
 
+/* The 1,177 km board has three lanes, the two of words the same height either side of the photographs. Its track
+   photograph is drawn at 151.52% of the board's height and hung from the board's top edge, so the photograph's
+   first lane and the top of its third are each 26.06% of the board, with its second lane (43.49%) between them. */
 .distance{height:max(520px,calc(calc(var(--svh)*100) - var(--bar)))}
-.distance .lane-1{flex-wrap:wrap;align-items:baseline;align-content:center;justify-content:space-between;gap:6px var(--gap)}
+.field.distance>.ground img{height:151.52%}
+.distance .lane-1{top:0;height:26.06%;flex-wrap:wrap;align-items:baseline;align-content:center;justify-content:space-between;gap:6px var(--gap)}
 .distance .lane-1 .h{font-size:var(--d1)}
-.distance .lane-1 .sub{font-size:var(--lead)}
-.distance .lane-2{left:0;right:0;display:block}
+.distance .lane-1 .sub{font-size:clamp(1.0625rem,1.75vw,1.8rem)}
+.distance .lane-2{top:28.18%;height:43.49%;left:0;right:0;display:block}
+.distance .lane-3{top:73.94%;height:26.06%}
 /* The photographs: a strip the visitor scrolls sideways by hand (swipe, trackpad, drag or the two buttons). It never
    ends (site.js lays the set three times and steps back to the middle copy whenever it comes to rest), London and
    Barcelona are shown separately, and scrolling down the page simply carries on past it. Nothing here is animated. */
@@ -374,9 +379,19 @@ html:not(.js) .film-pause{display:none}
 .reel:not(.live) .reel-view:focus-visible{outline:0}
 /* in a forced-colours (high contrast) mode the shown city is the highlight colour and each slab has an edge */
 @media (forced-colors:active){.bar,.foot,.film-pause,.player-close{forced-color-adjust:none}.pick,.step{border:1px solid ButtonText}.pick button{opacity:1}.pick button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
-.distance .lane-3 .h{font-size:var(--d3)}
+.distance .lane-3 .h{font-size:clamp(1.5rem,3.4vw,3.6rem)}   /* a size up from the other boards' third line, so the two lanes of words weigh closer to each other */
 @media (max-width:760px){
   .distance .lane-1{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:.5em}
+  .distance .lane-3 .h{font-size:var(--d3)}
+}
+/* a phone on its side: the board cannot be one screen there, so the photographs take the larger share (the photograph
+   raised until the foot of its second lane and its fourth are 22.4% each, either side of its third at 50.67%) */
+@media (max-height:500px) and (orientation:landscape){
+  .distance{height:max(560px,calc(calc(var(--svh)*100) - var(--bar)))}
+  .field.distance>.ground img{height:147.3%;top:-47.27%}
+  .distance .lane-1{top:0;height:22.4%}
+  .distance .lane-2{top:24.61%;height:50.67%}
+  .distance .lane-3{top:77.64%;height:22.36%}
 }
 
 /* ---------- Barcelona ---------- */
@@ -417,6 +432,12 @@ html:not(.js) .film-pause{display:none}
 .sf .where b{font-weight:800}
 .sf .links{position:absolute;left:0;bottom:9%;margin:0;display:flex;align-items:center;gap:1.1em;font-size:clamp(1.125rem,2.1vw,2.1rem);font-weight:800;letter-spacing:-.012em}
 .sf .links .btn{padding:.52em .95em .56em 1em;border-radius:.24em}
+/* "Sign up" stands before "Join as a sponsor" here as it does in the bar, in outline; on the pink of the track the
+   outline and the words are ink, and it fills with ink under the pointer */
+.sf .btns{display:flex;flex-wrap:wrap;gap:.45em .55em}
+.sf .links .btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.sf .links .btn.ghost:focus-visible{outline-color:var(--ink)}
+@media (hover:hover){.sf .links .btn.ghost[href]:hover{background:var(--ink);color:#fff}}
 .sf .mailrow{font-size:.72em}
 .hogrun{position:absolute;left:0;right:0;top:84.8%;height:15.2%;pointer-events:none}
 .hogx{position:absolute;left:46%;bottom:4%;height:112%;aspect-ratio:1}
@@ -428,6 +449,7 @@ html:not(.js) .film-pause{display:none}
   .sf .where{top:5%;font-size:clamp(1.4rem,6.4vw,1.9rem)}
   .sf .links{flex-direction:column;align-items:flex-start;gap:.5em;bottom:auto;top:calc(5% + clamp(1.4rem,6.4vw,1.9rem) + clamp(20px,5.8vw,30px));font-size:clamp(1.125rem,5vw,1.4rem)}
   .sf .links .btn{min-height:48px}
+  .sf .btns{gap:.5em}
   .sf .mailrow{font-size:max(1rem,.85em)}
 }
 
@@ -435,7 +457,7 @@ html:not(.js) .film-pause{display:none}
 @media (min-width:761px) and (max-width:960px) and (orientation:portrait){
   .cover .photo img{object-position:64% 30%}
   .distance .lane-1 .h{font-size:min(10.6vw,5.4rem)}
-  .distance .lane-3 .h{font-size:clamp(1.5rem,4.1vw,2.3rem)}
+  .distance .lane-3 .h{font-size:clamp(1.9rem,5.4vw,3rem)}
   .sf .lane-1 .h{font-size:clamp(3.3rem,11vw,5.6rem)}
   .sf .where{font-size:clamp(1.9rem,6vw,3.1rem)}
   .sf .links{font-size:clamp(1.4rem,3.6vw,1.9rem);top:calc(5% + clamp(1.9rem,6vw,3.1rem) + clamp(30px,5vw,48px))}
