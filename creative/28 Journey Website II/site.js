@@ -278,7 +278,7 @@
   if ('ResizeObserver' in window) new ResizeObserver(() => { const s = st.get(active); goal = null; if (!s.built || !s.w) return; const was = s.w, at = active.scrollLeft; if (measure(active) > 0 && Math.abs(s.w - was) > 0.5) active.scrollLeft = at * s.w / was; }).observe(reel);
 })();
 
-/* The cover's lights go down once the visitor is well into the board that rises over it, and come back on near the
+/* The cover's lights go down once the visitor is well into the rule, which rises over it, and come back on near the
    top: .away is on while the marker .away-line (the top two fifths of the cover's height) is off the screen. */
 (() => {
   const mark = document.querySelector('.away-line');

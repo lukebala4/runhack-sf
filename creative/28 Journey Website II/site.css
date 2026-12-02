@@ -60,6 +60,7 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
 .btn.ghost[href]{cursor:pointer}
 @media (hover:hover){.btn.ghost:hover{background:none}.btn.ghost[href]:hover{background:#fff;color:var(--ink)}}
 .btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn.ghost:focus-visible{outline:3px solid #fff;outline-offset:3px}   /* white whatever the hover has done to its colour */
 /* white controls sit on the ink bar, on photographs and on film: an ink gap, then a white ring, shows on all three */
 .btn.on-dark:focus-visible,.menu-btn.on-dark:focus-visible,.film-pause:focus-visible,.player-close:focus-visible,.pick button:focus-visible,.step button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
 @media (prefers-reduced-motion:reduce){.btn svg{transition:none}}
@@ -162,8 +163,10 @@ main section{position:relative}
 .js .bar:not(.solid){background:transparent}
 .js .bar:not(.solid) .bar-mark,.js .bar:not(.solid) .bar-nav{opacity:0;visibility:hidden}
 @media (min-width:961px){.menu-here{display:none}}
-@media (max-width:960px){
-  /* no room for the five names: they move into the menu, which becomes a full-width sheet under the bar */
+@media (max-width:60em){
+  /* no room for the five names: they move into the menu, which becomes a full-width sheet under the bar. 60em is
+     960px at the usual text size, and wider for a visitor who has asked their browser for larger text, whose names
+     and buttons need more room */
   .bar-nav{display:none}
   .bar-mark{margin-right:auto}
   .bar .btn{min-height:44px;padding-block:0}
@@ -180,11 +183,12 @@ main section{position:relative}
 /* a phone: the wordmark, both buttons and the menu share one row, so the buttons lose their arrow and some padding;
    under 375px there is no room for the wordmark as well (the cover and the foot of the page still carry it) */
 @media (max-width:760px){
-  .bar{gap:6px}
+  .bar{gap:6px;font-size:min(var(--barfs),calc((100vw - 168px)/14.4))}   /* the cap only bites when the visitor has set a larger text size: the row must still hold all four things */
   .bar .btn{padding-inline:.72em}
   .bar .btn svg{display:none}
 }
 @media (max-width:374px){
+  .bar{font-size:min(var(--barfs),calc((100vw - 96px)/14.4))}
   .bar-mark{display:none}
   .bar-signup{margin-left:auto}
 }
@@ -196,7 +200,14 @@ main section{position:relative}
 .cover .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .cover h1{position:absolute;left:21.5%;top:calc(var(--bar)*.84);width:min(33.5%,calc(var(--svh)*60))}
 .cover .mark{width:100%;height:auto;filter:brightness(0) invert(1)}
-.cover .line{position:absolute;top:0;height:var(--bar);right:calc(var(--m) + var(--barfs)*20.6 + clamp(8px,1vw,16px)*2);display:flex;align-items:center;font-weight:700;font-size:clamp(1rem,1.75vw,1.75rem);letter-spacing:-.012em;white-space:nowrap}
+/* The date line. Where the bar's row has room for it beside the two buttons (1680px and wider) it sits in that row,
+   and the wordmark is kept from reaching under it. On narrower wide screens the row is full, so the line sits just
+   under the bar against the right margin, over the dark sky. (Upright tablets and phones: see below.) */
+.cover .line{position:absolute;top:calc(var(--bar) + 2px);right:var(--m);display:flex;align-items:center;font-weight:700;font-size:clamp(1rem,1.75vw,1.75rem);letter-spacing:-.012em;white-space:nowrap}
+@media (min-width:1680px){
+  .cover .line{top:0;height:var(--bar);right:calc(var(--m) + var(--barfs)*20.6 + 32px)}   /* 20.6: the two buttons and the menu, in the bar's own type size; 32px: two of the bar's gaps */
+  .cover h1{width:min(33.5%,calc(var(--svh)*60),calc(78.5vw - var(--m) - var(--barfs)*20.6 - 32px - 1.75rem*12.3 - 14px))}   /* the third limit: never under the date line (12.3 of its ems wide), whatever the window's height */
+}
 /* without script the bar is solid from the start, so the cover's own words step below it */
 html:not(.js) .cover h1{top:calc(var(--bar) + 14px)}
 html:not(.js) .cover .line{top:var(--bar)}
@@ -233,8 +244,8 @@ html:not(.js) .cover .line{top:var(--bar)}
   .rule .lane-1{grid-column:1/8;grid-row:1;padding-top:clamp(0px,2.4vw,44px)}
   .rule .lane-1 .h{font-size:var(--d1);max-width:8.4em}
   .rule .lane-2{grid-column:1/8;grid-row:2;padding-bottom:clamp(40px,6vw,110px)}
-  .rule .sub{font-size:clamp(1.375rem,2.25vw,2.4rem);margin-top:.9em;max-width:19em}
-  .rule-photo{grid-column:8/13;grid-row:1/3;align-self:end;aspect-ratio:10/11;--pos:58% 100%}
+  .rule .sub{font-size:clamp(1.375rem,2.25vw,2.4rem);margin-top:.9em;max-width:19em;text-wrap:balance}
+  .rule-photo{grid-column:8/13;grid-row:1/3;align-self:end;aspect-ratio:10/11;width:100%;max-height:max(420px,calc(var(--svh)*100 - var(--bar) - clamp(40px,6.4vw,112px) - 3px));--pos:58% 100%}   /* the limit keeps the band to one screen (on a very wide screen the photograph would otherwise be taller than the window); width is stated so the limit trims the picture instead of narrowing it */
 }
 
 /* ---------- London ---------- */
@@ -455,6 +466,8 @@ html:not(.js) .film-pause{display:none}
 .foot-col:last-child{grid-column:10/13}
 .foot-col p{font-weight:500;opacity:.75}
 .foot-col .mailrow{opacity:1}
+/* between 961 and 1260px three columns are narrower than the email address and its copy button: the wordmark gives up a column */
+@media (min-width:961px) and (max-width:1260px){.foot-mark{grid-column:1/4}.foot-col{grid-column:4/6}.foot-col:nth-of-type(2){grid-column:6/9}.foot-col:last-child{grid-column:9/13}}
 @media (max-width:960px){
   .foot{grid-template-columns:1fr 1fr;padding-bottom:max(28px,env(safe-area-inset-bottom))}
   .foot-mark,.foot-col,.foot-col:nth-of-type(2),.foot-col:last-child{grid-column:auto}
@@ -472,7 +485,7 @@ html:not(.js) .film-pause{display:none}
    over in about a second. The class .ink is set in the head before first paint; site.js adds .lit when the
    photograph is in and .lit2 when the wordmark is full, then takes all three away.
    A photograph that is late (.veiled, kept until it has loaded) still lands under the veil and brightens.
-   Leaving: once the board that rises over the cover has taken more than half the screen (.away, set by site.js
+   Leaving: once the rule, rising over the cover, has taken more than half the screen (.away, set by site.js
    while the marker .away-line is off the top of the screen), the wordmark and the line go back to faint and the
    photograph goes back under its veil, slowly; back near the top they come on again, quickly, like a light.
    Two states and a transition, on every screen; it is not tied to the scroll, and with reduced motion none of
@@ -540,4 +553,4 @@ html:not(.js) .film-pause{display:none}
   .hogrun.ready.run .hog{animation:stride .34s steps(1) -.17s 7}
 }
 /* on paper: every line in ink, every photograph of the strip that fits */
-@media print{.cover h1,.cover .line{opacity:1!important}.cover .photo::after{display:none}.cover-hold{height:auto!important}.rule{margin-top:0!important}.shutter{display:none!important}.reel-view{overflow:visible}.reel .pick,.reel.live .step,.menu,.film-pause,.skip{display:none!important}.bar{position:absolute}}
+@media print{.cover h1,.cover .line{opacity:1!important}.cover .photo::after{display:none}.cover-hold{height:auto!important}.rule{margin-top:0!important}.shutter{display:none!important}.reel-view{overflow:visible}.reel .pick,.reel.live .step,.menu,.film-pause,.skip,.bar-signup:not([href]){display:none!important}.bar{position:absolute}}
