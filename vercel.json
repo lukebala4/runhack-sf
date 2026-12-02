@@ -4,9 +4,26 @@
   "buildCommand": "node scripts/build_site.mjs",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/event-privacy", "destination": "https://barcelona.runninghackathon.com/event-privacy", "permanent": false }
+    {
+      "source": "/event-privacy",
+      "destination": "https://barcelona.runninghackathon.com/event-privacy",
+      "permanent": false
+    },
+    {
+      "source": "/brand/:path*",
+      "destination": "https://barcelona.runninghackathon.com/brand/:path*",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
   ]
 }
