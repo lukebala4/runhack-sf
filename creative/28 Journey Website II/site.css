@@ -198,7 +198,7 @@ main section{position:relative}
 .cover{height:var(--cover);overflow:hidden;overflow:clip;background:var(--ink);color:#fff}
 .cover .photo{position:absolute;inset:0;display:block}
 .cover .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.cover h1{position:absolute;left:21.5%;top:calc(var(--bar)*.84);width:min(33.5%,calc(var(--svh)*60))}
+.cover h1{position:absolute;left:21.5%;top:calc(var(--bar)*.84);width:min(33.5%,calc(var(--svh)*60));transform:translate(-.51%,-.98%)}   /* the wordmark file has a little clear space around its letters (0.51% of its width at each side, 0.98% of its height above and below): the shift puts the letters themselves, not that space, on left and top */
 .cover .mark{width:100%;height:auto;filter:brightness(0) invert(1)}
 /* The date line. Where the bar's row has room for it beside the two buttons (1680px and wider) it sits in that row,
    and the wordmark is kept from reaching under it. On narrower wide screens the row is full, so the line sits just
@@ -506,8 +506,9 @@ html:not(.js) .film-pause{display:none}
 }
 /* in a forced-colours (high contrast) mode nothing on the cover is veiled or dimmed */
 @media (forced-colors:active){.cover .photo::after{display:none}.away .cover h1,.away .cover .line{opacity:1}}
-.ink .cover h1 .mark{opacity:0}
-.ink .cover h1::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff calc(var(--f,0)*100%),rgba(255,255,255,.26) calc(var(--f,0)*100%));-webkit-mask:url(../../assets/catalogue/running-hackathon-wordmark.svg) 0 0/100% 100% no-repeat;mask:url(../../assets/catalogue/running-hackathon-wordmark.svg) 0 0/100% 100% no-repeat}
+/* the fill is drawn on the wordmark image itself: a mask over the image lets its left part through whole and the
+   rest at the faint white, the boundary at --f (site.js moves it); when .ink goes the mask goes, and nothing shifts */
+.ink .cover h1 .mark{-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--f,0)*100%),rgba(0,0,0,.26) calc(var(--f,0)*100%));mask-image:linear-gradient(90deg,#000 calc(var(--f,0)*100%),rgba(0,0,0,.26) calc(var(--f,0)*100%))}
 
 /* ==================== how the page moves ====================
    The page scrolls by itself and nothing holds it. What answers it is the browser's own and changes transform
@@ -553,4 +554,4 @@ html:not(.js) .film-pause{display:none}
   .hogrun.ready.run .hog{animation:stride .34s steps(1) -.17s 7}
 }
 /* on paper: every line in ink, every photograph of the strip that fits */
-@media print{.cover h1,.cover .line{opacity:1!important}.cover .photo::after{display:none}.cover-hold{height:auto!important}.rule{margin-top:0!important}.shutter{display:none!important}.reel-view{overflow:visible}.reel .pick,.reel.live .step,.menu,.film-pause,.skip,.bar-signup:not([href]){display:none!important}.bar{position:absolute}}
+@media print{.cover h1,.cover .line{opacity:1!important}.cover .mark{-webkit-mask-image:none!important;mask-image:none!important}.cover .photo::after{display:none}.cover-hold{height:auto!important}.rule{margin-top:0!important}.shutter{display:none!important}.reel-view{overflow:visible}.reel .pick,.reel.live .step,.menu,.film-pause,.skip,.bar-signup:not([href]){display:none!important}.bar{position:absolute}}
