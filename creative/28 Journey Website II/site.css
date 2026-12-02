@@ -416,7 +416,6 @@ html:not(.js) .film-pause{display:none}
 @media (max-width:560px) {
   .london-photos { grid-template-columns:1fr; gap:var(--gap); }
   .track-group .win { aspect-ratio:16/9; }
-  .sauna-break { width:84%; justify-self:end; }
   .sauna-break .win { aspect-ratio:3/2; }
   .sauna-break figcaption { padding-top:.35em; }
 }
