@@ -1,6 +1,6 @@
 # Running Hackathon San Francisco
 
-The live San Francisco website is https://www.runninghackathon.com/. GitHub Pages hosts the [creative archive](https://lukebala4.github.io/runhack-sf/creative/).
+The live San Francisco website is https://www.runninghackathon.com/. The creative archive is in the [creative directory](./creative/).
 
 ## Local preview
 
@@ -8,9 +8,9 @@ Run `python3 -m http.server 5175 --bind 127.0.0.1` from this repository and open
 
 ## runninghackathon.com
 
-https://www.runninghackathon.com serves the San Francisco journey site on its own, without the rest of this repository. Its source is `creative/28 Journey Website II/`, the same files GitHub Pages serves at `/runhack-sf/creative/28%20Journey%20Website%20II/`.
+Vercel serves the San Francisco site from `creative/28 Journey Website II/`. GitHub Pages is disabled for this repository.
 
-A push to `main` updates GitHub Pages only. To publish to the domain, run `node scripts/deploy_site.mjs` from the repository root afterwards. It runs `scripts/build_site.mjs`, which writes `dist/` with the site's pages at the root and only the files under `assets/` that they use, and uploads that folder to the Vercel project `runninghackathon` (team "Running Hack", which owns the domain) as the live site. It needs Vercel's command-line tool, signed in (`vercel login`). With `--preview` it uploads without replacing the live site. `vercel.json` holds the rules Vercel applies when serving, and the build settings should the repository ever be connected to Vercel directly. To look at what will be published first, run `node scripts/build_site.mjs` and open `dist/index.html` through the local preview server.
+After pushing to `main`, run `node scripts/deploy_site.mjs` from the repository root to publish to the domain. It runs `scripts/build_site.mjs`, which writes `dist/` with the site's pages at the root and only the files under `assets/` that they use, and uploads that folder to the Vercel project `runninghackathon` (team "Running Hack", which owns the domain) as the live site. It needs Vercel's command-line tool, signed in (`vercel login`). With `--preview` it uploads without replacing the live site. `vercel.json` holds the rules Vercel applies when serving, and the build settings should the repository ever be connected to Vercel directly. To look at what will be published first, run `node scripts/build_site.mjs` and open `dist/index.html` through the local preview server.
 
 The Barcelona site that used to answer at that address (repository `lukebala4/runninghackathonv2`, Vercel project `runninghackathonv2`) is unchanged and now lives at https://barcelona.runninghackathon.com; its old `/event-privacy` address on the main domain redirects there.
 
