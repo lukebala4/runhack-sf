@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#15171C">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Sign-ups open soon | Running Hackathon</title>
+  <link rel="icon" href="../../assets/catalogue/running-hackathon-logo-float-t.png" type="image/png" sizes="800x800">
+  <link rel="icon" href="../../assets/catalogue/running-hackathon-logo-float-t.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/catalogue/running-hackathon-logo-float-t.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/inter-tight-latin.woff2">
+  <style>
+    /* Where "Sign up" in the site's bar leads until sign-ups open: one screen in the site's own type and colours.
+       The ink bar, then the track's pink in two lanes parted by white lane lines: the message in the first, the way
+       back in the second, at the foot of the screen. When there is a sign-up address, point the bar's button at it
+       in index.html and this page can go. */
+    @font-face{font-family:'Inter Tight';src:url('../../assets/fonts/inter-tight-latin.woff2') format('woff2');font-weight:500 800;font-display:swap}
+    /* --ml and --mr are the side margins: the site's own, or the phone's notch and corners where those are wider (a
+       phone on its side); the page is drawn edge to edge (viewport-fit=cover) so the bar and the lane lines reach
+       both edges of the screen */
+    :root{--ink:#15171C;--track:#DBA2A8;--m:clamp(20px,5vw,96px);--ml:max(var(--m),env(safe-area-inset-left,0px));--mr:max(var(--m),env(safe-area-inset-right,0px));--bar:clamp(56px,4.5vw,68px);--d1:clamp(2.6rem,6.2vw,6.6rem);color-scheme:light}
+    @media (max-width:760px){:root{--d1:clamp(2.5rem,10.6vw,2.9rem)}}
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--track)}
+    body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--track);color:var(--ink);font:500 1.125rem/1.3 'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    @supports (height:100svh){body{min-height:100svh}}
+    h1,p{margin:0}
+    a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
+    :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    /* sticky, though the page is one screen: Safari on iOS 26 and later colours the strip behind the clock from a bar
+       that is stuck to the top edge, and from the page's pink otherwise */
+    .bar{position:sticky;top:0;z-index:1;flex:none;height:var(--bar);display:flex;align-items:center;padding:0 var(--mr) 0 var(--ml);background:var(--ink);color:#fff}
+    .bar a{display:flex;align-self:stretch;align-items:center}   /* the link is as tall as the bar, an easy thing to tap */
+    .bar a:focus-visible{outline-color:#fff}
+    .bar img{display:block;height:calc(var(--bar)*.42);width:auto;filter:brightness(0) invert(1)}
+    main{flex:1;display:flex;flex-direction:column}
+    .say{flex:1;border-top:3px solid #fff;padding:clamp(40px,6.4vw,112px) var(--mr) clamp(44px,6vw,96px) var(--ml)}
+    h1{font-weight:800;font-size:min(var(--d1),22vw);line-height:1.04;letter-spacing:-.022em;text-wrap:balance}   /* the 22vw limit only bites when a visitor has doubled their text size on a small phone: "Sign-ups" must still fit the screen */
+    .sub{font-size:clamp(1.3125rem,2.25vw,2.4rem);line-height:1.28;letter-spacing:-.008em;margin-top:.9em;max-width:19em;text-wrap:balance}
+    .links{display:flex;flex-wrap:wrap;gap:.6em .8em;margin-top:1.7em;font-size:clamp(1.125rem,1.7vw,1.75rem)}
+    .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:.5em;min-height:48px;padding:.62em .95em .66em 1.05em;border-radius:.26em;background:var(--ink);color:#fff;font-weight:800;letter-spacing:-.012em;line-height:1;text-decoration:none;white-space:nowrap;transition:background-color .18s}
+    .btn svg{width:.82em;height:.82em;flex:none;transition:transform .22s cubic-bezier(.3,0,.1,1)}
+    .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}   /* an ink ring: a white one would be faint on the pink */
+    .btn:focus-visible svg{transform:translateX(.22em)}
+    .back{flex:none;border-top:3px solid #fff;padding:clamp(10px,1.3vw,20px) var(--mr) max(clamp(10px,1.3vw,20px),env(safe-area-inset-bottom,0px)) var(--ml);font-weight:700;font-size:clamp(1.0625rem,1.3vw,1.3125rem)}
+    .back a{display:inline-block;padding-block:.7em}
+    @media (hover:hover){.btn:hover{background:#000}.btn:hover svg{transform:translateX(.22em)}.back a:hover{text-decoration-thickness:.12em}}
+    @media (prefers-reduced-motion:reduce){.btn,.btn svg{transition:none}}
+    .nb{white-space:nowrap}   /* "Sign-ups" never breaks at its hyphen, however large the visitor's text */
+    /* a phone: the two buttons one above the other and the same width */
+    @media (max-width:760px){
+      .links{display:inline-flex;flex-direction:column;align-items:stretch;font-size:min(1.125rem,5vw)}
+    }
+    /* an upright tablet: the sizes the San Francisco board uses there, so the type fills the screen as it does on the site */
+    @media (min-width:761px) and (max-width:960px) and (orientation:portrait){
+      :root{--d1:clamp(3.3rem,11vw,5.6rem)}
+      .sub{font-size:clamp(1.5rem,3.6vw,2.2rem)}
+      .links{font-size:clamp(1.25rem,2.6vw,1.5rem)}
+    }
+    /* a phone on its side: less air, so the way back is on the first screen */
+    @media (max-height:480px) and (orientation:landscape){
+      .say{padding-top:24px;padding-bottom:20px}
+      .sub{margin-top:.5em}
+      .links{display:flex;flex-direction:row;align-items:center;margin-top:1em}
+    }
+    /* Windows high contrast: the bar keeps its ink and its white wordmark, as the site's bar does (otherwise a light
+       theme would put the white wordmark on a white bar) */
+    @media (forced-colors:active){.bar{forced-color-adjust:none}.btn{border:2px solid}}   /* and the two buttons keep an edge */
+    @media print{html,body{background:none}.bar{background:none}.bar img{filter:none}.say,.back{border-top:0}.btn{background:none;color:inherit;padding-inline:0;text-decoration:underline}.btn svg{display:none}}
+  </style>
+</head>
+<body>
+<header class="bar">
+  <a href="./" aria-label="Running Hackathon, back to the site"><img src="../../assets/catalogue/running-hackathon-wordmark-float-t.svg" alt="" width="125" height="46"></a>
+</header>
+<main>
+  <div class="say">
+    <h1><span class="nb">Sign-ups</span> open soon.</h1>
+    <p class="sub">Follow Luke and Siena on LinkedIn to hear first.</p>
+    <p class="links">
+      <a class="btn" href="https://www.linkedin.com/in/luke-balabanovic/" target="_blank" rel="noopener noreferrer">Follow Luke on LinkedIn<span class="sr"> (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a>
+      <a class="btn" href="https://www.linkedin.com/in/sienakinsale/" target="_blank" rel="noopener noreferrer">Follow Siena on LinkedIn<span class="sr"> (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a>
+    </p>
+  </div>
+  <p class="back"><a href="./">Back to the Running Hackathon</a></p>
+</main>
+</body>
+</html>
