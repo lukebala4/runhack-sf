@@ -622,7 +622,7 @@ html:not(.js) .film-pause{display:none}
 .sf .links{display:flex;flex-direction:column;align-items:flex-start;max-width:100%;gap:clamp(14px,2.2vh,20px);font-size:clamp(1.125rem,2.1vw,2.1rem);font-weight:800}
 .sf .links .btn{padding:.52em .95em .56em 1em;border-radius:.24em}
 .sf .btns{display:flex;flex-wrap:wrap;gap:12px clamp(12px,1.4vw,22px)}
-.sf-contact{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1em .4em;max-width:100%;font-size:clamp(1.0625rem,1.35vw,1.3125rem);font-weight:500}
+.sf-contact{display:inline-flex;align-items:center;min-height:44px;font:800 clamp(1.25rem,1.5vw,1.5rem)/1.2 var(--display-face);text-decoration:underline}
 .hogrun{position:absolute;left:0;right:0;top:84.8%;height:15.2%;pointer-events:none}
 .hogx{position:absolute;left:46%;bottom:4%;height:112%;aspect-ratio:1}
 .hog{width:100%;height:100%}
@@ -661,7 +661,7 @@ html:not(.js) .film-pause{display:none}
   font-weight:500;
   color:#c6c5c3;
 }
-.foot-col > a, .foot-details > a {
+.foot-col > a, .foot-details > a, .foot-details .mail {
   font-size:clamp(1.25rem,1.5vw,1.5rem);
   line-height:1.2;
   padding-block:.22em;
@@ -677,14 +677,18 @@ html:not(.js) .film-pause{display:none}
   stroke-width:1.7;
 }
 .foot-details { grid-area:details; align-self:end; gap:.3rem; }
-.foot-details .mailrow { min-height:32px; }
+.foot-details .mailrow { gap:.35rem; }
+.foot-details .mail { font-family:var(--display-face); font-weight:800; cursor:pointer; }
+.foot-details .copy { width:44px; height:44px; padding:0; margin:0; justify-content:center; align-items:center; }
+.foot-details .copy::after { content:none; }
+.foot-details .copy svg { width:1rem; height:1rem; }
 @media (max-width:760px) {
   .foot {
     grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
     grid-template-areas:"brand brand" "sections events" "details details";
     gap:1.75rem clamp(.75rem,4vw,1.75rem);
   }
-  .foot-col > a, .foot-details > a { min-height:44px; padding-block:10px; }
+  .foot-col > a, .foot-details > a, .foot-details .mail { min-height:44px; padding-block:10px; }
   .foot-details { gap:0; }
 }
 
