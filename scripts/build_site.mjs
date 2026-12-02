@@ -1,0 +1,63 @@
+// Builds the San Francisco site on its own, for runninghackathon.com.
+//
+//   node scripts/build_site.mjs        (run from the repository root; needs nothing but Node)
+//
+// GitHub Pages serves this whole repository, creative workspace and all. runninghackathon.com serves only the
+// journey site: this script copies creative/28 Journey Website II into dist/ with its pages at the root, and with
+// them only the files under assets/ that those pages, the stylesheet and the script actually use. Vercel runs it
+// on every push to main (see vercel.json) and publishes dist/.
+//
+// What changes on the way:
+//   - "../../assets/..." becomes "assets/..." (the pages now sit at the root);
+//   - the picture used when the link is shared is taken from the new address, not from github.io;
+//   - the home page says which address is the real one (rel=canonical, og:url).
+// Nothing else is touched: same HTML, same stylesheet, same script.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const SRC = 'creative/28 Journey Website II';
+const OUT = 'dist';
+const SITE = 'https://www.runninghackathon.com';
+const PAGES_HOST = 'https://lukebala4.github.io/runhack-sf/';
+const FILES = ['index.html', 'privacy.html', 'sign-up.html', 'site.css', 'site.js'];
+
+const fail = (why) => { console.error('build_site: ' + why); process.exit(1); };
+if (!fs.existsSync(path.join(SRC, 'index.html'))) fail(`run me from the repository root (no ${SRC}/index.html here)`);
+
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+
+const used = new Set();
+const asset = (p) => { const clean = decodeURIComponent(p); used.add(clean); return p; };
+
+for (const name of FILES) {
+  let text = fs.readFileSync(path.join(SRC, name), 'utf8');
+  // every reference to a shared asset, in src, srcset, href, url(...) alike
+  text = text.replace(/\.\.\/\.\.\/(assets\/[A-Za-z0-9_\-./%]+)/g, (_, p) => asset(p));
+  // absolute links to this site's own files on GitHub Pages (the share picture)
+  text = text.split(PAGES_HOST + 'assets/').map((part, i) => {
+    if (i === 0) return part;
+    const m = /^[A-Za-z0-9_\-./%]+/.exec(part);
+    if (m) asset('assets/' + m[0]);
+    return SITE + '/assets/' + part;
+  }).join('');
+  if (name === 'index.html') {
+    const at = '  <meta property="og:type" content="website">';
+    if (text.split(at).length !== 2) fail('index.html: the og:type line this script anchors on has changed');
+    text = text.replace(at, `  <link rel="canonical" href="${SITE}/">\n${at}\n  <meta property="og:url" content="${SITE}/">`);
+  }
+  if (text.includes('../../')) fail(`${name}: a path that climbs out of the site is left after rewriting`);
+  if (text.includes(PAGES_HOST)) fail(`${name}: a github.io address is left after rewriting`);
+  fs.writeFileSync(path.join(OUT, name), text);
+}
+
+let bytes = 0;
+for (const rel of [...used].sort()) {
+  if (!fs.existsSync(rel) || !fs.statSync(rel).isFile()) fail(`a page asks for ${rel}, which is not in the repository`);
+  const to = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.copyFileSync(rel, to);
+  bytes += fs.statSync(rel).size;
+}
+
+console.log(`build_site: ${FILES.length} site files and ${used.size} assets (${(bytes / 1048576).toFixed(1)} MB) written to ${OUT}/`);
