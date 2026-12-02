@@ -298,18 +298,16 @@ body{font-size:24px}
 }
 /* The characters are playful controls, without button-shaped backings. */
 button.story-mascot{appearance:none;border:0;padding:0;background:transparent;cursor:pointer;color:var(--deep-blue);-webkit-tap-highlight-color:transparent}
-.hero-builder{position:absolute;left:var(--gutter);bottom:-14px;width:clamp(110px,11vw,158px);z-index:2}
 .story-mascot:focus-visible{outline:3px solid var(--pink);outline-offset:8px;border-radius:12px}
 .story-mascot.is-bouncing img{animation:mascot-bounce .7s var(--spring)}
 @keyframes mascot-bounce{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-24px) rotate(-9deg) scale(1.06)}60%{transform:translateY(-5px) rotate(7deg)}80%{transform:translateY(-10px) rotate(-3deg)}}
 @media(hover:hover) and (pointer:fine){.story-mascot:hover img,.story-mascot:focus-visible img{transform:translateY(-12px) rotate(-6deg) scale(1.07)}}
 .film-cover:focus-visible,.hero-film video:focus-visible{outline:4px solid var(--pink);outline-offset:-8px}
-@media(max-width:700px){.hero-builder{left:26px;bottom:-40px;width:100px}}
 @media(prefers-reduced-motion:reduce){.story-mascot.is-bouncing img{animation:none!important}.story-mascot:hover img{transform:none!important}}
 
 .hero .story-mascot:focus-visible{outline-color:var(--paper)}
 .hero-media-shell{position:relative}
-.hero-companions{position:absolute;left:var(--gutter);right:var(--gutter);bottom:calc(100% - 4px);z-index:2;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
+.hero-companions{position:absolute;left:var(--gutter);right:var(--gutter);bottom:calc(100% - 4px);z-index:2;display:flex;align-items:flex-end;justify-content:flex-end;pointer-events:none}
 .hero-companions .story-mascot{position:relative;inset:auto;margin:0;pointer-events:auto}
 
 /* Both characters sit on the same film edge at every screen size. */

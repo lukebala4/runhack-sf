@@ -23,6 +23,8 @@ node --check study.js
 
 This copies referenced assets and licence files into `assets/catalogue/`, strips internal workspace links, adds share metadata, and writes `publication-manifest.json` with file hashes. It preserves the Creative Warehouse, original shared assets and unrelated files. Review the changes, verify desktop and phone behavior, then push the scoped commit to `main`.
 
+Since 2 December 2026 the home page (`index.html`, `study.css`) also carries edits made in this repository by hand: the new Running Hackathon logo and tab icons, and the Devin mascot removed. They are not in the source study, so running the sync again would undo them until the same edits are made there. `publication-manifest.json` records the last sync, not these edits.
+
 ## Archived creative workspace
 
 `creative/` is a generated static export. Its `export-manifest.json` records the complete source-file set and SHA-256 hashes. The exporter follows the catalog, page links, styles, scripts and data references; it rewrites localhost and planning-root URLs for `/runhack-sf/creative/`, resolves shared symlink assets to canonical files, retains licence notices, and generates browsable directory pages where the local Python server previously provided listings. Authoring scripts, hidden files and unrelated local files are excluded. Source studies are preserved unchanged.
