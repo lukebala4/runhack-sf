@@ -4,7 +4,7 @@
 (() => {
   if (!matchMedia('(pointer: coarse)').matches) return;
   for (const a of document.querySelectorAll('a[href*="mail.google.com/mail/?view=cm"]')) {
-    a.href = 'mailto:runninghackathon@gmail.com?subject=' + encodeURIComponent('Sponsorship enquiry | Running Hackathon San Francisco') + '&body=' + encodeURIComponent("Hi Running Hackathon team,\n\nI'm [name] from [company]. We'd like to hear more about sponsoring Running Hackathon San Francisco in spring 2027. Could you send the sponsor deck and a few times to talk?\n\nThanks");
+    a.href = 'mailto:runninghackathon@gmail.com?subject=' + encodeURIComponent('Sponsorship enquiry | Running Hackathon San Francisco') + '&body=' + encodeURIComponent("Hi Running Hackathon team,\n\nI'm [name] from [company]. We'd like to hear more about sponsoring Running Hackathon San Francisco in spring 2027.\n\nThanks");
     a.removeAttribute('target');
     const note = a.querySelector('.sr'); if (note) note.textContent = ' (opens your mail app)';
   }
