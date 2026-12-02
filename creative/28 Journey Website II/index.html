@@ -19,14 +19,28 @@
   <link rel="icon" href="../../assets/catalogue/running-hackathon-logo-float-t.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/catalogue/running-hackathon-logo-float-t.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/inter-tight-latin.woff2">
-  <link rel="stylesheet" href="site.css?v=1202b">
-  <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("ink");window.__ink=setTimeout(function(){d.classList.remove("ink")},5000)}})(document.documentElement)</script>
-  <script src="site.js?v=1202b" defer></script>
+  <link rel="stylesheet" href="site.css?v=journey-local-2">
+  <link rel="stylesheet" href="type/lettering.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="site.js?v=journey-local-2" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#sponsor">Skip to sponsor details</a>
 
-<header class="bar" id="bar">
+<section class="cover" id="cover" data-nav="" aria-labelledby="cover-title">
+  <span class="cover-start" aria-hidden="true"></span>
+  <picture class="photo">
+    <source media="(max-width: 960px) and (orientation: portrait)" srcset="../../assets/journey/evening-lap-tall-750.webp" width="750" height="1333">
+    <img src="../../assets/journey/evening-lap-1280.webp" srcset="../../assets/journey/evening-lap-768.webp 768w, ../../assets/journey/evening-lap-1280.webp 1280w, ../../assets/journey/evening-lap-1920.webp 1920w" sizes="100vw" alt="A group running a lap of the London track after dark, under a floodlight." width="1920" height="1080" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="cover-titles">
+    <h1 id="cover-title"><img class="mark" src="../../assets/catalogue/running-hackathon-wordmark-float-t.svg" alt="Running Hackathon" width="125" height="46"></h1>
+    <p class="line">San Francisco, spring 2027</p>
+  </div>
+  <a class="cover-signup" href="sign-up.html"><span>Sign up</span><svg viewBox="0 0 42 24" aria-hidden="true"><path d="M2 12h36M28 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></a>
+</section>
+
+<header class="bar solid" id="bar">
   <a class="bar-mark" href="#top" aria-label="Running Hackathon, back to the top"><img src="../../assets/catalogue/running-hackathon-wordmark-float-t.svg" alt="" width="125" height="46"></a>
   <nav class="bar-nav" aria-label="On this page">
     <a href="#rule">The rule</a>
@@ -35,22 +49,22 @@
     <a href="#barcelona">Barcelona</a>
     <a href="#san-francisco">San Francisco</a>
   </nav>
-  <a class="btn ghost bar-signup" href="sign-up.html">Sign up</a>
-  <a class="btn on-dark bar-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=runninghackathon@gmail.com&amp;su=Sponsorship%20enquiry%20%7C%20Running%20Hackathon%20San%20Francisco&amp;body=Hi%20Running%20Hackathon%20team%2C%0A%0AI'm%20%5Bname%5D%20from%20%5Bcompany%5D.%20We'd%20like%20to%20hear%20more%20about%20sponsoring%20Running%20Hackathon%20San%20Francisco%20in%20spring%202027.%20Could%20you%20send%20the%20sponsor%20deck%20and%20a%20few%20times%20to%20talk%3F%0A%0AThanks" target="_blank" rel="noopener noreferrer">Join as a sponsor<span class="sr"> (opens a draft email in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a>
+  <a class="btn signup bar-signup" href="sign-up.html">Sign up</a>
+  <a class="btn sponsor bar-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=runninghackathon@gmail.com&amp;su=Sponsorship%20enquiry%20%7C%20Running%20Hackathon%20San%20Francisco&amp;body=Hi%20Running%20Hackathon%20team%2C%0A%0AI'm%20%5Bname%5D%20from%20%5Bcompany%5D.%20We'd%20like%20to%20hear%20more%20about%20sponsoring%20Running%20Hackathon%20San%20Francisco%20in%20spring%202027.%20Could%20you%20send%20the%20sponsor%20deck%20and%20a%20few%20times%20to%20talk%3F%0A%0AThanks" target="_blank" rel="noopener noreferrer">Join as a sponsor<span class="sr"> (opens a draft email in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a>
   <nav class="menu" aria-label="Menu">
     <button type="button" class="menu-btn on-dark" aria-expanded="false" aria-controls="menu-list" aria-label="Menu"><i></i><i></i><i></i></button>
     <div class="menu-list" id="menu-list" hidden>
       <div class="menu-here">
-        <a href="#rule">The rule</a>
-        <a href="#london">London</a>
-        <a href="#impact">Impact</a>
-        <a href="#barcelona">Barcelona</a>
-        <a href="#san-francisco">San Francisco</a>
+        <a href="#rule"><span>The rule</span></a>
+        <a href="#london"><span>London</span></a>
+        <a href="#impact"><span>Impact</span></a>
+        <a href="#barcelona"><span>Barcelona</span></a>
+        <a href="#san-francisco"><span>San Francisco</span></a>
       </div>
       <a class="menu-film" href="https://djjr1drlf4hlxylk.public.blob.vercel-storage.com/videos/runhack-overview-20260912-1080p.mp4" data-film>Watch London in 90 seconds</a>
       <p>Our other events</p>
-      <a href="https://www.therunninghackathon.com/" target="_blank" rel="noopener noreferrer">Run Hack London</a>
-      <a href="https://barcelona.runninghackathon.com/" target="_blank" rel="noopener noreferrer">Run Hack Barcelona</a>
+      <a href="https://www.therunninghackathon.com/" target="_blank" rel="noopener noreferrer">Run <span class="wordmark-cut">Hack</span> London</a>
+      <a href="https://barcelona.runninghackathon.com/" target="_blank" rel="noopener noreferrer">Run <span class="wordmark-cut">Hack</span> Barcelona</a>
       <p class="mailrow menu-mail"><span class="mail">runninghackathon@gmail.com</span><button type="button" class="copy" data-copy="runninghackathon@gmail.com" aria-label="Copy the email address" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></svg></button><span class="copied" role="status"></span></p>
       <a class="menu-small" href="privacy.html">Privacy</a>
     </div>
@@ -58,92 +72,104 @@
 </header>
 
 <main>
-  <div class="cover-hold">
-  <span class="away-line" aria-hidden="true"></span>
-  <section class="cover" id="cover" data-nav="">
-    <picture class="photo">
-      <source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/journey/evening-lap-tall-750.webp" width="750" height="1333">
-      <img src="../../assets/journey/evening-lap-1280.webp" srcset="../../assets/journey/evening-lap-768.webp 768w, ../../assets/journey/evening-lap-1280.webp 1280w, ../../assets/journey/evening-lap-1920.webp 1920w" sizes="100vw" alt="A group running a lap of the London track after dark, under a floodlight." width="1920" height="1080" fetchpriority="high" decoding="async">
-    </picture>
-    <h1><img class="mark" src="../../assets/catalogue/running-hackathon-wordmark-float-t.svg" alt="Running Hackathon" width="125" height="46"></h1>
-    <p class="line">San Francisco, spring 2027</p>
-  </section>
-  </div>
-
-  <section class="field rule" id="rule" data-nav="rule">
-    <span class="bar-line" aria-hidden="true"></span>
-    <picture class="ground"><source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/journey/empty-track-tall-810.webp" width="810" height="1080"><img src="../../assets/journey/empty-track-1280.webp" srcset="../../assets/journey/empty-track-768.webp 768w, ../../assets/journey/empty-track-1280.webp 1280w, ../../assets/journey/empty-track-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async"></picture>
-    <div class="lane lane-1">
-      <h2 class="h">Only the runner can prompt.</h2>
-    </div>
-    <div class="lane lane-2">
+  <section class="rule" id="rule" data-nav="rule" aria-labelledby="rule-heading">
+    <header class="section-heading">
+      <h2 class="h" id="rule-heading">The rule</h2>
+    </header>
+    <div class="rule-body">
+      <h3 class="h">Only the runner can <span class="wordmark-cut">prompt.</span></h3>
       <p class="sub"><b>Voice only.</b> Teams of three build with AI agents. Whoever is out running does the talking.</p>
     </div>
-    <figure class="win rule-photo"><img src="../../assets/journey/runner-phone-1280.webp" srcset="../../assets/journey/runner-phone-768.webp 768w, ../../assets/journey/runner-phone-1280.webp 1280w, ../../assets/journey/runner-phone-1920.webp 1920w" sizes="(max-width: 760px) 100vw, 75vw" alt="A runner on the London track looking down at his phone mid-stride." width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure class="rule-photo">
+      <img src="../../assets/journey/runner-phone-1280.webp" srcset="../../assets/journey/runner-phone-768.webp 768w, ../../assets/journey/runner-phone-1280.webp 1280w, ../../assets/journey/runner-phone-1920.webp 1920w" sizes="(max-width: 700px) 100vw, (max-width: 1530px) 68vw, 65rem" alt="A runner on the London track looking down at his phone mid-stride." width="1920" height="1080" loading="lazy" decoding="async">
+    </figure>
   </section>
 
-  <section class="london" id="london" data-nav="london">
+  <section class="london" id="london" data-nav="london" aria-labelledby="london-heading">
     <div class="wrap">
-      <figure class="film" id="film">
+      <header class="section-heading">
+        <h2 class="h" id="london-heading">London</h2>
+      </header>
+      <div class="london-lead">
+        <figure class="film" id="film">
         <a class="filmcard film-live" href="https://djjr1drlf4hlxylk.public.blob.vercel-storage.com/videos/runhack-overview-20260912-1080p.mp4" data-film>
           <picture class="film-still"><source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/film/runs-portrait.jpg" width="720" height="1278"><img src="../../assets/film/runs-1600.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></picture>
-          <video class="loop" muted playsinline loop preload="none" data-wide="../../assets/journey/london-loop-wide.mp4" data-tall="../../assets/journey/london-loop-tall.mp4" aria-hidden="true" tabindex="-1"></video><span class="shutter" aria-hidden="true"></span>
-          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5l12.5 7.5L8 19.5z" fill="currentColor"/></svg>Watch London in 90 seconds</span>
+          <video class="loop" muted playsinline loop preload="none" data-wide="../../assets/journey/london-loop-wide.mp4" data-tall="../../assets/journey/london-loop-tall.mp4" aria-hidden="true" tabindex="-1"></video>
+          <span class="play">
+            <svg viewBox="0 0 30 30" aria-hidden="true">
+              <path class="play-finder" d="M9 2H2v7m19-7h7v7m0 12v7h-7M9 28H2v-7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="m11 8 11 7-11 7z" fill="currentColor"/>
+            </svg>
+            <span>Watch London in 90&nbsp;seconds</span>
+          </span>
         </a>
         <button type="button" class="film-pause" aria-label="Pause the moving picture" aria-pressed="false"><i></i><i></i></button>
       </figure>
-
-      <div class="quote">
-        <blockquote><p class="h">“That’s completely stupid. I&nbsp;need to do this.”</p></blockquote>
-        <p class="sub">One of 285 sign‑ups for London, August 2026</p>
-        <figure class="win"><img src="../../assets/journey/everyone-1280.webp" srcset="../../assets/journey/everyone-768.webp 768w, ../../assets/journey/everyone-1280.webp 1280w, ../../assets/journey/everyone-1920.webp 1920w" sizes="(max-width: 760px) 100vw, 92vw" alt="The London group photo: participants and crew on the track with their arms in the air." width="1920" height="1080" loading="lazy" decoding="async"></figure>
+        <div class="london-quote">
+          <blockquote><p class="h">“<span class="wordmark-cut">T</span>hat’s completely stupid. I&nbsp;need to do this.”</p></blockquote>
+          <p class="sub">One of 285 <span class="unbroken">sign-ups</span> for London, August 2026</p>
+        </div>
       </div>
-
-      <div class="sauna" id="sauna">
-        <h2 class="h">We hired <br class="wide">a sauna.</h2>
-        <figure class="win sauna-photo">
-          <picture>
+      <div class="london-photos">
+        <figure class="track-group">
+          <div class="win"><img src="../../assets/journey/everyone-1280.webp" srcset="../../assets/journey/everyone-768.webp 768w, ../../assets/journey/everyone-1280.webp 1280w, ../../assets/journey/everyone-1920.webp 1920w" sizes="(max-width: 760px) 92vw, 52vw" alt="The London group photo: participants and crew on the track with their arms in the air." width="1920" height="1080" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure class="sauna-break" id="sauna">
+          <div class="win"><picture>
             <source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/journey/sauna-tall-800.webp" width="800" height="1000">
-            <img src="../../assets/catalogue/london/sauna-break-1200.webp" srcset="../../assets/catalogue/london/sauna-break-640.webp 640w, ../../assets/catalogue/london/sauna-break-1200.webp 1200w, ../../assets/catalogue/london/sauna-break-2000.webp 2000w" sizes="62vw" alt="A participant in pink shorts climbing out of a black pop-up sauna tent, a second tent beside it." width="2000" height="1333" loading="lazy" decoding="async">
-          </picture>
+            <img src="../../assets/catalogue/london/sauna-break-1200.webp" srcset="../../assets/catalogue/london/sauna-break-640.webp 640w, ../../assets/catalogue/london/sauna-break-1200.webp 1200w, ../../assets/catalogue/london/sauna-break-2000.webp 2000w" sizes="(max-width: 560px) 59vw, 38vw" alt="A participant in pink shorts climbing out of a black pop-up sauna tent, a second tent beside it." width="2000" height="1333" loading="lazy" decoding="async">
+          </picture></div>
+          <figcaption>We hired a sauna.</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <section class="reach" id="impact" data-nav="impact"><span id="numbers"></span>
+  <section class="reach" id="impact" data-nav="impact" aria-labelledby="impact-heading"><span id="numbers"></span>
     <div class="wrap">
+      <header class="section-heading">
+        <h2 class="h" id="impact-heading"><span class="wordmark-cut">Impact</span> of our first Run Hack</h2>
+      </header>
       <div class="reach-words">
-        <h2 class="h n1">Over 1,000,000 impressions.</h2>
-        <p class="h n2">Over 10,000 likes and comments.</p>
-        <p class="h n3">Over 100 posts about one Saturday.</p>
+        <p class="result">Over <strong>1,000,000</strong> impressions.</p>
+        <p class="result">Over <strong>10,000</strong> likes and comments.</p>
+        <p class="result">Over <strong>100</strong> posts.</p>
       </div>
-      <figure class="win reach-photo"><img src="../../assets/journey/megaphone-768.webp" srcset="../../assets/journey/megaphone-768.webp 768w, ../../assets/journey/megaphone-1200.webp 1200w" sizes="(max-width: 760px) 90vw, 32vw" alt="A man riding a bicycle along the track, shouting into a megaphone and pointing." width="1200" height="1350" loading="lazy" decoding="async"></figure>
+      <figure class="reach-photo">
+        <img src="../../assets/catalogue/london/welcome-talk-1200.webp" srcset="../../assets/catalogue/london/welcome-talk-640.webp 640w, ../../assets/catalogue/london/welcome-talk-1200.webp 1200w, ../../assets/catalogue/london/welcome-talk-2000.webp 2000w" sizes="(max-width: 760px) 90vw, 38vw" alt="The organisers welcome participants beside the London Marathon Community Track sign." width="1200" height="800" loading="lazy" decoding="async">
+        <figcaption>Siena on the mic, Luke in the Arsenal shirt.</figcaption>
+      </figure>
       <article class="clip" id="press" lang="en-GB">
         <img class="ew" src="../../assets/catalogue/exchangewire.svg" alt="ExchangeWire" width="380" height="54" loading="lazy">
-        <h3 class="clip-h">Thrad Backs RUN/HACK, Europe’s First Running Hackathon, Alongside ElevenLabs, O2 &amp; Wispr Flow</h3>
-        <p class="clip-by">by ExchangeWire PressBox on 28th Aug 2026 in News</p>
-        <blockquote cite="https://www.exchangewire.com/blog/2026/08/28/thrad-backs-run-hack-europes-first-running-hackathon-alongside-elevenlabs-o2-wispr-flow/">
-          <p>[…] the event runs on a single rule: <mark>only the teammate currently out on the loop is allowed to touch the product.</mark></p>
-        </blockquote>
-        <p class="clip-more"><a href="https://www.exchangewire.com/blog/2026/08/28/thrad-backs-run-hack-europes-first-running-hackathon-alongside-elevenlabs-o2-wispr-flow/" target="_blank" rel="noopener noreferrer">Read the press release on ExchangeWire</a></p>
+        <header class="clip-heading">
+          <h3 class="clip-h">Thrad Backs RUN/HACK, Europe’s First Running Hackathon, Alongside ElevenLabs, O2 &amp; Wispr Flow</h3>
+          <p class="clip-by">by ExchangeWire PressBox on 28th Aug 2026 in News</p>
+        </header>
+        <div class="clip-excerpt">
+          <blockquote cite="https://www.exchangewire.com/blog/2026/08/28/thrad-backs-run-hack-europes-first-running-hackathon-alongside-elevenlabs-o2-wispr-flow/">
+            <p>[…] the event runs on a single rule: <mark>only the teammate currently out on the loop is allowed to touch the product.</mark></p>
+          </blockquote>
+          <p class="clip-more"><a href="https://www.exchangewire.com/blog/2026/08/28/thrad-backs-run-hack-europes-first-running-hackathon-alongside-elevenlabs-o2-wispr-flow/" target="_blank" rel="noopener noreferrer">Read the press release on ExchangeWire</a></p>
+        </div>
       </article>
     </div>
   </section>
 
-  <section class="field distance" id="distance" data-nav="impact">
-    <picture class="ground"><source media="(max-width: 960px) and (orientation: portrait)" srcset="../../assets/journey/empty-track-tall-810.webp" width="810" height="1080"><img src="../../assets/journey/empty-track-1280.webp" srcset="../../assets/journey/empty-track-768.webp 768w, ../../assets/journey/empty-track-1280.webp 1280w, ../../assets/journey/empty-track-1920.webp 1920w" sizes="155vw" alt="" width="1920" height="1080" loading="lazy" decoding="async"></picture>
+  <section class="distance" id="distance" data-nav="impact">
     <div class="lane lane-1">
-      <h2 class="h">They ran 1,177 km.</h2>
+      <h2 class="h">They ran 1,177 <span class="wordmark-cut">km.</span></h2>
       <p class="sub">32 teams, five and a half hours.</p>
     </div>
     <div class="lane lane-2 reel" data-reel>
       <div class="pick" role="group" aria-label="Photographs from"><button type="button" aria-pressed="true" aria-controls="photos-london" data-city="london">London</button><button type="button" aria-pressed="false" aria-controls="photos-barcelona" data-city="barcelona">Barcelona</button></div>
-      <div class="step"><button type="button" class="step-back" aria-label="Previous photographs" aria-controls="photos-london" data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button><button type="button" aria-label="Next photographs" aria-controls="photos-london" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button></div>
+      <div class="step">
+        <span class="step-count" aria-hidden="true"></span>
+        <button type="button" class="step-back" aria-label="Previous photographs" aria-controls="photos-london" data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button><button type="button" aria-label="Next photographs" aria-controls="photos-london" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
+      </div>
       <div class="reel-view" id="photos-london" role="group" tabindex="0" aria-label="Photographs from London" data-set="london"><ul class="strip">
         <li><img src="../../assets/journey/strip/laughing-lap-c-960.webp" style="--ar:1.6;--pos:42% 60%" alt="A runner laughs and waves, phone in hand, with London Stadium behind her." width="960" height="540" loading="lazy" decoding="async" draggable="false"></li>
         <li><img src="../../assets/journey/strip/london-welcome-560.webp" style="--ar:0.8" alt="People at the welcome table beside the Running Hackathon banner and the pink London Marathon Community Track sign." width="560" height="700" loading="lazy" decoding="async" draggable="false"></li>
-        <li><img src="../../assets/journey/strip/welcome-talk-960.webp" style="--ar:1.5" alt="Two organisers, one in an Arsenal shirt, welcome participants beside the London Marathon Community Track sign." width="960" height="640" loading="lazy" decoding="async" draggable="false"></li>
+        <li><img src="../../assets/catalogue/london/megaphone-cycle-640.webp" style="--ar:2/3" alt="A cyclist speaks into a megaphone and points while riding on the London track." width="640" height="960" loading="lazy" decoding="async" draggable="false"></li>
         <li><img src="../../assets/journey/strip/london-05-960.webp" style="--ar:1.5" alt="Two participants running side by side on the track at the London Running Hackathon." width="960" height="640" loading="lazy" decoding="async" draggable="false"></li>
         <li><img src="../../assets/journey/strip/mic-on-the-run-960.webp" style="--ar:1.5;--pos:36% 50%" alt="Two participants run side by side on the London track, one in an Arsenal shirt speaking into a small microphone." width="960" height="540" loading="lazy" decoding="async" draggable="false"></li>
         <li><img src="../../assets/journey/strip/trackside-interview-960.webp" style="--ar:1.5" alt="A camera operator films an interview with two participants beside the London track." width="960" height="640" loading="lazy" decoding="async" draggable="false"></li>
@@ -182,34 +208,28 @@
       </ul></div>
     </div>
     <div class="lane lane-3">
-      <p class="h">The same distance as London <span class="to"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h20M15 2l7 6-7 6"/></svg><span class="sr">to</span></span> Barcelona.</p>
+      <p class="h">The same distance as <span class="wordmark-cut">London</span> <span class="to"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h20M15 2l7 6-7 6"/></svg><span class="sr">to</span></span> Barcelona.</p>
     </div>
   </section>
 
-  <div class="stack" id="barcelona">
-  <section class="barcelona" data-nav="barcelona">
-    <picture class="photo"><source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/catalogue/barcelona/seafront-pace-640.webp 640w, ../../assets/catalogue/barcelona/seafront-pace-1200.webp 1200w" sizes="100vw" width="1200" height="2133"><img src="../../assets/journey/seafront-wide-1280.webp" srcset="../../assets/journey/seafront-wide-768.webp 768w, ../../assets/journey/seafront-wide-1280.webp 1280w, ../../assets/journey/seafront-wide-1920.webp 1920w" sizes="100vw" alt="Two shirtless runners in caps under a blue Barcelona sky, one checking his phone." width="1920" height="1080" loading="lazy" decoding="async"></picture>
-    <div class="bcn-words">
-      <div class="bcn-sky">
-      <h2 class="h">So we flew to Barcelona and did it again.</h2>
-      <p class="sub">September 2026, with the <span class="cch"><img src="../../assets/deck/23-claude-house-star.png" alt="" width="64" height="64" loading="lazy">Claude Community House.</span></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="bfilm" id="barcelona-film" data-nav="barcelona">
+  <section class="barcelona" id="barcelona" data-nav="barcelona" aria-labelledby="barcelona-heading">
     <div class="wrap">
-      <pre class="gitlog" aria-hidden="true">$ git log --oneline -1
-● 240926b  barcelona: second run, on the seafront</pre>
-      <figure class="film film-b">
+      <div class="barcelona-intro">
+        <h2 class="h" id="barcelona-heading">So we <span class="wordmark-cut">flew</span> to Barcelona and did it again.</h2>
+      </div>
+      <picture class="photo"><source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/catalogue/barcelona/seafront-pace-640.webp 640w, ../../assets/catalogue/barcelona/seafront-pace-1200.webp 1200w" sizes="(max-width: 760px) 57vw, 62vw" width="1200" height="2133"><img src="../../assets/journey/seafront-wide-1280.webp" srcset="../../assets/journey/seafront-wide-768.webp 768w, ../../assets/journey/seafront-wide-1280.webp 1280w, ../../assets/journey/seafront-wide-1920.webp 1920w" sizes="(max-width: 760px) 57vw, 62vw" alt="Two shirtless runners in caps under a blue Barcelona sky, one checking his phone." width="1920" height="1080" loading="lazy" decoding="async"></picture>
+      <figure class="film film-b" id="barcelona-film">
         <picture class="film-still"><source media="(max-width: 760px) and (orientation: portrait)" srcset="../../assets/film/barcelona-runs.jpg" width="720" height="1280"><img src="../../assets/film/barcelona-wide.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
         <video class="loop" muted playsinline loop preload="none" data-wide="../../assets/journey/barcelona-loop-wide.mp4" data-tall="../../assets/journey/barcelona-loop-tall.mp4" aria-label="Runners on the Barcelona seafront talking to their phones, from the event film."></video>
         <button type="button" class="film-pause" aria-label="Pause the moving picture" aria-pressed="false"><i></i><i></i></button>
       </figure>
+      <div class="barcelona-caption">
+        <p class="sub">September 2026, with the <span class="cch"><img src="../../assets/deck/23-claude-house-star.png" alt="" width="64" height="64" loading="lazy">Claude Community House.</span></p>
+        <pre class="gitlog" aria-hidden="true">$ git log --oneline -1
+• 240926b  barcelona: second run, on the seafront</pre>
+      </div>
     </div>
   </section>
-
-  </div>
 
   <section class="field sf" id="san-francisco" data-nav="san-francisco">
     <span id="end"></span>
@@ -219,39 +239,49 @@
 fatal: your current branch 'san-francisco' does not have any commits yet</pre>
     </div>
     <div class="lane lane-1">
-      <h2 class="h">Nobody has run this one yet.</h2>
+      <h2 class="h">Nobody has run this one <span class="wordmark-cut">yet.</span></h2>
     </div>
     <div class="lane lane-2" id="sponsor">
       <p class="where"><b>San Francisco,</b> spring 2027.</p>
-      <p class="links"><span class="btns"><a class="btn ghost" href="sign-up.html">Sign up</a><a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=runninghackathon@gmail.com&amp;su=Sponsorship%20enquiry%20%7C%20Running%20Hackathon%20San%20Francisco&amp;body=Hi%20Running%20Hackathon%20team%2C%0A%0AI'm%20%5Bname%5D%20from%20%5Bcompany%5D.%20We'd%20like%20to%20hear%20more%20about%20sponsoring%20Running%20Hackathon%20San%20Francisco%20in%20spring%202027.%20Could%20you%20send%20the%20sponsor%20deck%20and%20a%20few%20times%20to%20talk%3F%0A%0AThanks" target="_blank" rel="noopener noreferrer">Join as a sponsor<span class="sr"> (opens a draft email in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></span><span class="mailrow"><span class="mail">runninghackathon@gmail.com</span><button type="button" class="copy" data-copy="runninghackathon@gmail.com" aria-label="Copy the email address" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></svg></button><span class="copied" role="status"></span></span></p>
+      <div class="links">
+        <p class="btns">
+          <a class="btn signup" href="sign-up.html">Sign up</a>
+          <a class="btn sponsor" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=runninghackathon@gmail.com&amp;su=Sponsorship%20enquiry%20%7C%20Running%20Hackathon%20San%20Francisco&amp;body=Hi%20Running%20Hackathon%20team%2C%0A%0AI'm%20%5Bname%5D%20from%20%5Bcompany%5D.%20We'd%20like%20to%20hear%20more%20about%20sponsoring%20Running%20Hackathon%20San%20Francisco%20in%20spring%202027.%20Could%20you%20send%20the%20sponsor%20deck%20and%20a%20few%20times%20to%20talk%3F%0A%0AThanks" target="_blank" rel="noopener noreferrer">Join as a sponsor<span class="sr"> (opens a draft email in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a>
+        </p>
+        <p class="sf-contact">
+          <span>Contact:</span>
+          <span class="mailrow"><span class="mail">runninghackathon@gmail.com</span><button type="button" class="copy" data-copy="runninghackathon@gmail.com" aria-label="Copy the email address" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></svg></button><span class="copied" role="status"></span></span>
+        </p>
+      </div>
     </div>
     <div class="hogrun" aria-hidden="true"><div class="hogx"><img class="hog" src="../../assets/deck/34-posthog-marathon-hog.svg" alt="" width="1000" height="1000" loading="lazy"></div></div>
   </section>
 </main>
 
-<footer class="foot">
+<footer class="foot" id="footer">
   <a class="foot-mark" href="#top" aria-label="Running Hackathon, back to the top"><img src="../../assets/catalogue/running-hackathon-wordmark-float-t.svg" alt="" width="125" height="46" loading="lazy"></a>
-  <nav class="foot-col" aria-label="On this page, again">
+  <nav class="foot-col foot-sections" aria-labelledby="foot-sections-title">
+    <h2 id="foot-sections-title">On this page</h2>
     <a href="#rule">The rule</a>
     <a href="#london">London</a>
     <a href="#impact">Impact</a>
     <a href="#barcelona">Barcelona</a>
     <a href="#san-francisco">San Francisco</a>
   </nav>
-  <div class="foot-col">
-    <p>Our other events</p>
-    <a href="https://www.therunninghackathon.com/" target="_blank" rel="noopener noreferrer">Run Hack London</a>
-    <a href="https://barcelona.runninghackathon.com/" target="_blank" rel="noopener noreferrer">Run Hack Barcelona</a>
-  </div>
-  <div class="foot-col">
-    <p class="mailrow"><span class="mail">runninghackathon@gmail.com</span><button type="button" class="copy" data-copy="runninghackathon@gmail.com" aria-label="Copy the email address" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></svg></button><span class="copied" role="status"></span></p>
+  <nav class="foot-col foot-events" aria-labelledby="foot-events-title">
+    <h2 id="foot-events-title">Event websites</h2>
+    <a href="https://www.therunninghackathon.com/" target="_blank" rel="noopener noreferrer">Run <span class="wordmark-cut">Hack</span> London<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    <a href="https://barcelona.runninghackathon.com/" target="_blank" rel="noopener noreferrer">Run <span class="wordmark-cut">Hack</span> Barcelona<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </nav>
+  <div class="foot-details">
     <a href="privacy.html">Privacy</a>
+    <p class="mailrow"><span class="mail">runninghackathon@gmail.com</span><button type="button" class="copy" data-copy="runninghackathon@gmail.com" aria-label="Copy the email address" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></svg></button><span class="copied" role="status"></span></p>
   </div>
 </footer>
 
 <dialog class="player" id="player" aria-label="The London Running Hackathon in 90 seconds">
   <button type="button" class="player-close">Close</button>
-  <video controls playsinline preload="none" autofocus src="https://djjr1drlf4hlxylk.public.blob.vercel-storage.com/videos/runhack-overview-20260912-1080p.mp4"></video>
+  <video controls playsinline preload="none" src="https://djjr1drlf4hlxylk.public.blob.vercel-storage.com/videos/runhack-overview-20260912-1080p.mp4"></video>
 </dialog>
 </body>
 </html>

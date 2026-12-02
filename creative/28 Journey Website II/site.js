@@ -15,6 +15,23 @@
   const btn = document.querySelector('.menu-btn'), list = document.getElementById('menu-list');
   if (!btn || !list) return;
   const set = open => { list.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+  const bar = document.getElementById('bar'), cover = document.getElementById('cover');
+  if (bar && cover && 'IntersectionObserver' in window) {
+    const showBar = show => {
+      bar.toggleAttribute('inert', !show);
+      if (!show) set(false);
+    };
+    bar.classList.add('scroll-nav');
+    showBar(window.scrollY > 0);
+    new IntersectionObserver(([entry]) => {
+      showBar(entry.boundingClientRect.top < 0);
+    }, { threshold: 1 }).observe(cover.querySelector('.cover-start'));
+
+    const titles = cover.querySelector('.cover-titles');
+    new IntersectionObserver(([entry]) => {
+      titles.classList.toggle('leaving', entry.boundingClientRect.top < 0);
+    }, { threshold: .99 }).observe(cover.querySelector('h1'));
+  }
   btn.addEventListener('click', e => { e.stopPropagation(); set(list.hidden); });
   document.addEventListener('click', e => { if (!list.hidden && (!list.contains(e.target) || e.target.closest('a'))) set(false); });
   document.addEventListener('pointerdown', e => { if (!list.hidden && !list.contains(e.target) && !btn.contains(e.target)) set(false); });
@@ -48,6 +65,7 @@
     e.preventDefault();
     opener = a.closest('#menu-list') ? document.querySelector('.menu-btn') : a;
     player.showModal();
+    film.focus({ preventScroll: true });
     const p = film.play(); if (p && p.catch) p.catch(() => {});
   });
   player.addEventListener('close', () => { film.pause(); if (opener) opener.focus({ preventScroll: true }); });
@@ -55,37 +73,46 @@
   player.addEventListener('click', e => { if (e.target === player) player.close(); });
 })();
 
-/* The page scrolls by itself. This file only reacts to things coming on and off screen:
-   it clears the bar over the cover, marks the section you are in (in the bar, the menu and the address),
-   starts a film when it is on screen and stops it when it is not, draws the highlighter once and sends the
-   hedgehog on its run. Nothing here runs while the reader scrolls. */
+/* Mark the current section and pause the films outside the viewport. */
 (() => {
   'use strict';
   const io = 'IntersectionObserver' in window;
-  const bar = document.getElementById('bar');
-
-  // the bar: clear over the cover photograph, solid from the moment the next band has risen to meet it
-  // (.bar-line stands over the cover and is off the top of the screen from exactly that moment)
-  const line = document.querySelector('.bar-line');
-  if (bar && line && io) new IntersectionObserver(es => { bar.classList.toggle('solid', !es[es.length - 1].isIntersecting); }).observe(line);
-  else if (bar) bar.classList.add('solid');
 
   // which section the reader is in: the one crossing a line a little under the bar (22% of the way down the screen),
   // so a section is marked as soon as a link has brought it under the bar, however short it is
   const links = [...document.querySelectorAll('.bar-nav a, .menu-here a')];
+  const bar = document.querySelector('.bar');
+  const secs = [...document.querySelectorAll('section[data-nav]')];
   let current = null, settled = false;
+  let chapterSections = [], progressFrame = 0, lastProgress = -1;
+  function updateProgress() {
+    progressFrame = 0;
+    if (!chapterSections.length) return;
+    const top = chapterSections[0].getBoundingClientRect().top;
+    const bottom = chapterSections[chapterSections.length - 1].getBoundingClientRect().bottom;
+    const fraction = (innerHeight * .22 - top) / Math.max(1, bottom - top);
+    const percent = Math.round(Math.max(0, Math.min(1, fraction)) * 100);
+    if (percent !== lastProgress) {
+      bar.style.setProperty('--chapter-progress', percent + '%');
+      lastProgress = percent;
+    }
+  }
+  function queueProgress() {
+    if (current && !progressFrame) progressFrame = requestAnimationFrame(updateProgress);
+  }
   const here = id => {
     if (id === current) return;
     current = id;
+    chapterSections = secs.filter(section => section.dataset.nav === id);
+    queueProgress();
     for (const a of links) { if (id && a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
     // keep the address on the section in view, so copying it shares that part (only once the visitor has done
     // something, so the address they arrived with is not overwritten by the page settling)
     if (settled && history.replaceState) { try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {} }
   };
   if (io) {
-    // several sections can be on the line at once (the cover stays put under the ones that rise over it):
-    // the last of them in the page's order is the one being read
-    const secs = [...document.querySelectorAll('main section[data-nav]')], on = new Set();
+    // At a shared section boundary, use the later section.
+    const on = new Set();
     const spy = new IntersectionObserver(es => {
       for (const e of es) { if (e.isIntersecting) on.add(e.target); else on.delete(e.target); }
       const last = secs.filter(s => on.has(s)).pop();
@@ -93,6 +120,8 @@
       else if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) here(secs[secs.length - 1].dataset.nav);   // the foot of the page
     }, { rootMargin: '-22% 0px -77% 0px' });
     for (const s of secs) spy.observe(s);
+    addEventListener('scroll', queueProgress, { passive:true });
+    addEventListener('resize', queueProgress);
   }
   for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, () => { settled = true; }, { passive: true, once: true });
   // A visitor who arrived at a part of the page is put back on it once the typefaces are in (they shift things a
@@ -156,18 +185,42 @@
   reel.classList.add('live');   // from here on the strip has its controls and its loop (see site.css)
   const BEFORE = 3;             // copies laid before the home copy
   const views = [...reel.querySelectorAll('.reel-view')], picks = [...reel.querySelectorAll('.pick button')];
+  const counter = reel.querySelector('.step-count');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const st = new Map(views.map(v => [v, { built: false, w: 0, left: null, touch: false, drag: null, t: 0, extra: 0 }]));
   let active = views.find(v => !v.hidden) || views[0], goal = null, goalAt = 0;
 
   // one set's width, measured (it is a fraction of a pixel on most screens); a hidden view keeps its last width
-  const measure = v => { const s = st.get(v); if (!s.built) return 0; const w = s.after.getBoundingClientRect().left - s.first.getBoundingClientRect().left; if (w > 0) s.w = w; return w; };
+  const measure = v => {
+    const s = st.get(v);
+    if (!s.built) return 0;
+    const start = s.first.getBoundingClientRect().left;
+    const w = s.after.getBoundingClientRect().left - start;
+    if (w > 0 && w !== s.w) {
+      s.w = w;
+      s.midpoints = s.items.map(item => {
+        const box = item.getBoundingClientRect();
+        return box.left - start + box.width / 2;
+      });
+    }
+    return w;
+  };
+  // Once most of the leading photo has left the strip, count the next one.
+  const updateCounter = v => {
+    const s = st.get(v);
+    if (v !== active || !counter || !s.w) return;
+    const position = ((v.scrollLeft % s.w) + s.w) % s.w;
+    const index = s.midpoints.findIndex(midpoint => midpoint >= position);
+    const number = index < 0 ? 1 : index + 1;
+    const label = String(number).padStart(2, '0') + ' / ' + String(s.n).padStart(2, '0');
+    if (counter.textContent !== label) counter.textContent = label;
+  };
   // lay the copies and bring the pictures in (the copies are the same files, so they cost no extra download)
   const build = v => {
     const s = st.get(v); if (s.built) return; s.built = true;
     const list = v.querySelector('.strip'), items = [...list.children];
     for (const img of list.querySelectorAll('img')) img.loading = 'eager';
-    s.list = list; s.n = items.length;
+    s.list = list; s.items = items; s.n = items.length;
     s.copy = () => items.map(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); const img = c.querySelector('img'); if (img) img.alt = ''; return c; });
     for (let i = 0; i < BEFORE; i++) list.prepend(...s.copy());
     list.append(...s.copy());
@@ -180,6 +233,7 @@
       // the start so that join is 48 px past it and the next picture is plainly cut
       for (const li of items) { x += li.getBoundingClientRect().width; const d = x + peek - cw; if (Math.abs(d) < 32) { peek += 48 - d; break; } if (d > 0) break; }
       v.scrollLeft = s.w * BEFORE - peek;
+      updateCounter(v);
     }
   };
   // while it moves forward: keep at least a set of pictures ahead by adding a copy at the far end (nothing shifts)
@@ -201,7 +255,7 @@
   for (const v of views) {
     const s = st.get(v);
     v.addEventListener('scrollend', () => { clearTimeout(s.t); settle(v); });
-    v.addEventListener('scroll', () => { grow(v); rest(v); }, { passive: true });
+    v.addEventListener('scroll', () => { updateCounter(v); grow(v); rest(v); }, { passive: true });
     // a finger coming down stops any glide, so that is a moment of rest too: step back before the finger takes hold
     // (the step is by whole sets, so nothing is seen to move)
     v.addEventListener('touchstart', () => { clearTimeout(s.t); if (v === active) goal = null; settle(v); s.touch = true; }, { passive: true });
@@ -269,57 +323,19 @@
     const s = st.get(next);
     if (!s.built) build(next);
     else { const old = s.w; if (s.left !== null) next.scrollLeft = measure(next) > 0 && old ? s.left * s.w / old : s.left; settle(next); }
+    updateCounter(next);
   });
   // the pictures are fetched when the board is a screen away; a resize keeps the same pictures in view
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { build(active); o.disconnect(); } }, { rootMargin: '100% 0px' }).observe(reel);
     new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { setTimeout(warm, 1200); o.disconnect(); } }, { threshold: 0.5 }).observe(reel);
   } else build(active);
-  if ('ResizeObserver' in window) new ResizeObserver(() => { const s = st.get(active); goal = null; if (!s.built || !s.w) return; const was = s.w, at = active.scrollLeft; if (measure(active) > 0 && Math.abs(s.w - was) > 0.5) active.scrollLeft = at * s.w / was; }).observe(reel);
-})();
-
-/* The cover's lights go down once the visitor is well into the rule, which rises over it, and come back on near the
-   top: .away is on while the marker .away-line (the top two fifths of the cover's height) is off the screen. */
-(() => {
-  const mark = document.querySelector('.away-line');
-  if (mark && 'IntersectionObserver' in window) new IntersectionObserver(es => { document.documentElement.classList.toggle('away', !es[es.length - 1].isIntersecting); }).observe(mark);
-})();
-
-/* The cover wordmark inks in as the page arrives: the fill follows the typeface and the cover photograph and takes
-   most of a second, so it reads as one movement; it waits for them for 1.2s at most and then finishes, so it never
-   sits part-filled like a stalled bar. The photograph brightens as it lands (.lit, or .veiled coming off if it is
-   late) and the date line comes up when the wordmark is full (.lit2). It ends itself. */
-(() => {
-  const root = document.documentElement, h1 = document.querySelector('.cover h1');
-  if (!root.classList.contains('ink')) return;
-  let over = false;
-  const end = () => { if (over) return; over = true; root.classList.remove('ink', 'lit', 'lit2'); if (h1) h1.style.removeProperty('--f'); };
-  // this script's own limit is set before anything else, and only then is the head's safety timer (which is there
-  // for when this script never arrives, and could otherwise cut the fill short) called off
-  setTimeout(end, 4500); clearTimeout(window.__ink);
-  if (!h1) { end(); return; }
-  const img = document.querySelector('.cover .photo img');
-  const arrived = !img ? Promise.resolve() : new Promise(done => { if (img.complete) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); } });
-  const face = document.fonts && document.fonts.load ? document.fonts.load('800 1em "Inter Tight"').catch(() => {}) : Promise.resolve();
-  let real = 0.12, shown = 0, last = performance.now();
-  face.then(() => { real = Math.min(1, real + 0.28); });
-  setTimeout(() => { real = 1; }, 1200);
-  // a photograph that has not landed yet keeps its veil even if the wordmark stops waiting for it (see end)
-  if (img && !img.complete) { root.classList.add('veiled'); setTimeout(() => root.classList.remove('veiled'), 15000); }
-  arrived.then(() => {
-    real = Math.min(1, real + 0.6);
-    // lift the veil only once the veiled photograph has been drawn (two frames on; the photograph can be in before
-    // the first frame, and then the class would land before the veil had ever been shown and nothing would move)
-    let lifted = false;
-    const lift = () => { if (lifted) return; lifted = true; if (!over) root.classList.add('lit'); root.classList.remove('veiled'); };
-    requestAnimationFrame(() => requestAnimationFrame(lift)); setTimeout(lift, 400);   // the timer is for a tab that is not being drawn
-  });
-  const tick = now => {
-    if (over) return;
-    const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;   // the first frame can be stamped a moment before the script started
-    shown = Math.min(real, shown + dt / 0.7);
-    h1.style.setProperty('--f', shown.toFixed(3));
-    if (shown >= 0.999) { root.classList.add('lit', 'lit2'); setTimeout(end, 520); } else requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
+  if ('ResizeObserver' in window) new ResizeObserver(() => {
+    const s = st.get(active);
+    goal = null;
+    if (!s.built || !s.w) return;
+    const was = s.w, at = active.scrollLeft;
+    if (measure(active) > 0 && Math.abs(s.w - was) > 0.5) active.scrollLeft = at * s.w / was;
+    updateCounter(active);
+  }).observe(reel);
 })();

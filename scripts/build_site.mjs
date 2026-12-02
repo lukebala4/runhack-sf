@@ -4,8 +4,8 @@
 //
 // GitHub Pages serves this whole repository, creative workspace and all. runninghackathon.com serves only the
 // journey site: this script copies creative/28 Journey Website II into dist/ with its pages at the root, and with
-// them only the files under assets/ that those pages, the stylesheet and the script actually use. Vercel runs it
-// on every push to main (see vercel.json) and publishes dist/.
+// them only the files under assets/ that those pages, stylesheets and script actually use. The deploy script
+// publishes dist/ to the domain.
 //
 // What changes on the way:
 //   - "../../assets/..." becomes "assets/..." (the pages now sit at the root);
@@ -22,7 +22,8 @@ const SRC = 'creative/28 Journey Website II';
 const OUT = 'dist';
 const SITE = 'https://www.runninghackathon.com';
 const PAGES_HOST = 'https://lukebala4.github.io/runhack-sf/';
-const FILES = ['index.html', 'privacy.html', 'sign-up.html', 'site.css', 'site.js'];
+const FILES = ['index.html', 'privacy.html', 'sign-up.html', 'site.css', 'site.js', 'type/lettering.css'];
+const FONTS = ['type/run-hack-display.woff2', 'type/run-hack-display-italic.woff2'];
 
 const fail = (why) => { console.error('build_site: ' + why); process.exit(1); };
 if (!fs.existsSync(path.join(SRC, 'index.html'))) fail(`run me from the repository root (no ${SRC}/index.html here)`);
@@ -35,8 +36,9 @@ const asset = (p) => { const clean = decodeURIComponent(p); used.add(clean); ret
 
 for (const name of FILES) {
   let text = fs.readFileSync(path.join(SRC, name), 'utf8');
-  // every reference to a shared asset, in src, srcset, href, url(...) alike
-  text = text.replace(/\.\.\/\.\.\/(assets\/[A-Za-z0-9_\-./%]+)/g, (_, p) => asset(p));
+  // Assets move to the root in dist. Nested stylesheets need one more directory step than the pages.
+  const directory = path.posix.dirname(name);
+  text = text.replace(/(?:\.\.\/)+(assets\/[A-Za-z0-9_\-./%]+)/g, (_, p) => path.posix.relative(directory, asset(p)));
   // absolute links to this site's own files on GitHub Pages (the share picture)
   text = text.split(PAGES_HOST + 'assets/').map((part, i) => {
     if (i === 0) return part;
@@ -55,8 +57,11 @@ for (const name of FILES) {
   }
   if (text.includes('../../')) fail(`${name}: a path that climbs out of the site is left after rewriting`);
   if (text.includes(PAGES_HOST)) fail(`${name}: a github.io address is left after rewriting`);
+  fs.mkdirSync(path.join(OUT, directory), { recursive: true });
   fs.writeFileSync(path.join(OUT, name), text);
 }
+
+for (const name of FONTS) fs.copyFileSync(path.join(SRC, name), path.join(OUT, name));
 
 let bytes = 0;
 for (const rel of [...used].sort()) {
@@ -73,4 +78,4 @@ for (const rel of [...used].sort()) {
 const { $schema, framework, buildCommand, outputDirectory, installCommand, ...serving } = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
 fs.writeFileSync(path.join(OUT, 'vercel.json'), JSON.stringify({ $schema, ...serving }, null, 2) + '\n');
 
-console.log(`build_site: ${FILES.length} site files and ${used.size} assets (${(bytes / 1048576).toFixed(1)} MB) written to ${OUT}/`);
+console.log(`build_site: ${FILES.length + FONTS.length} site files and ${used.size} shared assets (${(bytes / 1048576).toFixed(1)} MB) written to ${OUT}/`);

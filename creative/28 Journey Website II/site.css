@@ -1,14 +1,6 @@
-/* Running Hackathon San Francisco: an ordinary page that scrolls, with a little of the old film left in it.
-   Sections sit in the document one after another and the bar at the top links to them. The reader's scroll is
-   never held and nothing waits for it. What answers the scroll is listed at the foot of this file ("how the page
-   moves"): the rule (a track board on a phone, a pink band on wider screens) rises over the cover photograph, a cover slides off the London film, and the hedgehog
-   runs in once. All of it is CSS that the browser runs on its graphics thread. The photographs on the track
-   board are a strip the visitor scrolls sideways by hand.
-   The first half of this file is the type, the colours and the components (buttons, menu, film card, press
-   clipping); the second half is the page. */
+/* Running Hackathon San Francisco. Shared controls, followed by the homepage layouts. */
 
 /* ==================== components ==================== */
-@font-face{font-family:'Inter Tight';src:url('../../assets/fonts/inter-tight-latin.woff2') format('woff2');font-weight:500 800;font-display:swap}
 /* the press clipping is set the way ExchangeWire sets it */
 @font-face{font-family:Archivo;src:url('../../assets/fonts/archivo-latin-700.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:Martel;src:url('../../assets/fonts/martel-latin-400.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -17,7 +9,7 @@
 :root{--ink:#15171C;--white:#fff;--panel:#F4F3EF;--track:#DBA2A8;--hl:rgba(245,216,36,.55);--r:0px;color-scheme:light}   /* --r: photographs and the film are square, like the track */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--panel);color:var(--ink);font:500 1.125rem/1.3 'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--panel);color:var(--ink);font:500 1.125rem/1.3 var(--text-face);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3,p,figure,blockquote,pre{margin:0}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
@@ -26,44 +18,34 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
 .skip{position:fixed;top:10px;left:10px;z-index:60;background:var(--ink);color:#fff;padding:10px 14px;transform:translateY(-300%)}
 .skip:focus{transform:none}
 
-/* ---------- headline type (the deck's): ExtraBold, sentence case, tight ---------- */
-.h{font-weight:800;line-height:1.04;letter-spacing:-.022em;text-wrap:balance}
-.sub{font-weight:500;line-height:1.28;letter-spacing:-.008em;text-wrap:pretty}
+/* ---------- Headlines and supporting copy ---------- */
+.h{font-weight:800;line-height:1.04;text-wrap:balance}
+.sub{font-weight:500;line-height:1.28;text-wrap:pretty}
 .sub b{font-weight:800}
-/* the arrow in "London -> Barcelona" */
-.to{white-space:nowrap}
-.to svg{display:inline-block;width:.84em;height:.56em;margin:0 .06em;vertical-align:.05em;fill:none;stroke:currentColor;stroke-width:4.1;stroke-linejoin:miter}
 
 /* ---------- the sponsor button: solid, with an arrow that steps forward on hover ---------- */
-.btn{position:relative;display:inline-flex;align-items:center;gap:.5em;padding:.62em .95em .66em 1.05em;border-radius:.26em;background:var(--ink);color:#fff;font-weight:800;letter-spacing:-.012em;line-height:1;text-decoration:none;white-space:nowrap;transition:background-color .18s}
+.btn{position:relative;display:inline-flex;align-items:center;gap:.5em;padding:.62em .95em .66em 1.05em;border-radius:.26em;background:var(--ink);color:#fff;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;transition:background-color .18s}
 .btn svg{width:.82em;height:.82em;flex:none;transition:transform .22s cubic-bezier(.3,0,.1,1)}
 .btn:focus-visible svg{transform:translateX(.22em)}
-.btn.on-dark{background:#fff;color:var(--ink)}
+.btn.signup{background:var(--ink);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btn.sponsor{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 /* hover styles only where a pointer can hover: a tap on a phone or tablet leaves :hover switched on until the next
-   tap, which would leave a link underlined, a button darkened or the film zoomed */
+   tap, which would leave a link underlined or a button darkened */
 @media (hover:hover){
   .btn:hover svg{transform:translateX(.22em)}
   .btn:hover{background:#000}
-  .btn.on-dark:hover,.menu-btn.on-dark:hover{background:var(--track)}
+  .btn.signup:hover{background:#343740}
+  .btn.sponsor:hover{background:var(--panel)}
+  .menu-btn.on-dark:hover{background:var(--track)}
   .menu-list a:hover,.foot a:hover{text-decoration:underline}
   .copy:hover{background:rgba(21,23,28,.1)}
   .menu-list .copy:hover,.foot .copy:hover{background:rgba(255,255,255,.16)}
-  .filmcard:hover img{transform:scale(1.04)}
-  .filmcard:hover .play{background:var(--track)}
   .bar-nav a:hover::after{transform:scaleX(1)}
 }
 .menu-btn.on-dark[aria-expanded="true"]{background:var(--track)}
-/* "Sign up" stands beside "Join as a sponsor" in the bar, so both are always in view, drawn in the sponsor button's
-   shape but in outline. Until sign-ups open it leads to sign-up.html, a holding page that points to Luke's and
-   Siena's LinkedIn; when there is a sign-up address, put that in the href instead. (Without an href the button is
-   drawn as a placeholder and does nothing.) */
-.btn.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff;cursor:default}
-.btn.ghost[href]{cursor:pointer}
-@media (hover:hover){.btn.ghost:hover{background:none}.btn.ghost[href]:hover{background:#fff;color:var(--ink)}}
 .btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.btn.ghost:focus-visible{outline:3px solid #fff;outline-offset:3px}   /* white whatever the hover has done to its colour */
 /* white controls sit on the ink bar, on photographs and on film: an ink gap, then a white ring, shows on all three */
-.btn.on-dark:focus-visible,.menu-btn.on-dark:focus-visible,.film-pause:focus-visible,.player-close:focus-visible,.pick button:focus-visible,.step button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.btn.signup:focus-visible,.btn.sponsor:focus-visible,.menu-btn.on-dark:focus-visible,.film-pause:focus-visible,.player-close:focus-visible,.pick button:focus-visible,.step button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
 @media (prefers-reduced-motion:reduce){.btn svg{transition:none}}
 
 /* ---------- the three-line menu ---------- */
@@ -72,17 +54,17 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
 .menu-btn i{display:block;width:1em;height:.13em;background:currentColor;border-radius:1px}
 .menu-btn.on-dark{background:#fff;color:var(--ink)}
 .menu-btn::after{content:"";position:absolute;inset:-8px -3px}
-.menu-list{position:absolute;right:0;top:calc(100% + .5em);z-index:5;min-width:13.5em;padding:.9em 1.05em 1em;border-radius:.3em;background:var(--ink);color:#fff;font-weight:800;letter-spacing:-.012em;line-height:1.2}
+.menu-list{position:absolute;right:0;top:calc(100% + .5em);z-index:5;min-width:13.5em;padding:.9em 1.05em 1em;border-radius:.3em;background:var(--ink);color:#fff;font-weight:800;line-height:1.2}
 .menu-list[hidden]{display:none}
-.menu-list p{margin:0 0 .7em;font-weight:500;font-size:.92em;letter-spacing:0;opacity:.8}
+.menu-list p{margin:0 0 .7em;font-weight:500;font-size:.95em;opacity:.8}
 .menu-list a{display:block;padding:.38em 0;text-decoration:none;white-space:nowrap}
 .menu-list a:focus-visible{text-decoration:underline}
-.menu-list .menu-mail{opacity:1;margin:.9em 0 0;padding-top:.8em;border-top:1px solid currentColor;font-weight:500;font-size:.86em;letter-spacing:0;display:flex;align-items:center;gap:.5em}
-.menu-list a.menu-small{font-weight:500;font-size:.82em;letter-spacing:0;text-decoration:underline;padding-top:.7em}
+.menu-list .menu-mail{opacity:1;margin:.9em 0 0;padding-top:.8em;border-top:1px solid currentColor;font-weight:500;font-size:.91em;display:flex;align-items:center;gap:.5em}
+.menu-list a.menu-small{font-size:.87em;text-decoration:underline;padding-top:.7em}
 @media (pointer:coarse){.menu-list a{padding:.75em 0}}
 
 /* ---------- the address with its copy button ---------- */
-.mailrow{position:relative;display:flex;align-items:center;gap:.55em;font-weight:500;letter-spacing:0}
+.mailrow{position:relative;display:flex;align-items:center;gap:.55em;font-weight:500}
 .mail{user-select:all;-webkit-user-select:all;cursor:text}
 .copy{position:relative;display:inline-flex;font:inherit;color:inherit;background:none;border:0;padding:.3em;margin:-.3em 0;border-radius:.3em;cursor:pointer}
 .copy::after{content:"";position:absolute;inset:-10px -10px -6px}
@@ -94,16 +76,42 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
 /* ---------- "Watch London in 90 seconds": the moving picture is one link that opens the film on the page; its
    label, with the play mark in it, is the only thing drawn on the picture ---------- */
 .filmcard{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--ink);text-decoration:none}
-.filmcard img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.filmcard:focus-visible img{transform:scale(1.04)}
-.filmcard .play{position:absolute;left:.8em;bottom:.8em;display:inline-flex;align-items:center;gap:.5em;padding:.5em .8em .54em .7em;background:#fff;color:var(--ink);border-radius:.26em;font-weight:800;font-size:clamp(.75rem,1.05vw,1.0625rem);line-height:1;letter-spacing:-.012em;white-space:nowrap;transition:background-color .18s}
-.filmcard .play svg{width:.78em;height:.78em;flex:none}
-@media (prefers-reduced-motion:reduce){.filmcard img{transition:none}}
+.filmcard img{width:100%;height:100%;object-fit:cover}
+.filmcard .play {
+  position:absolute;
+  left:.8em;
+  bottom:.8em;
+  display:inline-flex;
+  align-items:center;
+  gap:.55em;
+  min-height:44px;
+  padding:.45em .8em .45em .55em;
+  background:var(--ink);
+  color:#fff;
+  font-weight:800;
+  line-height:1.08;
+  white-space:nowrap;
+}
+.filmcard .play svg { width:1.55em; height:1.55em; flex:none; }
+.filmcard .play-finder { color:var(--track); transform-origin:15px 15px; }
+.filmcard:focus-visible .play { outline:2px solid #fff; outline-offset:2px; box-shadow:0 0 0 5px var(--ink); }
+@media (prefers-reduced-motion:no-preference) {
+  .filmcard .play-finder { transition:transform .18s ease-out; }
+  .filmcard:focus-visible .play-finder { transform:scale(.82); }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .filmcard:hover .play-finder { transform:scale(.82); }
+}
+@media (forced-colors:active) {
+  .filmcard .play { color:LinkText; background:Canvas; border:1px solid LinkText; }
+  .filmcard .play-finder { color:LinkText; }
+  .filmcard:focus-visible .play { outline-color:Highlight; box-shadow:none; }
+}
 .player{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--ink);color:#fff}
 .player[open]{display:grid;place-items:center}
 .player::backdrop{background:var(--ink)}
 .player video{width:100%;height:100%;object-fit:contain;background:var(--ink)}
-.player-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));min-width:44px;min-height:44px;padding:.7em 1em;border:0;background:#fff;color:var(--ink);border-radius:.26em;font:800 1.125rem/1 'Inter Tight',system-ui,sans-serif;cursor:pointer}
+.player-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));min-width:44px;min-height:44px;padding:.7em 1em;border:0;background:#fff;color:var(--ink);border-radius:.26em;font:800 1.125rem/1 var(--display-face);cursor:pointer}
 
 /* ---------- the ExchangeWire press release, set as the article is set ---------- */
 .clip{color:#4D4D4D;font:400 clamp(.95rem,1.42vw,1.3rem)/1.5 Martel,Georgia,'Times New Roman',serif}
@@ -115,21 +123,23 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
 .clip-more a{color:#216CD9;font-weight:700;padding-block:.65em}
 
 /* ---------- small things ---------- */
-.gitlog{font:400 clamp(.6875rem,1.12vw,1.125rem)/1.6 ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;letter-spacing:0;white-space:pre;overflow:hidden}
+.gitlog{font-family:inherit;font-weight:500;font-size:clamp(.875rem,1.15vw,1.125rem);line-height:1.6;font-variant-numeric:tabular-nums;white-space:pre;overflow:hidden}
 .cch{white-space:nowrap}
 .cch img{display:inline-block;width:1.05em;height:1.05em;margin-right:.28em;vertical-align:-.16em}
-/* the hedgehog's stride: two poses (it runs in once, see "how the page moves") */
+/* the hedgehog runs in once */
 @keyframes stride{50%{transform:translateY(-5%) rotate(-2deg)}}
 
 /* ==================== the page ==================== */
-:root{--m:clamp(20px,5vw,96px);--bar:clamp(56px,4.5vw,68px);--barfs:clamp(.875rem,1.02vw,1rem);--gap:clamp(14px,1.8vw,28px);
-  --d1:clamp(2.6rem,6.2vw,6.6rem);--d2:clamp(2.1rem,4.4vw,4.6rem);--d3:clamp(1.5rem,3vw,3.1rem);
-  --lead:clamp(1.0625rem,1.55vw,1.6rem);--small:clamp(1rem,1.05vw,1.0625rem);--block:clamp(64px,9vw,150px);--svh:1vh;--cover:max(calc(var(--svh)*92),460px)}
+:root{--m:clamp(20px,5vw,96px);--bar:clamp(56px,4.5vw,68px);--barfs:clamp(.9375rem,calc(1.02vw + .0625rem),1.0625rem);--gap:clamp(14px,1.8vw,28px);
+  --story-title:clamp(2.125rem,3.65vw,3.875rem);
+  --supporting-title:clamp(1.5rem,2.35vw,2.5rem);
+  --story-copy:clamp(1.1rem,1.4vw,1.4rem);
+  --lead:clamp(1.0625rem,1.55vw,1.6rem);--small:clamp(1.0625rem,calc(1.05vw + .0625rem),1.125rem);--block:clamp(64px,9vw,150px);--svh:1vh}
 /* --svh is a hundredth of the screen's height with the browser's bars showing; an iPhone too old to know that unit
    (before iOS 15.4) gets the plain height, so no section built on it loses its height there */
 @supports (height:100svh){:root{--svh:1svh}}
-@media (max-width:760px){:root{--d1:clamp(2.5rem,10.6vw,2.9rem);--d2:clamp(2.05rem,8.8vw,2.5rem);--d3:clamp(1.45rem,6.2vw,1.9rem)}}
-html{scroll-padding-top:var(--bar);background:var(--ink)}
+html{background:var(--ink)}
+main [id]{scroll-margin-top:var(--bar)}
 /* links within the page glide, but the arrival itself does not (site.js adds .arrived once the visitor is where the
    address said; without script there is nothing to collide with, so it glides from the start) */
 @media (prefers-reduced-motion:no-preference){html:not(.js),html.arrived{scroll-behavior:smooth}}
@@ -138,7 +148,6 @@ html{scroll-padding-top:var(--bar);background:var(--ink)}
 body{overflow-x:clip}
 main section{position:relative}
 .wrap{padding-inline:var(--m)}
-.quote,.sauna,.reach .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
 
 /* a photograph in a window */
 .win{margin:0;overflow:hidden;overflow:clip;border-radius:var(--r);background:rgba(21,23,28,.12)}
@@ -146,21 +155,29 @@ main section{position:relative}
 .win picture{display:block;width:100%;height:100%}
 
 /* ---------- the bar ---------- */
-.bar{position:fixed;inset:0 0 auto;z-index:40;height:var(--bar);display:flex;align-items:center;gap:clamp(8px,1vw,16px);padding-inline:var(--m);font-size:var(--barfs);color:#fff;background:var(--ink);transition:background-color .18s}
+.bar{position:sticky;top:0;z-index:40;height:var(--bar);display:flex;align-items:center;gap:clamp(8px,1vw,16px);padding-inline:var(--m);font-size:var(--barfs)}
+.bar.solid{color:#fff;background:var(--ink)}
+.bar.scroll-nav{position:fixed;inset:0 0 auto}
+.bar[inert]{visibility:hidden}
 .bar-mark{display:flex;flex:none;margin-right:clamp(10px,2vw,36px)}
 .bar-mark img{height:calc(var(--bar)*.42);width:auto;filter:brightness(0) invert(1)}
-.bar-nav{display:flex;gap:1.7em;margin-right:auto;font-weight:700;letter-spacing:-.008em}
+.bar-nav{display:flex;gap:1.7em;margin-right:auto}
 .bar-nav a{position:relative;padding:.55em 0;text-decoration:none;white-space:nowrap}
 .bar-nav a::after{content:"";position:absolute;left:0;right:0;bottom:.18em;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s cubic-bezier(.3,0,.1,1)}
 .bar-nav a:focus-visible::after,.bar-nav a[aria-current]::after{transform:scaleX(1)}
-.bar-mark,.bar-nav{transition:opacity .18s}
 .bar-signup{margin-left:auto}
 .bar .menu-list{box-shadow:0 0 0 1px rgba(255,255,255,.22)}
 .menu-film{margin-bottom:.8em;padding-bottom:.9em!important;border-bottom:1px solid rgba(255,255,255,.3)}
 .menu-list [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
-/* over the cover the bar is clear and holds only the two buttons, as the cover was approved */
-.js .bar:not(.solid){background:transparent}
-.js .bar:not(.solid) .bar-mark,.js .bar:not(.solid) .bar-nav{opacity:0;visibility:hidden}
+.menu-here a[aria-current] { text-decoration:none; }
+.menu-here a[aria-current] span { position:relative; }
+.menu-here a[aria-current] span::after { content:""; position:absolute; inset:auto 0 -.18em; height:2px; }
+.bar-nav a[aria-current]::after, .menu-here a[aria-current] span::after {
+  background:linear-gradient(to right,var(--track) max(3px,var(--chapter-progress,100%)),#787a80 0);
+}
+@media (prefers-reduced-motion:reduce), (forced-colors:active) {
+  .bar-nav a[aria-current]::after, .menu-here a[aria-current] span::after { background:currentColor; }
+}
 @media (min-width:961px){.menu-here{display:none}}
 @media (max-width:60em){
   /* no room for the five names: they move into the menu, which becomes a full-width sheet under the bar. 60em is
@@ -174,15 +191,15 @@ main section{position:relative}
   .bar .menu{position:static}
   .bar .menu-list{position:fixed;left:0;right:0;top:var(--bar);max-height:calc(100dvh - var(--bar));overflow:auto;overscroll-behavior:contain;min-width:0;border-radius:0;box-shadow:none;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22);padding:8px var(--m) 24px;font-size:1.25rem}
   .bar .menu-list a{padding:.62em 0}
-  .bar .menu-list p{font-size:.8em;margin-top:.9em}
-  .bar .menu-list .menu-mail{font-size:.85em;padding-block:1em .2em}
-  .bar .menu-list a.menu-small{font-size:.8em}
+  .bar .menu-list p{font-size:.85em;margin-top:.9em}
+  .bar .menu-list .menu-mail{font-size:.9em;padding-block:1em .2em}
+  .bar .menu-list a.menu-small{font-size:.85em}
   .menu-here{margin-bottom:.4em;padding-bottom:.4em;border-bottom:1px solid rgba(255,255,255,.3)}
 }
 /* a phone: the wordmark, both buttons and the menu share one row, so the buttons lose their arrow and some padding;
    under 375px there is no room for the wordmark as well (the cover and the foot of the page still carry it) */
 @media (max-width:760px){
-  .bar{gap:6px;font-size:min(var(--barfs),calc((100vw - 168px)/14.4))}   /* the cap only bites when the visitor has set a larger text size: the row must still hold all four things */
+  .bar{gap:6px;font-size:min(var(--barfs),calc((100vw - 158px)/14.4))}   /* the cap only bites when the visitor has set a larger text size: the row must still hold all four things */
   .bar .btn{padding-inline:.72em}
   .bar .btn svg{display:none}
 }
@@ -193,62 +210,182 @@ main section{position:relative}
 }
 @media (prefers-reduced-motion:reduce){.bar,.bar-nav a::after{transition:none}}
 
-/* ---------- cover: a little shorter than the screen, so the next section shows at its foot ---------- */
-.cover{height:var(--cover);overflow:hidden;overflow:clip;background:var(--ink);color:#fff}
-.cover .photo{position:absolute;inset:0;display:block}
-.cover .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.cover h1{position:absolute;left:21.5%;top:calc(var(--bar)*.84);width:min(33.5%,calc(var(--svh)*60));transform:translate(-.51%,-.98%)}   /* the wordmark file has a little clear space around its letters (0.51% of its width at each side, 0.98% of its height above and below): the shift puts the letters themselves, not that space, on left and top */
-.cover .mark{width:100%;height:auto;filter:brightness(0) invert(1)}
-/* The date line. Where the bar's row has room for it beside the two buttons (1680px and wider) it sits in that row,
-   and the wordmark is kept from reaching under it. On narrower wide screens the row is full, so the line sits just
-   under the bar against the right margin, over the dark sky. (Upright tablets and phones: see below.) */
-.cover .line{position:absolute;top:calc(var(--bar) + 2px);right:var(--m);display:flex;align-items:center;font-weight:700;font-size:clamp(1rem,1.75vw,1.75rem);letter-spacing:-.012em;white-space:nowrap}
-@media (min-width:1680px){
-  .cover .line{top:0;height:var(--bar);right:calc(var(--m) + var(--barfs)*20.6 + 32px)}   /* 20.6: the two buttons and the menu, in the bar's own type size; 32px: two of the bar's gaps */
-  .cover h1{width:min(33.5%,calc(var(--svh)*60),calc(78.5vw - var(--m) - var(--barfs)*20.6 - 32px - 1.75rem*12.3 - 14px))}   /* the third limit: never under the date line (12.3 of its ems wide), whatever the window's height */
+/* The first pixel of the cover marks the point where the navigation appears. */
+.cover {
+  --cover-type-scale:1.08;
+  --cover-date-base:clamp(1.0625rem,1.45vw,1.5rem);
+  --cover-date-size:calc(var(--cover-date-base) * var(--cover-type-scale));
+  --cover-signup-base:clamp(2.65rem,4.6vw,4.8rem);
+  --cover-mark-width:min(32vw,calc(var(--svh)*48),560px);
+  position:relative;
+  background:var(--ink);
+  color:#fff;
 }
-/* without script the bar is solid from the start, so the cover's own words step below it */
-html:not(.js) .cover h1{top:calc(var(--bar) + 14px)}
-html:not(.js) .cover .line{top:var(--bar)}
-@media (max-width:760px){.cover .photo img{object-position:50% 50%}}
-@media (max-width:960px) and (orientation:portrait),(max-width:480px){
-  .cover .line,html:not(.js) .cover .line{right:auto;left:var(--m);top:calc(var(--bar) + 6px);height:auto;font-size:clamp(1.0625rem,2.6vw,1.5rem)}
-  .cover h1,html:not(.js) .cover h1{left:var(--m);top:calc(var(--bar) + 6px + clamp(1.9rem,4.6vw,2.6rem));width:min(62%,30rem)}
+.cover .photo, .cover .photo img { display:block; width:100%; height:auto; }
+.cover .photo { aspect-ratio:19/10; overflow:hidden; }
+.cover-start { position:absolute; top:0; left:0; width:1px; height:1px; pointer-events:none; }
+.cover-titles {
+  position:absolute;
+  left:21.5%;
+  top:4.5%;
+  pointer-events:none;
+}
+.cover h1 { width:var(--cover-mark-width); }
+.cover .mark { width:100%; height:auto; filter:brightness(0) invert(1); }
+.cover .line {
+  margin:.5em 0 0 2px;
+  font-size:var(--cover-date-size);
+  line-height:1.2;
+  font-weight:700;
+  text-shadow:0 1px 5px #15171c;
+}
+.cover-signup {
+  position:absolute;
+  right:var(--m);
+  top:calc(4.5% + var(--cover-mark-width)*.14);
+  display:inline-flex;
+  align-items:center;
+  gap:.27em;
+  min-height:48px;
+  padding:0 .06em .13em 0;
+  color:#fff;
+  filter:drop-shadow(0 1px 2px rgb(10 17 30 / 65%));
+  font:italic 800 calc(var(--cover-signup-base) * var(--cover-type-scale))/.98 var(--display-face);
+  font-synthesis:none;
+  text-decoration:none;
+}
+.cover-signup svg { width:.96em; height:.56em; flex:none; }
+.cover-signup span { text-decoration:underline; text-decoration-thickness:.055em; text-underline-offset:.12em; text-decoration-skip-ink:none; }
+.cover-signup:focus-visible { outline:3px solid currentColor; outline-offset:5px; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .cover-signup svg { transition:transform .18s ease-out; }
+  .cover-signup:hover svg { transform:translateX(.12em); }
+}
+@media (max-width:960px) and (orientation:portrait) {
+  .cover { --cover-date-base:1.0625rem; --cover-mark-width:min(59vw,320px); }
+  .cover .photo { aspect-ratio:9/14; }
+  .cover-titles { top:24px; left:var(--m); }
+  .cover-signup { top:clamp(24px,8vw,58px); }
+}
+@media (max-width:600px) and (orientation:portrait) {
+  .cover { --cover-signup-base:clamp(1.375rem,6.35vw,2.65rem); }
+  .cover-signup { gap:.18em; }
+  .cover-signup svg { width:.78em; }
+}
+@media (max-width:600px) and (orientation:portrait) and (min-aspect-ratio:2/3) {
+  .cover { --cover-signup-base:clamp(2rem,7vw,2.65rem); --cover-mark-width:44vw; }
+  .cover-signup { top:24px; }
+}
+/* Above the floodlight on narrow landscape crops. */
+@media (max-width:960px) and (orientation:landscape) {
+  .cover-signup { top:2%; }
+}
+@media (max-width:740px) and (orientation:landscape) {
+  .cover-signup { top:0; right:2vw; font-size:clamp(1.375rem,5.25vw,2.8rem); gap:.18em; }
+  .cover-signup svg { width:.78em; }
+}
+@media (max-width:568px) and (orientation:landscape) {
+  .cover { --cover-mark-width:38vw; }
+  .cover-titles { left:var(--m); }
+}
+@media (max-width:400px) and (orientation:landscape) {
+  .cover { --cover-mark-width:27vw; --cover-date-base:.9375rem; }
+  .cover-titles { top:2%; }
+  .cover .line { max-width:8em; margin-top:.15em; line-height:1.05; }
+}
+/* The title lands first, then the date. As the wordmark scrolls off the top, both fade together. */
+@keyframes cover-type-in { from { opacity:.15; } to { opacity:1; } }
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .cover h1, .cover .line { animation:cover-type-in .85s ease-out backwards; }
+  .cover .line { animation-delay:.18s; }
+  .cover-titles { transition:opacity .42s ease-out; }
+  .cover-titles.leaving { opacity:.15; }
 }
 
-/* ---------- the rule ----------
-   On a phone it is the first of three track boards (the lanes are set out under "the track", below): the board
-   takes a closer look at the track (the ground photograph at one and a half times the height, so its lines fall at
-   25.8 to 27.9% and 71 to 73.2% of the board), which leaves three lanes: the sentence, the runner from edge to
-   edge, the second line.
-   On wider screens it is a plain band of the track's pink: the sentence and its second line on the left, the
-   runner's photograph standing on the band's foot from the eighth column (the owner tried the board there too and
-   it looked off). The London film under it opens out of that column (.shutter).
-   The second line is set larger than the other second lines on the page: it is the rule itself, said in full. */
-.field.rule{border-top:3px solid #fff;overflow:visible}   /* .field.rule, to outrank .field further down: this section must not be clipped (.bar-line stands above it and site.js watches for it), so only its ground is */
-.rule>.ground{overflow:hidden;overflow:clip}
-@media (max-width:760px){
-  .field.rule{height:max(520px,calc(calc(var(--svh)*100) - var(--bar)))}
-  .field.rule>.ground img{height:150%}
-  .rule .lane-1{top:0;height:25.8%}
-  .rule .lane-1 .h{font-size:min(var(--d1),12.5vw)}   /* the width cap only bites when the visitor has set a larger text size: two lines must stay inside the lane */
-  .rule-photo{position:absolute;left:0;right:0;top:27.9%;height:43.1%;--pos:56% 50%}
-  .rule .lane-2{top:73.2%;height:26.8%}
-  .rule .sub{font-size:min(1.3125rem,6.2vw)}
+/* The pale wall in the London photograph leaves space for the rule. */
+.rule {
+  display:grid;
+  align-items:center;
+  padding-top:clamp(32px,4vw,64px);
+  row-gap:clamp(10px,1.2vw,20px);
+  isolation:isolate;
+  background:var(--panel);
 }
-@media (min-width:761px){
-  .field.rule{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:var(--gap);align-items:start;padding:clamp(40px,6.4vw,112px) var(--m) 0}
-  .field.rule>.ground{display:none}
-  .rule .lane{position:static;display:block;height:auto}
-  .rule .lane-1{grid-column:1/8;grid-row:1;padding-top:clamp(0px,2.4vw,44px)}
-  .rule .lane-1 .h{font-size:var(--d1);max-width:8.4em}
-  .rule .lane-2{grid-column:1/8;grid-row:2;padding-bottom:clamp(40px,6vw,110px)}
-  .rule .sub{font-size:clamp(1.375rem,2.25vw,2.4rem);margin-top:.9em;max-width:19em;text-wrap:balance}
-  .rule-photo{grid-column:8/13;grid-row:1/3;align-self:end;aspect-ratio:10/11;width:100%;max-height:max(420px,calc(var(--svh)*100 - var(--bar) - clamp(40px,6.4vw,112px) - 3px));--pos:58% 100%}   /* the limit keeps the band to one screen (on a very wide screen the photograph would otherwise be taller than the window); width is stated so the limit trims the picture instead of narrowing it */
+.rule .section-heading { grid-area:1/1; margin-inline:var(--m); }
+.rule-body, .rule-photo { grid-area:2/1; }
+.rule-body {
+  z-index:1;
+  margin-left:var(--m);
+  width:37%;
+  padding-block:clamp(18px,2.6vw,42px);
+}
+.rule-body h3 {
+  max-width:13ch;
+  font-size:var(--story-title);
+  line-height:1;
+}
+.rule-body .sub { max-width:31ch; margin-top:1em; font-size:var(--story-copy); line-height:1.4; }
+.rule-photo {
+  position:relative;
+  justify-self:end;
+  width:min(68%,65rem);
+}
+.rule-photo img { display:block; width:100%; height:auto; }
+.rule-photo::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,var(--panel),rgb(244 243 239 / 88%) 8%,rgb(244 243 239 / 38%) 21%,transparent 36%);
+}
+@media (max-width:700px) {
+  .rule { display:block; }
+  .rule-body { margin-inline:var(--m); width:auto; padding-block:8px 23px; }
+  .rule-body .sub { max-width:42ch; margin-top:.75em; }
+  .rule-photo { width:100%; }
+  .rule-photo::after { display:none; }
 }
 
 /* ---------- London ---------- */
-.london{background:var(--ink);color:#fff;padding:clamp(28px,4vw,64px) 0 var(--block)}
+.london {
+  padding-block-start:clamp(44px,5.2vw,88px);
+  background:var(--panel);
+  color:var(--ink);
+}
+.section-heading {
+  padding-bottom:clamp(10px,1.2vw,20px);
+}
+.section-heading h2 { font-size:var(--section-title); }
+.london-lead,
+.london-photos {
+  display:grid;
+  grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  gap:var(--gap);
+}
+.london-lead {
+  align-items:center;
+  margin-top:clamp(18px,2.3vw,36px);
+}
+.london-quote { padding-inline:clamp(0px,1.7vw,26px) 0; }
+.london-quote .h {
+  font-size:var(--story-title);
+  line-height:1.01;
+}
+.london-quote .sub {
+  max-width:26ch;
+  margin-top:1.1em;
+  font-size:clamp(1.0625rem,calc(1.13vw + .09375rem),1.22rem);
+}
+.london-quote .unbroken { white-space:nowrap; }
+.london-photos { margin-top:clamp(22px,3vw,48px); }
+.track-group .win { aspect-ratio:2.18; --pos:50% 65%; }
+.sauna-break .win { aspect-ratio:1.555; --pos:50% 55%; }
+.london-photos figcaption {
+  padding-top:.55em;
+  font-size:max(1.15rem,var(--story-copy));
+  line-height:1.25;
+}
+.sauna-break figcaption { font-weight:800; }
 .film{position:relative;margin:0}
 /* each film has its still underneath; the film itself only shows once it has a frame to show, so a slow or refused
    film never leaves a black box */
@@ -256,12 +393,8 @@ html:not(.js) .cover .line{top:var(--bar)}
 .film-still img{width:100%;height:100%;object-fit:cover}
 .film video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;visibility:hidden}
 .film.rolling video{visibility:visible}
-.shutter{display:none;position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:calc((100% - 11*var(--gap))*7/12 + 7*var(--gap))}   /* up to where the eighth of twelve columns starts, which is the left edge of the runner's photograph above (the card is the full content width) */
-.film-live{aspect-ratio:2.3/1}
-/* never taller than the screen, so the whole card (and its fully opened picture) is in view wherever a link lands;
-   the width is stated so the limit trims the picture instead of narrowing the card */
-@media (min-width:761px){.film-live{width:100%;max-height:calc(calc(var(--svh)*100) - var(--bar) - clamp(28px,4vw,64px) - 16px)}}
-.film-live .play{left:1em;bottom:1em;font-size:clamp(.875rem,1.2vw,1.1875rem)}
+.film-live { aspect-ratio:16/9; }
+.film-live .play { font-size:clamp(.9375rem,calc(1.15vw + .09375rem),1.1875rem); }
 .film-pause{position:absolute;right:.9em;bottom:.9em;width:2.6em;height:2.6em;border:0;border-radius:.26em;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:.26em;padding:0;cursor:pointer;font-size:var(--barfs)}
 .film-pause i{display:block;width:.26em;height:.95em;background:currentColor}
 .film-pause[aria-pressed="true"] i:first-child{width:0;height:0;background:none;border-left:.8em solid currentColor;border-top:.5em solid transparent;border-bottom:.5em solid transparent;margin-left:.16em}
@@ -269,52 +402,70 @@ html:not(.js) .cover .line{top:var(--bar)}
 .film-pause::after{content:"";position:absolute;inset:-6px}
 /* without script nothing plays, so there is nothing to pause */
 html:not(.js) .film-pause{display:none}
-/* on a phone the film runs edge to edge, like the photographs after it */
-@media (max-width:760px){.film-live{aspect-ratio:4/5}.film-pause{width:44px;height:44px}.london .film{margin-inline:calc(var(--m)*-1)}.filmcard:focus-visible{outline-offset:-3px}}
-
-.quote{align-items:end;margin-top:var(--block)}
-.quote blockquote{grid-column:1/9}
-.quote .h{font-size:var(--d2);text-indent:-.58em}
-.quote .sub{grid-column:10/13;font-size:var(--lead);padding-bottom:.3em}
-.quote .win{grid-column:1/13;aspect-ratio:21/9;margin-top:clamp(22px,3.2vw,52px);--pos:50% 72%}
-@media (max-width:760px){
-  .quote{display:block}
-  .quote .h{padding-left:.58em}
-  .quote .sub{margin-top:.9em}
-  .quote .win{aspect-ratio:16/9;margin-inline:calc(var(--m)*-1);border-radius:0;--pos:50% 50%}
+@media (max-width:760px) {
+  .london-lead { grid-template-columns:1fr; gap:clamp(22px,5vw,34px); }
+  .london-quote { padding-inline:0; }
+  .london-quote .h { max-width:18ch; }
+  .london-quote .sub { max-width:none; margin-top:.7em; }
+  .film-live .play { max-width:calc(100% - 68px - 1.7em); white-space:normal; }
+  .film-pause { width:44px; height:44px; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+  .film-live { aspect-ratio:1.24; }
+  .film-live .film-still img, .film-live video { object-position:50% 12%; }
+}
+@media (max-width:560px) {
+  .london-photos { grid-template-columns:1fr; gap:22px; }
+  .track-group .win { aspect-ratio:16/9; }
+  .sauna-break {
+    display:grid;
+    grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+    gap:var(--gap);
+    align-items:end;
+  }
+  .sauna-break .win { aspect-ratio:1.3; }
+  .sauna-break figcaption {
+    padding:10px 0 0;
+    margin-bottom:2px;
+  }
 }
 
-/* We hired a sauna: the sentence beside its photograph, above it on a phone. (It was "It rained, so we hired a
-   sauna." across two photographs, each half holding its place as the page moved; the owner cut it down to this.) */
-.sauna{row-gap:var(--gap);margin-top:var(--block);align-items:start}
-.sauna .h{grid-column:1/5;font-size:var(--d2);white-space:nowrap}
-.sauna-photo{grid-column:5/13;aspect-ratio:16/10}
-@media (max-width:760px){
-  .sauna{display:block}
-  .sauna .h{font-size:min(9.2vw,2.5rem);margin-bottom:.55em}
-  .sauna .h br.wide{display:none}
-  .sauna-photo{margin-inline:calc(var(--m)*-1);border-radius:0;aspect-ratio:4/5}
+/* London results and the original press clipping share the same columns. */
+.reach{background:var(--panel);color:var(--ink);padding-block:clamp(20px,2vw,32px) clamp(28px,3.5vw,52px)}
+.reach .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(12px,1.6vw,24px) clamp(24px,3.3vw,54px);align-items:stretch}
+.reach .section-heading { grid-column:1; align-self:end; }
+.reach-words { align-self:start; }
+.result {
+  padding-block:clamp(15px,1.65vw,27px);
+  font-size:clamp(1.35rem,2.25vw,2.55rem);
+  font-weight:500;
+  line-height:1.3;
+  text-wrap:pretty;
 }
-
-/* ---------- numbers and press: the figures are far apart so each holds the screen; the rider stays beside them ---------- */
-.reach{background:var(--panel);padding-block:var(--block)}
-.reach .wrap{align-items:start}
-.reach-words{grid-column:1/9;grid-row:1}
-.reach .n1{font-size:var(--d1)}
-.reach .n2{font-size:var(--d2);margin-top:clamp(56px,15vh,140px);max-width:9.5em}
-.reach .n3{font-size:var(--d3);margin-top:clamp(56px,15vh,140px)}
-.reach .clip{grid-column:1/8;grid-row:2;margin-top:clamp(72px,20vh,190px);max-width:38em}
-.reach-photo{grid-column:9/13;grid-row:1/3;aspect-ratio:8/9;position:sticky;top:calc(var(--bar) + clamp(14px,2vw,32px))}
-/* the highlighter is drawn once, when the clipping comes on screen */
+.result + .result { border-top:1px solid #c2beb7; }
+.result strong { font-weight:800; }
+.reach-photo{grid-column:2;grid-row:1/3;align-self:center}
+.reach-photo img{width:100%;height:auto}
+.reach-photo figcaption{margin-top:.55rem;font-size:var(--small);line-height:1.3;color:#4a4947}
+.reach .clip{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:clamp(24px,3.3vw,54px);align-items:start;padding-top:clamp(17px,2vw,30px);font-size:clamp(1.03125rem,calc(1.12vw + .09375rem),1.1875rem)}
+.reach .clip .ew{grid-column:1;grid-row:1;width:8rem;margin:0 0 .85rem}
+.reach .clip-heading{grid-column:1;grid-row:2}
+.reach .clip-h{font-size:clamp(1.35rem,2.1vw,2.2rem);text-wrap:pretty;max-width:30em}
+.reach .clip .clip-by{margin:.75rem 0 0;font-size:.9375rem}
+.reach .clip-excerpt{grid-column:2;grid-row:2}
+.reach .clip blockquote p{margin:0}
+.reach .clip-more{margin:1rem 0 0;font-size:.9375rem}
+.reach .clip-more a{color:#2821be}
 .js .clip mark{background-size:0% 82%;transition:background-size .7s cubic-bezier(.3,0,.1,1) .25s}
 .js .clip.seen mark{background-size:100% 82%}
 @media (prefers-reduced-motion:reduce){.js .clip mark{background-size:100% 82%;transition:none}}
 @media (max-width:760px){
-  .reach .wrap{display:block}
-  .reach .n1{font-size:clamp(2.75rem,13vw,3.4rem)}
-  .reach .n2,.reach .n3{margin-top:clamp(28px,9vw,44px)}
-  .reach-photo{position:static;margin-top:clamp(36px,11vw,56px)}
-  .reach .clip{margin-top:clamp(40px,12vw,64px)}
+  .reach .wrap{grid-template-columns:minmax(0,1fr);gap:22px}
+  .result:last-child { padding-bottom:0; }
+  .reach-photo{grid-column:1;grid-row:auto}
+  .reach .clip{display:block}
+  .reach .clip blockquote{margin:1rem 0 0}
+  .reach .clip-more{margin-top:.8rem}
 }
 
 /* ---------- the track: the empty-track photograph is the ground and its three white lines are the layout ----------
@@ -329,16 +480,13 @@ html:not(.js) .film-pause{display:none}
 .lane-2{top:48.8%;height:34.4%}
 .lane-3{top:84.8%;height:15.2%}
 
-/* The 1,177 km board has three lanes, the two of words the same height either side of the photographs. Its track
-   photograph is drawn at 151.52% of the board's height and hung from the board's top edge, so the photograph's
-   first lane and the top of its third are each 26.06% of the board, with its second lane (43.49%) between them. */
-.distance{height:max(520px,calc(calc(var(--svh)*100) - var(--bar)))}
-.field.distance>.ground img{height:151.52%}
-.distance .lane-1{top:0;height:26.06%;flex-wrap:wrap;align-items:baseline;align-content:center;justify-content:space-between;gap:6px var(--gap)}
-.distance .lane-1 .h{font-size:var(--d1)}
-.distance .lane-1 .sub{font-size:clamp(1.0625rem,1.75vw,1.8rem)}
-.distance .lane-2{top:28.18%;height:43.49%;left:0;right:0;display:block}
-.distance .lane-3{top:73.94%;height:26.06%}
+/* The gallery sits on the same paper as the London results. Equal text rows frame the photo strip. */
+.distance{display:grid;grid-template-rows:1fr auto 1fr;background:var(--panel);color:var(--ink)}
+.distance .lane{position:relative;inset:auto;height:auto;padding:clamp(20px,2.4vw,38px) var(--m);min-width:0}
+.distance .lane-1{flex-wrap:wrap;align-items:baseline;align-content:center;justify-content:space-between;gap:6px var(--gap)}
+.distance .lane-1 .h{font-size:var(--story-title)}
+.distance .lane-1 .sub{font-size:var(--story-copy)}
+.distance .lane-2{display:block;height:clamp(220px,24vw,380px);padding:0}
 /* The photographs: a strip the visitor scrolls sideways by hand (swipe, trackpad, drag or the two buttons). It never
    ends (site.js lays the set three times and steps back to the middle copy whenever it comes to rest), London and
    Barcelona are shown separately, and scrolling down the page simply carries on past it. Nothing here is animated. */
@@ -354,13 +502,15 @@ html:not(.js) .film-pause{display:none}
    every kind of screen: on a phone they are what says the strip moves sideways. */
 .pick,.step{position:absolute;z-index:2;bottom:clamp(12px,1vw,16px);display:flex;background:var(--ink)}
 .pick{left:var(--m);padding:0 .35em}
-@media (max-width:360px){.pick{padding:0 .1em}.pick button{padding:0 .4em;font-size:min(.875rem,4.4vw)}.pick button::after{left:.4em;right:.4em}}   /* a narrow phone: keep some photograph showing between the two slabs */
-.pick button,.step button{position:relative;height:44px;margin:0;border:0;background:none;color:#fff;font:800 clamp(.875rem,1.2vw,1.1875rem)/1 'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.012em;cursor:pointer}
+@media (max-width:360px){.pick{padding:0 .1em}.pick button{padding:0 .4em;font-size:min(.96875rem,4.9vw)}.pick button::after{left:.4em;right:.4em}}   /* a narrow phone: keep some photograph showing between the two slabs */
+.pick button,.step button{position:relative;height:44px;margin:0;border:0;background:none;color:#fff;font:800 clamp(.96875rem,calc(1.2vw + .09375rem),1.1875rem)/1 var(--display-face);cursor:pointer}
 .pick button{padding:0 .55em;opacity:.72}
 .pick button::after{content:"";position:absolute;left:.55em;right:.55em;bottom:calc(50% - .5em - 6px);height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s cubic-bezier(.3,0,.1,1)}
 .pick button[aria-pressed="true"]{opacity:1;cursor:default}
 .pick button[aria-pressed="true"]::after{transform:scaleX(1)}
 .step{right:var(--m);display:none}
+.step-count{align-self:center;padding-inline:.5em .1em;color:#ddd;font:500 .875rem/1 var(--text-face);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:360px){.step-count{font-size:.8125rem;padding-inline:.3em 0}}
 .step button{width:44px;display:grid;place-items:center;padding:0;transition:background-color .18s,color .18s}
 .step svg{width:18px;height:18px}
 .step-back svg{transform:scaleX(-1)}
@@ -379,192 +529,165 @@ html:not(.js) .film-pause{display:none}
 .reel:not(.live) .reel-view:focus-visible{outline:0}
 /* in a forced-colours (high contrast) mode the shown city is the highlight colour and each slab has an edge */
 @media (forced-colors:active){.bar,.foot,.film-pause,.player-close{forced-color-adjust:none}.pick,.step{border:1px solid ButtonText}.pick button{opacity:1}.pick button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
-.distance .lane-3 .h{font-size:clamp(1.5rem,3.4vw,3.6rem)}   /* a size up from the other boards' third line, so the two lanes of words weigh closer to each other */
+.distance .lane-3 .h{font-size:var(--supporting-title)}
+.to{white-space:nowrap}
+.to svg{display:inline-block;width:.84em;height:.56em;margin:0 .06em;vertical-align:.05em;fill:none;stroke:currentColor;stroke-width:4.1;stroke-linejoin:miter}
 @media (max-width:760px){
   .distance .lane-1{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:.5em}
-  .distance .lane-3 .h{font-size:var(--d3)}
-}
-/* a phone on its side: the board cannot be one screen there, so the photographs take the larger share (the photograph
-   raised until the foot of its second lane and its fourth are 22.4% each, either side of its third at 50.67%) */
-@media (max-height:500px) and (orientation:landscape){
-  .distance{height:max(560px,calc(calc(var(--svh)*100) - var(--bar)))}
-  .field.distance>.ground img{height:147.3%;top:-47.27%}
-  .distance .lane-1{top:0;height:22.4%}
-  .distance .lane-2{top:24.61%;height:50.67%}
-  .distance .lane-3{top:77.64%;height:22.36%}
 }
 
 /* ---------- Barcelona ---------- */
-.barcelona{height:clamp(520px,56.25vw,calc(calc(var(--svh)*100) - var(--bar)));overflow:hidden;overflow:clip;background:var(--ink);color:#fff}
-.barcelona .photo{position:absolute;inset:0;display:block}
-.barcelona .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
-.bcn-words{position:absolute;left:var(--m);top:9%;width:min(36vw,34rem)}
-.bcn-words h2{font-size:var(--d2)}
-/* the second line sits on the sky with nothing behind it, so it is set bold and never under 19 px (large text) */
-.bcn-words .sub{font-size:max(var(--lead),1.1875rem);font-weight:700;margin-top:.9em}
-@media (max-width:760px){
-  /* a tall window on the upright photograph: the sky above the runners takes the headline, as it does on a laptop;
-     the second line and the git lines follow under the photograph, on the ink (there is no sky left for them) */
-  .barcelona{height:auto;display:flex;flex-direction:column}
-  .barcelona .photo{position:relative;inset:auto;aspect-ratio:9/14;overflow:hidden}
-  .barcelona .photo img{object-position:50% 0%}
-  .bcn-words,.bcn-sky{display:contents}
-  .bcn-words h2{position:absolute;z-index:1;left:var(--m);right:var(--m);top:clamp(16px,5.2vw,28px);font-size:clamp(1.7rem,8.2vw,2.35rem)}
-  @media (max-width:350px){.bcn-words h2{font-size:1.5rem}}   /* three lines must stay clear of the caps */
-  .bcn-words .sub{font-size:var(--lead);font-weight:500;margin:0;padding:clamp(18px,5vw,26px) var(--m) 0}
+.barcelona {
+  background:var(--ink);
+  color:var(--white);
 }
-/* the band under Barcelona's photograph: its commit line on the ink (never on the photograph: small white type on
-   pale sky does not read), then the film, both in one column */
-.bfilm{--fw:min(100%,calc(calc(var(--svh)*74)*16/9));background:var(--ink);color:#fff;padding-block:clamp(28px,3.2vw,56px) var(--block)}   /* 74, not 78: the line and the whole film fit under the bar together */
-.bfilm .gitlog{width:var(--fw);margin:0 auto 1.1em;font-size:clamp(.8125rem,1.12vw,1.125rem);white-space:pre-wrap;overflow:visible}
-.film-b{width:var(--fw);margin-inline:auto;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden}
-@media (max-width:760px){
-  .bfilm{padding-top:.9rem}
-  .bfilm .gitlog{width:auto;margin:0 0 clamp(28px,8vw,36px);font-size:.8125rem}   /* with the line above it, at the page margin */
-  .film-b{width:min(100%,calc(calc(var(--svh)*76)*9/16));aspect-ratio:9/16}
+.barcelona .wrap {
+  display:grid;
+  grid-template-columns:minmax(0,5fr) minmax(0,8fr);
+  grid-template-areas:"intro intro" "film photo" "caption caption";
+  align-items:start;
+  padding-inline:0;
+}
+.barcelona-intro {
+  grid-area:intro;
+  padding:clamp(40px,5vw,76px) var(--m) clamp(28px,3.3vw,52px);
+}
+.barcelona-intro h2 {
+  font-size:var(--section-title);
+  line-height:1;
+}
+.barcelona-caption {
+  grid-area:caption;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--gap);
+  padding:clamp(18px,2.2vw,36px) var(--m);
+}
+.barcelona-caption .sub {
+  font-size:clamp(1.1875rem,1.6vw,1.5625rem);
+  line-height:1.38;
+}
+.barcelona .photo {
+  grid-area:photo;
+  display:block;
+  position:relative;
+  aspect-ratio:16/9;
+  background:#38628a;
+}
+.barcelona .photo img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 30%;
+}
+.film-b {
+  grid-area:film;
+  width:100%;
+  align-self:stretch;
+  overflow:hidden;
+  background:#394957;
+}
+.barcelona .gitlog {
+  font-size:clamp(.8125rem,calc(.92vw + .09375rem),1rem);
+  line-height:1.5;
+  color:#d4d3d1;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+@media (max-width:760px) {
+  .barcelona .wrap {
+    grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);
+    grid-template-areas:"intro intro" "photo film" "caption caption";
+  }
+  .barcelona-caption { flex-direction:column; align-items:start; gap:.65rem; }
+  .barcelona .photo { aspect-ratio:3/4; }
+  .film-b video,.film-b .film-still img { object-position:50% 35%; }
+  .film-b .film-pause { right:8px; bottom:8px; }
+}
+@media (max-width:760px) and (orientation:landscape) {
+  .barcelona .photo { aspect-ratio:1.5; }
 }
 
 /* ---------- San Francisco: the empty track ---------- */
 .sf{--fh:max(calc(calc(var(--svh)*100) - var(--bar)),540px);height:var(--fh)}
-.sf .lane-1 .h{font-size:var(--d1)}
-.sf .lane-2{display:block}
-.sf .where{position:absolute;left:0;top:7%;font-size:var(--d2);font-weight:500;letter-spacing:-.02em;line-height:1.05}
+.sf .lane-1 .h{font-size:var(--section-title)}
+.sf .lane-2{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(15px,2.7vh,26px)}
+.sf .where{font-size:var(--supporting-title);font-weight:500;line-height:1.05}
 .sf .where b{font-weight:800}
-.sf .links{position:absolute;left:0;bottom:9%;margin:0;display:flex;align-items:center;gap:1.1em;font-size:clamp(1.125rem,2.1vw,2.1rem);font-weight:800;letter-spacing:-.012em}
+.sf .links{display:flex;flex-direction:column;align-items:flex-start;max-width:100%;gap:clamp(14px,2.2vh,20px);font-size:clamp(1.125rem,2.1vw,2.1rem);font-weight:800}
 .sf .links .btn{padding:.52em .95em .56em 1em;border-radius:.24em}
-/* "Sign up" stands before "Join as a sponsor" here as it does in the bar, in outline; on the pink of the track the
-   outline and the words are ink, and it fills with ink under the pointer */
-.sf .btns{display:flex;flex-wrap:wrap;gap:.45em .55em}
-.sf .links .btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.sf .links .btn.ghost:focus-visible{outline-color:var(--ink)}
-@media (hover:hover){.sf .links .btn.ghost[href]:hover{background:var(--ink);color:#fff}}
-.sf .mailrow{font-size:.72em}
+.sf .btns{display:flex;flex-wrap:wrap;gap:12px clamp(12px,1.4vw,22px)}
+.sf-contact{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1em .4em;max-width:100%;font-size:clamp(1.0625rem,1.35vw,1.3125rem);font-weight:500}
 .hogrun{position:absolute;left:0;right:0;top:84.8%;height:15.2%;pointer-events:none}
 .hogx{position:absolute;left:46%;bottom:4%;height:112%;aspect-ratio:1}
 .hog{width:100%;height:100%}
 @media (max-width:960px){
   .sf{--fh:max(calc(calc(var(--svh)*100) - var(--bar)),580px)}
-  .sf .gitlog{font-size:.8125rem;white-space:pre-wrap}
-  .sf .lane-1 .h{font-size:clamp(2.4rem,11.4vw,3.3rem)}
-  .sf .where{top:5%;font-size:clamp(1.4rem,6.4vw,1.9rem)}
-  .sf .links{flex-direction:column;align-items:flex-start;gap:.5em;bottom:auto;top:calc(5% + clamp(1.4rem,6.4vw,1.9rem) + clamp(20px,5.8vw,30px));font-size:clamp(1.125rem,5vw,1.4rem)}
+  .sf .gitlog{font-size:.90625rem;white-space:pre-wrap}
+  .sf .links{font-size:clamp(1.125rem,5vw,1.4rem)}
   .sf .links .btn{min-height:48px}
-  .sf .btns{gap:.5em}
-  .sf .mailrow{font-size:max(1rem,.85em)}
 }
 
-/* an upright tablet (761 to 960 px wide, taller than wide): the two track boards it shows and the cover get sizes of their own */
+/* Give the track links extra room on an upright tablet. */
 @media (min-width:761px) and (max-width:960px) and (orientation:portrait){
-  .cover .photo img{object-position:64% 30%}
-  .distance .lane-1 .h{font-size:min(10.6vw,5.4rem)}
-  .distance .lane-3 .h{font-size:clamp(1.9rem,5.4vw,3rem)}
-  .sf .lane-1 .h{font-size:clamp(3.3rem,11vw,5.6rem)}
-  .sf .where{font-size:clamp(1.9rem,6vw,3.1rem)}
-  .sf .links{font-size:clamp(1.4rem,3.6vw,1.9rem);top:calc(5% + clamp(1.9rem,6vw,3.1rem) + clamp(30px,5vw,48px))}
+  .sf .links{font-size:clamp(1.4rem,3.6vw,1.9rem)}
 }
-/* a phone on its side (up to 760 px wide): the tall crops would each be two screens high, so the wide ones are used */
-@media (max-width:760px) and (orientation:landscape){
-  .sauna-photo,.barcelona .photo{aspect-ratio:16/9}
-  .film-live{aspect-ratio:2.3/1}
-  .film-b{width:min(100%,calc(calc(var(--svh)*78)*16/9));aspect-ratio:16/9}
-  .reach-photo{width:min(100%,calc(calc(var(--svh)*80)*8/9))}
-  .rule-photo{--pos:56% 5%}   /* the box is about three times as wide as it is high: keep his head and his phone */
-  /* the wide photograph is used here, with the runners' caps a third of the way across: the headline keeps to the sky */
-  .bcn-words h2{right:auto;width:36vw;font-size:clamp(1.5rem,4.4vw,2.1rem)}
+/* ---------- Footer ---------- */
+.foot {
+  display:grid;
+  grid-template-columns:minmax(17rem,1.45fr) 1fr 1fr;
+  grid-template-areas:"brand sections events" "details sections events";
+  gap:2rem clamp(2rem,5vw,5rem);
+  padding:clamp(40px,5vw,76px) var(--m) max(clamp(32px,4vw,60px),env(safe-area-inset-bottom));
+  background:var(--ink);
+  color:#fff;
+  font-size:var(--small);
 }
-
-/* ---------- the foot ---------- */
-.foot{background:var(--ink);color:#fff;padding:clamp(40px,5vw,84px) var(--m) clamp(28px,3.4vw,56px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:32px;font-size:var(--small);font-weight:700;letter-spacing:-.008em}
-.foot a{text-decoration:none}
-.foot a:focus-visible{text-decoration:underline}
-.foot-mark{grid-column:1/5}
-.foot-mark img{width:clamp(120px,15vw,230px);height:auto;filter:brightness(0) invert(1)}
-.foot-col{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;gap:.55em}
-.foot-col:nth-of-type(2){grid-column:7/10}
-.foot-col:last-child{grid-column:10/13}
-.foot-col p{font-weight:500;opacity:.75}
-.foot-col .mailrow{opacity:1}
-/* between 961 and 1260px three columns are narrower than the email address and its copy button: the wordmark gives up a column */
-@media (min-width:961px) and (max-width:1260px){.foot-mark{grid-column:1/4}.foot-col{grid-column:4/6}.foot-col:nth-of-type(2){grid-column:6/9}.foot-col:last-child{grid-column:9/13}}
-@media (max-width:960px){
-  .foot{grid-template-columns:1fr 1fr;padding-bottom:max(28px,env(safe-area-inset-bottom))}
-  .foot-mark,.foot-col,.foot-col:nth-of-type(2),.foot-col:last-child{grid-column:auto}
-  .foot-mark,.foot-col:last-child{grid-column:1/3}
-  .foot-col{gap:0}
-  .foot-col a,.foot-col p{padding:.85em 0}
-  .foot-mark{padding-block:2px}
+.foot a { text-decoration:none; }
+.foot a:focus-visible { text-decoration:underline; }
+.foot-mark { grid-area:brand; align-self:start; justify-self:start; }
+.foot-mark img { width:clamp(128px,15vw,218px); height:auto; filter:brightness(0) invert(1); }
+.foot-sections { grid-area:sections; }
+.foot-events { grid-area:events; }
+.foot-col, .foot-details { display:flex; flex-direction:column; align-items:flex-start; }
+.foot-col h2 {
+  margin:0 0 .65em;
+  font-size:var(--small);
+  font-weight:500;
+  color:#c6c5c3;
 }
-
-
-/* ---------- the cover's lights ----------
-   Arriving: the wordmark inks in from a faint white, its fill following the real load (the typeface, then the cover
-   photograph); the photograph lands under a veil of the page's ink and brightens; the date line comes up from the
-   same faint white once the wordmark is full. Nothing is covered and nothing is locked; on a fast connection it is
-   over in about a second. The class .ink is set in the head before first paint; site.js adds .lit when the
-   photograph is in and .lit2 when the wordmark is full, then takes all three away.
-   A photograph that is late (.veiled, kept until it has loaded) still lands under the veil and brightens.
-   Leaving: once the rule, rising over the cover, has taken more than half the screen (.away, set by site.js
-   while the marker .away-line is off the top of the screen), the wordmark and the line go back to faint and the
-   photograph goes back under its veil, slowly; back near the top they come on again, quickly, like a light.
-   Two states and a transition, on every screen; it is not tied to the scroll, and with reduced motion none of
-   it happens. */
-.cover .photo::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none}
-.away-line{position:absolute;left:0;top:0;width:1px;height:calc(var(--cover)*.52);pointer-events:none}
-.ink:not(.lit) .cover .photo::after,.veiled .cover .photo::after{opacity:.5}
-.ink:not(.lit2) .cover .line{color:rgba(255,255,255,.26)}
-@media (prefers-reduced-motion:no-preference){
-  /* coming on is quick (.28s for the type, .35s for the photograph), going down is slow; on arrival the photograph
-     takes as long as the wordmark's fill */
-  .cover .photo::after{transition:opacity .35s cubic-bezier(.2,.7,.2,1)}
-  .ink .cover .photo::after{transition:opacity .9s cubic-bezier(.2,.6,.2,1)}
-  .cover h1{transition:opacity .28s cubic-bezier(.2,.7,.2,1)}
-  .cover .line{transition:opacity .28s cubic-bezier(.2,.7,.2,1),color .4s}
-  .away .cover h1,.away .cover .line{opacity:.26;transition-duration:.6s}
-  .away .cover .photo::after{opacity:.42;transition:opacity .7s cubic-bezier(.3,0,.2,1)}
+.foot-col > a, .foot-details > a {
+  font-size:clamp(1.25rem,1.5vw,1.5rem);
+  line-height:1.2;
+  padding-block:.22em;
 }
-/* in a forced-colours (high contrast) mode nothing on the cover is veiled or dimmed */
-@media (forced-colors:active){.cover .photo::after{display:none}.away .cover h1,.away .cover .line{opacity:1}}
-/* the fill is drawn on the wordmark image itself: a mask over the image lets its left part through whole and the
-   rest at the faint white, the boundary at --f (site.js moves it); when .ink goes the mask goes, and nothing shifts */
-.ink .cover h1 .mark{-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--f,0)*100%),rgba(0,0,0,.26) calc(var(--f,0)*100%));mask-image:linear-gradient(90deg,#000 calc(var(--f,0)*100%),rgba(0,0,0,.26) calc(var(--f,0)*100%))}
-
-/* ==================== how the page moves ====================
-   The page scrolls by itself and nothing holds it. What answers it is the browser's own and changes transform
-   only, so it runs on the graphics thread; with reduced motion, or where a browser cannot do it, the page is still.
-   1. Covering. The cover photograph stays where it is while the rule rises over it; the same for Barcelona's
-      photograph and its film on a wide screen. That is position: sticky; nothing is animated.
-   2. Opening. As the London film comes up a wide screen, a cover slides off its picture, out of the column of
-      the runner's window above it. The label and the pause button never move.
-   3. The hedgehog runs in once, by itself, when its lane comes on screen.
-   (The photographs on the track board are not moved by the page at all: the visitor scrolls them sideways. The
-   figures are simply printed.) */
-/* The cover's box is twice the cover's height less the bar; the cover sticks at the top of it and everything after
-   is pulled up over the spare half. So the photograph stays put for exactly as long as the rule takes to
-   reach the bar, whatever the band's own height, and then leaves with the page, out of sight behind the band and
-   the bar. Nothing has to be switched off or on. */
-.cover-hold{position:relative;z-index:0;height:calc(var(--cover)*2 - var(--bar));background:var(--ink)}
-.cover-hold>.cover{position:sticky;top:0}
-.rule{margin-top:calc(var(--bar) - var(--cover))}
-.rule,.london{z-index:1}
-.stack{position:relative}
-.stack>.bfilm{z-index:1}
-/* an unseen column standing over the cover, from far above the page down to one pixel short of where the rule
-   meets the bar: while any of it is on screen the bar is clear, and site.js watches for the moment none is (a jump
-   straight past it is caught too, which a thin line would miss) */
-.bar-line{position:absolute;left:0;width:1px;top:-400vh;bottom:calc(100% + var(--bar) + 4px);pointer-events:none}
-@media (min-width:761px) and (min-height:590px){.stack>.barcelona{position:sticky;top:var(--bar);z-index:0}}   /* 590: its 520px floor and the bar; on a shorter screen (a laptop zoomed to 200%) its foot would never be seen */
-
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    /* 2. opening: an ink cover over the left of the picture slides away to the left as the card comes up the screen */
-    @media (min-width:761px){
-      .film-live{view-timeline:--film block}
-      .film-live .shutter{display:block;animation:shutter linear both;animation-timeline:--film;animation-range:entry 20% entry 88%}
-    }
+.foot-events svg {
+  display:inline-block;
+  width:.62em;
+  height:.62em;
+  margin-left:.25em;
+  vertical-align:.06em;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+}
+.foot-details { grid-area:details; align-self:end; gap:.3rem; }
+.foot-details .mailrow { min-height:32px; }
+@media (max-width:760px) {
+  .foot {
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    grid-template-areas:"brand brand" "sections events" "details details";
+    gap:1.75rem clamp(.75rem,4vw,1.75rem);
   }
+  .foot-col > a, .foot-details > a { min-height:44px; padding-block:10px; }
+  .foot-details { gap:0; }
 }
-@keyframes shutter{from{transform:translateX(0)}to{transform:translateX(-101%)}}
-/* 3. the hedgehog waits off the left edge and runs in once (site.js marks the lane .ready, then .run when it is on
+
+
+/* The hedgehog waits off the left edge and runs in once (site.js marks the lane .ready, then .run when it is on
    screen); without that script or with reduced motion it simply stands in its lane */
 @media (prefers-reduced-motion:no-preference){
   .hogrun.ready .hogx{left:0;transform:translateX(-100%)}
@@ -572,4 +695,4 @@ html:not(.js) .film-pause{display:none}
   .hogrun.ready.run .hog{animation:stride .34s steps(1) -.17s 7}
 }
 /* on paper: every line in ink, every photograph of the strip that fits */
-@media print{.cover h1,.cover .line{opacity:1!important}.cover .mark{-webkit-mask-image:none!important;mask-image:none!important}.cover .photo::after{display:none}.cover-hold{height:auto!important}.rule{margin-top:0!important}.shutter{display:none!important}.reel-view{overflow:visible}.reel .pick,.reel.live .step,.menu,.film-pause,.skip,.bar-signup:not([href]){display:none!important}.bar{position:absolute}}
+@media print{.reel-view{overflow:visible}.reel .pick,.reel.live .step,.menu,.film-pause,.skip,.bar-signup:not([href]){display:none!important}.bar{position:static}}

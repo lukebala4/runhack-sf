@@ -1,0 +1,43 @@
+/* Upright Barlow Condensed with optional wordmark cuts in stylistic set 1.
+   Original licence: ../../../assets/catalogue/licenses/barlowcondensed-OFL.txt */
+@font-face {
+  font-family:'Inter Tight';
+  src:url('../../../assets/fonts/inter-tight-latin.woff2') format('woff2');
+  font-weight:500 800;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face {
+  font-family:'Run Hack Condensed';
+  src:url('./run-hack-display.woff2?v=house-type-6') format('woff2');
+  font-weight:800;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face {
+  font-family:'Run Hack Condensed';
+  src:url('./run-hack-display-italic.woff2') format('woff2');
+  font-weight:800;
+  font-style:italic;
+  font-display:swap;
+}
+:root {
+  --section-title:clamp(2.45rem,4.3vw,4.65rem);
+  --text-face:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display-face:'Run Hack Condensed','Inter Tight',sans-serif;
+}
+body { letter-spacing:normal; }
+.h, main h1, main h2, .result strong, .btn,
+.bar-nav, .menu-list a, .foot-col > a, .foot-details > a, .back a, .skip,
+.pick button, .filmcard .play, .player-close {
+  font-family:var(--display-face);
+  font-style:normal;
+  font-weight:800;
+  font-synthesis:none;
+}
+#rule-heading, #london-heading, .wordmark-cut, .result strong, .btn.sponsor {
+  font-feature-settings:"ss01" 1;
+}
+.bar-nav, .menu-here {
+  font-size:1.15em;
+}
