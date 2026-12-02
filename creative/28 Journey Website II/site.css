@@ -268,12 +268,16 @@ main section{position:relative}
   .cover-signup { top:clamp(24px,8vw,58px); }
 }
 @media (max-width:600px) and (orientation:portrait) {
-  .cover { --cover-signup-base:clamp(1.375rem,6.35vw,2.65rem); }
+  .cover {
+    --cover-mark-width:min(53vw,290px);
+    --cover-date-base:.96875rem;
+    --cover-signup-base:clamp(1.5rem,7.6vw,2.9rem);
+  }
   .cover-signup { gap:.18em; }
   .cover-signup svg { width:.78em; }
 }
 @media (max-width:600px) and (orientation:portrait) and (min-aspect-ratio:2/3) {
-  .cover { --cover-signup-base:clamp(2rem,7vw,2.65rem); --cover-mark-width:44vw; }
+  .cover { --cover-signup-base:clamp(2.125rem,7.6vw,2.9rem); --cover-mark-width:40vw; }
   .cover-signup { top:24px; }
 }
 /* Above the floodlight on narrow landscape crops. */
@@ -292,6 +296,14 @@ main section{position:relative}
   .cover { --cover-mark-width:27vw; --cover-date-base:.9375rem; }
   .cover-titles { top:2%; }
   .cover .line { max-width:8em; margin-top:.15em; line-height:1.05; }
+}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape) {
+  .cover { --cover-date-size:var(--cover-date-base); }
+  .cover h1 { width:calc(var(--cover-mark-width) * .94); }
+  .cover-signup { font-size:clamp(3rem,5.4vw,3.2rem); }
+}
+@media (max-width:740px) and (max-height:500px) and (orientation:landscape) {
+  .cover-signup { font-size:clamp(1.45rem,5.6vw,3rem); }
 }
 /* The title lands first, then the date. As the wordmark scrolls off the top, both fade together. */
 @keyframes cover-type-in { from { opacity:.15; } to { opacity:1; } }
