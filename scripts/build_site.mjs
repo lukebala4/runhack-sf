@@ -23,7 +23,7 @@ const OUT = 'dist';
 const SITE = 'https://www.runninghackathon.com';
 const PAGES_HOST = 'https://lukebala4.github.io/runhack-sf/';
 const FILES = ['index.html', 'privacy.html', 'sign-up.html', 'site.css', 'site.js', 'type/lettering.css'];
-const FONTS = ['type/run-hack-display.woff2', 'type/run-hack-display-italic.woff2'];
+const STATIC_FILES = ['type/run-hack-display.woff2', 'type/run-hack-display-italic.woff2', 'favicon.ico', 'apple-touch-icon.png'];
 
 const fail = (why) => { console.error('build_site: ' + why); process.exit(1); };
 if (!fs.existsSync(path.join(SRC, 'index.html'))) fail(`run me from the repository root (no ${SRC}/index.html here)`);
@@ -61,7 +61,7 @@ for (const name of FILES) {
   fs.writeFileSync(path.join(OUT, name), text);
 }
 
-for (const name of FONTS) fs.copyFileSync(path.join(SRC, name), path.join(OUT, name));
+for (const name of STATIC_FILES) fs.copyFileSync(path.join(SRC, name), path.join(OUT, name));
 
 let bytes = 0;
 for (const rel of [...used].sort()) {
@@ -78,4 +78,4 @@ for (const rel of [...used].sort()) {
 const { $schema, framework, buildCommand, outputDirectory, installCommand, ...serving } = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
 fs.writeFileSync(path.join(OUT, 'vercel.json'), JSON.stringify({ $schema, ...serving }, null, 2) + '\n');
 
-console.log(`build_site: ${FILES.length + FONTS.length} site files and ${used.size} shared assets (${(bytes / 1048576).toFixed(1)} MB) written to ${OUT}/`);
+console.log(`build_site: ${FILES.length + STATIC_FILES.length} site files and ${used.size} shared assets (${(bytes / 1048576).toFixed(1)} MB) written to ${OUT}/`);
