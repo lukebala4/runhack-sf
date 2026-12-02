@@ -404,7 +404,8 @@ html:not(.js) .film-pause{display:none}
 @media (max-width:760px) {
   .london-lead { grid-template-columns:1fr; gap:clamp(22px,5vw,34px); }
   .london-quote { padding-inline:0; }
-  .london-quote .h { max-width:18ch; }
+  .london-quote .h { font-size:clamp(1.75rem,8.9vw,var(--story-title)); }
+  .london-quote .quote-reply { display:block; }
   .london-quote .sub { max-width:none; margin-top:.7em; }
   .film-live .play { max-width:calc(100% - 68px - 1.7em); white-space:normal; }
   .film-pause { width:44px; height:44px; }
