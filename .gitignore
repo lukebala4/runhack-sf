@@ -2,3 +2,4 @@
 .creative-export-stage/
 __pycache__/
 dist/
+.vercel/

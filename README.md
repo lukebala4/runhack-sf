@@ -25,6 +25,14 @@ This copies referenced assets and licence files into `assets/catalogue/`, strips
 
 Since 2 December 2026 the home page (`index.html`, `study.css`) also carries edits made in this repository by hand: the new Running Hackathon logo and tab icons, and the Devin mascot removed. They are not in the source study, so running the sync again would undo them until the same edits are made there. `publication-manifest.json` records the last sync, not these edits.
 
+## runninghackathon.com
+
+https://www.runninghackathon.com serves the San Francisco journey site on its own, without the rest of this repository. Its source is `creative/28 Journey Website II/`, the same files GitHub Pages serves at `/runhack-sf/creative/28%20Journey%20Website%20II/`.
+
+A push to `main` updates GitHub Pages only. To publish to the domain, run `node scripts/deploy_site.mjs` from the repository root afterwards. It runs `scripts/build_site.mjs`, which writes `dist/` with the site's pages at the root and only the files under `assets/` that they use, and uploads that folder to the Vercel project `runninghackathon` (team "Running Hack", which owns the domain) as the live site. It needs Vercel's command-line tool, signed in (`vercel login`). With `--preview` it uploads without replacing the live site. `vercel.json` holds the rules Vercel applies when serving, and the build settings should the repository ever be connected to Vercel directly. To look at what will be published first, run `node scripts/build_site.mjs` and open `dist/index.html` through the local preview server.
+
+The Barcelona site that used to answer at that address (repository `lukebala4/runninghackathonv2`, Vercel project `runninghackathonv2`) is unchanged and now lives at https://barcelona.runninghackathon.com; its old `/event-privacy` address on the main domain redirects there.
+
 ## Archived creative workspace
 
 `creative/` is a generated static export. Its `export-manifest.json` records the complete source-file set and SHA-256 hashes. The exporter follows the catalog, page links, styles, scripts and data references; it rewrites localhost and planning-root URLs for `/runhack-sf/creative/`, resolves shared symlink assets to canonical files, retains licence notices, and generates browsable directory pages where the local Python server previously provided listings. Authoring scripts, hidden files and unrelated local files are excluded. Source studies are preserved unchanged.

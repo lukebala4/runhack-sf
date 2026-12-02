@@ -60,4 +60,10 @@ for (const rel of [...used].sort()) {
   bytes += fs.statSync(rel).size;
 }
 
+// The rules Vercel applies when serving (redirects, how long browsers may keep pictures) travel with the folder, so
+// dist/ can be published as it stands (scripts/deploy_site.mjs does that). The build settings stay behind: dist/ is
+// already built.
+const { $schema, framework, buildCommand, outputDirectory, installCommand, ...serving } = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+fs.writeFileSync(path.join(OUT, 'vercel.json'), JSON.stringify({ $schema, ...serving }, null, 2) + '\n');
+
 console.log(`build_site: ${FILES.length} site files and ${used.size} assets (${(bytes / 1048576).toFixed(1)} MB) written to ${OUT}/`);
