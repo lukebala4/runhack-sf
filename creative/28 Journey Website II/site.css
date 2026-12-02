@@ -622,7 +622,6 @@ html:not(.js) .film-pause{display:none}
 .sf .links{display:flex;flex-direction:column;align-items:flex-start;max-width:100%;gap:clamp(14px,2.2vh,20px);font-size:clamp(1.125rem,2.1vw,2.1rem);font-weight:800}
 .sf .links .btn{padding:.52em .95em .56em 1em;border-radius:.24em}
 .sf .btns{display:flex;flex-wrap:wrap;gap:12px clamp(12px,1.4vw,22px)}
-.sf-contact{display:inline-flex;align-items:center;min-height:44px;font:800 clamp(1.25rem,1.5vw,1.5rem)/1.2 var(--display-face);text-decoration:underline}
 .hogrun{position:absolute;left:0;right:0;top:84.8%;height:15.2%;pointer-events:none}
 .hogx{position:absolute;left:46%;bottom:4%;height:112%;aspect-ratio:1}
 .hog{width:100%;height:100%}
