@@ -343,7 +343,6 @@ main section{position:relative}
   .rule-body { margin-inline:var(--m); width:auto; padding-block:8px 23px; }
   .rule-body .sub { max-width:42ch; margin-top:.75em; }
   .rule-photo { width:100%; }
-  .rule-photo::after { display:none; }
 }
 
 /* ---------- London ---------- */
@@ -415,19 +414,11 @@ html:not(.js) .film-pause{display:none}
   .film-live .film-still img, .film-live video { object-position:50% 12%; }
 }
 @media (max-width:560px) {
-  .london-photos { grid-template-columns:1fr; gap:22px; }
+  .london-photos { grid-template-columns:1fr; gap:var(--gap); }
   .track-group .win { aspect-ratio:16/9; }
-  .sauna-break {
-    display:grid;
-    grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
-    gap:var(--gap);
-    align-items:end;
-  }
-  .sauna-break .win { aspect-ratio:1.3; }
-  .sauna-break figcaption {
-    padding:10px 0 0;
-    margin-bottom:2px;
-  }
+  .sauna-break { width:84%; justify-self:end; }
+  .sauna-break .win { aspect-ratio:3/2; }
+  .sauna-break figcaption { padding-top:.35em; }
 }
 
 /* London results and the original press clipping share the same columns. */
