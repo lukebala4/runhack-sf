@@ -10,7 +10,10 @@
 // What changes on the way:
 //   - "../../assets/..." becomes "assets/..." (the pages now sit at the root);
 //   - the picture used when the link is shared is taken from the new address, not from github.io;
-//   - the home page says which address is the real one (rel=canonical, og:url).
+//   - the home page says which address is the real one (rel=canonical, og:url);
+//   - the home page loses its "do not list me" marker (robots noindex), so Google may show runninghackathon.com in
+//     its results. The marker dates from when this site was one draft among many in the workspace, and it stays on
+//     the GitHub Pages copy, which is a second copy of the same page, and on the privacy and sign-up pages.
 // Nothing else is touched: same HTML, same stylesheet, same script.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -45,6 +48,10 @@ for (const name of FILES) {
     const at = '  <meta property="og:type" content="website">';
     if (text.split(at).length !== 2) fail('index.html: the og:type line this script anchors on has changed');
     text = text.replace(at, `  <link rel="canonical" href="${SITE}/">\n${at}\n  <meta property="og:url" content="${SITE}/">`);
+    const hidden = /^[ \t]*<meta name="robots" content="noindex">\r?\n/m;
+    if (!hidden.test(text)) fail('index.html: the robots line this script removes has changed');
+    text = text.replace(hidden, '');
+    if (/name="robots"/.test(text)) fail('index.html: a robots marker is left after removing the one this script knows');
   }
   if (text.includes('../../')) fail(`${name}: a path that climbs out of the site is left after rewriting`);
   if (text.includes(PAGES_HOST)) fail(`${name}: a github.io address is left after rewriting`);
