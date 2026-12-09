@@ -582,6 +582,32 @@ html:not(.js) .film-pause{display:none}
   color:#c6c5c3;
   white-space:nowrap;
 }
+.barcelona-quote figcaption a {
+  text-decoration:underline;
+  text-decoration-color:rgba(255,255,255,.35);
+  text-underline-offset:.2em;
+  text-decoration-thickness:.07em;
+  transition:color .18s,text-decoration-color .18s;
+}
+.barcelona-quote figcaption a svg {
+  display:inline-block;
+  width:.62em;
+  height:.62em;
+  margin-left:.28em;
+  vertical-align:.06em;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+}
+@media (hover:hover) {
+  .barcelona-quote figcaption a:hover {
+    color:#fff;
+    text-decoration-color:#fff;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .barcelona-quote figcaption a { transition:none; }
+}
 .barcelona-caption {
   grid-area:caption;
   display:flex;
@@ -630,6 +656,7 @@ html:not(.js) .film-pause{display:none}
   }
   .barcelona-caption { flex-direction:column; align-items:start; gap:.65rem; }
   .barcelona-quote blockquote p { text-wrap:pretty; }
+  .barcelona-quote figcaption { white-space:normal; }
   .barcelona .photo { aspect-ratio:3/4; }
   .film-b video,.film-b .film-still img { object-position:50% 35%; }
   .film-b .film-pause { right:8px; bottom:8px; }
