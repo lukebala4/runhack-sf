@@ -824,15 +824,17 @@ html:not(.js) .film-pause{display:none}
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:clamp(20px,3vw,52px);
 }
-.raceday-steps li {
+.raceday-steps > li {
   padding-top:clamp(14px,1.5vw,22px);
   border-top:1px solid #c2beb7;
 }
 .raceday-steps h4 {
+  margin:0;
   font-size:var(--supporting-title);
   line-height:1.04;
 }
 .raceday-points {
+  list-style:disc;
   margin:.75em 0 0;
   padding:0 0 0 1.15em;
   display:grid;
