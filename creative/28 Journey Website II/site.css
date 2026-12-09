@@ -737,6 +737,7 @@ html:not(.js) .film-pause{display:none}
 .relay-board {
   display:flex;
   flex-direction:column;
+  justify-content:center;
   padding:clamp(40px,4.8vw,74px) var(--m) clamp(36px,4.2vw,60px) clamp(28px,4vw,64px);
   background:var(--ink);
   color:#fff;
