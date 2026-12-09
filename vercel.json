@@ -7,12 +7,12 @@
     {
       "source": "/event-privacy",
       "destination": "https://barcelona.runninghackathon.com/event-privacy",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/brand/:path*",
       "destination": "https://barcelona.runninghackathon.com/brand/:path*",
-      "permanent": false
+      "permanent": true
     }
   ],
   "headers": [

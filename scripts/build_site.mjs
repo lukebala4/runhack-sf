@@ -23,7 +23,7 @@ const OUT = 'dist';
 const SITE = 'https://www.runninghackathon.com';
 const PAGES_HOST = 'https://lukebala4.github.io/runhack-sf/';
 const FILES = ['index.html', 'privacy.html', 'sign-up.html', 'site.css', 'site.js', 'type/lettering.css'];
-const STATIC_FILES = ['type/run-hack-display.woff2', 'type/run-hack-display-italic.woff2', 'favicon.ico', 'apple-touch-icon.png'];
+const STATIC_FILES = ['type/run-hack-display.woff2', 'type/run-hack-display-italic.woff2', 'favicon.ico', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png'];
 
 const fail = (why) => { console.error('build_site: ' + why); process.exit(1); };
 if (!fs.existsSync(path.join(SRC, 'index.html'))) fail(`run me from the repository root (no ${SRC}/index.html here)`);
@@ -46,6 +46,9 @@ for (const name of FILES) {
     if (m) asset('assets/' + m[0]);
     return SITE + '/assets/' + part;
   }).join('');
+  if (name.endsWith('.html')) {
+    text = text.replace(/(<link\s+rel="(?:icon|apple-touch-icon)"\s+href=")(?!\/|https?:)/g, '$1/');
+  }
   if (name === 'index.html') {
     const at = '  <meta property="og:type" content="website">';
     if (text.split(at).length !== 2) fail('index.html: the og:type line this script anchors on has changed');
@@ -77,5 +80,15 @@ for (const rel of [...used].sort()) {
 // already built.
 const { $schema, framework, buildCommand, outputDirectory, installCommand, ...serving } = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
 fs.writeFileSync(path.join(OUT, 'vercel.json'), JSON.stringify({ $schema, ...serving }, null, 2) + '\n');
+
+// Crawl directives and XML sitemap for the canonical indexable page only (privacy.html and sign-up.html stay noindex).
+fs.writeFileSync(
+  path.join(OUT, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`
+);
+fs.writeFileSync(
+  path.join(OUT, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE}/</loc>\n  </url>\n</urlset>\n`
+);
 
 console.log(`build_site: ${FILES.length + STATIC_FILES.length} site files and ${used.size} shared assets (${(bytes / 1048576).toFixed(1)} MB) written to ${OUT}/`);
