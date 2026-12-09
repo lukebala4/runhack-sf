@@ -489,9 +489,9 @@ html:not(.js) .film-pause{display:none}
 .distance-stat{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px var(--gap)}
 .distance .lane-1 .h{font-size:var(--story-title)}
 .distance .lane-1 .sub{font-size:var(--story-copy)}
-.distance-quote{max-width:none}
-.distance-quote blockquote p{font-size:clamp(1.125rem,1.55vw,1.5rem);font-weight:800;line-height:1.24}
-.distance-quote figcaption{margin-top:.35em;font-size:var(--small);line-height:1.3;color:#4a4947}
+.distance-quote{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em .85em;max-width:none}
+.distance-quote blockquote p{font-size:clamp(1.0625rem,1.35vw,1.35rem);font-weight:800;line-height:1.24}
+.distance-quote figcaption{margin-top:0;font-size:var(--small);line-height:1.3;color:#4a4947;white-space:nowrap}
 .distance .lane-2{display:block;height:clamp(220px,24vw,380px);padding:0}
 /* The photographs: a strip the visitor scrolls sideways by hand (swipe, trackpad, drag or the two buttons). It never
    ends (site.js lays the set three times and steps back to the middle copy whenever it comes to rest), London and
