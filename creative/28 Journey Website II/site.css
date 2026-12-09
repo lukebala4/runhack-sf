@@ -662,6 +662,24 @@ html:not(.js) .film-pause{display:none}
   background:var(--panel);
   color:var(--ink);
 }
+.sf-heading {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px var(--gap);
+  padding-block:clamp(44px,5.2vw,84px) clamp(24px,2.8vw,44px);
+  border-bottom:1px solid #c2beb7;
+}
+.sf-heading .h {
+  font-size:var(--section-title);
+  line-height:1;
+}
+.sf-heading .sub {
+  font-size:var(--supporting-title);
+  font-weight:500;
+  line-height:1.05;
+}
 .relay-split {
   display:grid;
   grid-template-columns:minmax(0,5fr) minmax(0,7fr);
