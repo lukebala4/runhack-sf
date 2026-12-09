@@ -896,6 +896,14 @@ html:not(.js) .film-pause{display:none}
   width:46%;
   padding:clamp(44px,5.2vw,84px) var(--m) clamp(44px,5.2vw,84px) clamp(20px,3vw,48px);
 }
+.closing-body .gitlog {
+  margin-bottom:clamp(16px,2vw,28px);
+  font-size:clamp(.8125rem,calc(.92vw + .09375rem),1rem);
+  line-height:1.5;
+  color:#d4d3d1;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
 .closing-body .h {
   font-size:var(--section-title);
   line-height:.98;
