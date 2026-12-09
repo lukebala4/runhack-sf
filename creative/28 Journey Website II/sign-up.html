@@ -40,6 +40,7 @@
     .nb { white-space: nowrap; }
     .sub { max-width: 28ch; font-size: clamp(1.15rem, 1.7vw, 1.6rem); line-height: 1.35; text-wrap: pretty; }
     .links { display: flex; flex-wrap: wrap; gap: .25rem clamp(1.25rem, 2.1vw, 2rem); margin-top: 1rem; }
+    .links + .links { margin-top: .25rem; }
     .links a { font-size: clamp(1.3rem, 1.8vw, 1.7rem); line-height: 1.2; text-decoration-thickness: .07em; text-underline-offset: .2em; }
     .links a:hover { text-decoration-thickness: .12em; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -50,6 +51,7 @@
       h1 { font-size: clamp(2.9rem, 9.2vw, 4.7rem); line-height: 1.03; }
       .sub { max-width: 32ch; }
       .links { margin-top: .65rem; }
+      .links + .links { margin-top: .2rem; }
       .story-photo { margin-top: clamp(1.5rem, 5vw, 2.5rem); }
       .story-photo img { aspect-ratio: 1.45; }
     }
@@ -68,6 +70,8 @@
     <p class="sub">We’ll share the sign-up link on LinkedIn when it’s ready.</p>
     <p class="links">
       <a class="btn" href="https://www.linkedin.com/company/running-hackathon/" target="_blank" rel="noopener noreferrer">Follow Running Hackathon<span class="sr"> on LinkedIn (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </p>
+    <p class="links">
       <a class="btn" href="https://www.linkedin.com/in/luke-balabanovic/" target="_blank" rel="noopener noreferrer">Follow Luke<span class="sr"> on LinkedIn (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       <a class="btn" href="https://www.linkedin.com/in/sienakinsale/" target="_blank" rel="noopener noreferrer">Follow Siena<span class="sr"> on LinkedIn (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </p>
