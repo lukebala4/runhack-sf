@@ -52,7 +52,27 @@ for (const name of FILES) {
   if (name === 'index.html') {
     const at = '  <meta property="og:type" content="website">';
     if (text.split(at).length !== 2) fail('index.html: the og:type line this script anchors on has changed');
+    const jsonLd = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          name: 'Running Hackathon',
+          alternateName: 'Run Hack',
+          url: `${SITE}/`,
+        },
+        {
+          '@type': 'Organization',
+          name: 'The Running Hackathon',
+          alternateName: 'Running Hackathon',
+          url: `${SITE}/`,
+          logo: `${SITE}/favicon-192x192.png`,
+          email: 'runninghackathon@gmail.com',
+        },
+      ],
+    });
     text = text.replace(at, `  <link rel="canonical" href="${SITE}/">\n${at}\n  <meta property="og:url" content="${SITE}/">`);
+    text = text.replace('</head>', `  <script type="application/ld+json">${jsonLd}</script>\n</head>`);
     const hidden = /^[ \t]*<meta name="robots" content="noindex">\r?\n/m;
     if (!hidden.test(text)) fail('index.html: the robots line this script removes has changed');
     text = text.replace(hidden, '');

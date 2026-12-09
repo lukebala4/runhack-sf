@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#15171C">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="The Running Hackathon comes to San Francisco in April 2027, after London and Barcelona in 2026. Teams of three take turns running the track and building with AI agents by voice.">
+  <meta name="description" content="The Running Hackathon comes to San Francisco in April 2027. Teams of three take turns running the track and building with AI agents by voice.">
   <title>Running Hackathon San Francisco, April 2027</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Running Hackathon">
   <meta property="og:title" content="Running Hackathon San Francisco, April 2027">
-  <meta property="og:description" content="The Running Hackathon comes to San Francisco in April 2027, after London and Barcelona in 2026. Teams of three take turns running the track and building with AI agents by voice.">
+  <meta property="og:description" content="The Running Hackathon comes to San Francisco in April 2027. Teams of three take turns running the track and building with AI agents by voice.">
   <meta property="og:image" content="https://lukebala4.github.io/runhack-sf/assets/deck/01-evening-lap.jpg">
   <meta property="og:image:alt" content="A group running a lap of the London track after dark, under a floodlight.">
   <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
   <link rel="icon" href="../../assets/catalogue/running-hackathon-logo-float-t.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/inter-tight-latin.woff2">
-  <link rel="stylesheet" href="site.css?v=journey-local-2">
+  <link rel="stylesheet" href="site.css?v=journey-local-3">
   <link rel="stylesheet" href="type/lettering.css">
   <script>document.documentElement.classList.add("js")</script>
   <script src="site.js?v=journey-local-2" defer></script>
@@ -159,8 +159,14 @@
 
   <section class="distance" id="distance" data-nav="impact">
     <div class="lane lane-1">
-      <h2 class="h">They ran 1,177 <span class="wordmark-cut">km.</span></h2>
-      <p class="sub">32 teams, five and a half hours.</p>
+      <div class="distance-stat">
+        <h2 class="h">They ran 1,177 <span class="wordmark-cut">km.</span></h2>
+        <p class="sub">32 teams, five and a half hours.</p>
+      </div>
+      <figure class="distance-quote">
+        <blockquote><p>“I even accidentally hit a 5k PB while shipping features.”</p></blockquote>
+        <figcaption>Renan Lavirotte, Team 200</figcaption>
+      </figure>
     </div>
     <div class="lane lane-2 reel" data-reel>
       <div class="pick" role="group" aria-label="Photographs from"><button type="button" aria-pressed="true" aria-controls="photos-london" data-city="london">London</button><button type="button" aria-pressed="false" aria-controls="photos-barcelona" data-city="barcelona">Barcelona</button></div>
@@ -226,7 +232,13 @@
         <button type="button" class="film-pause" aria-label="Pause the moving picture" aria-pressed="false"><i></i><i></i></button>
       </figure>
       <div class="barcelona-caption">
-        <p class="sub">September 2026, with the <span class="cch"><img src="../../assets/deck/23-claude-house-star.png" alt="" width="64" height="64" loading="lazy">Claude Community House.</span></p>
+        <div class="barcelona-meta">
+          <p class="sub">September 2026, with the <span class="cch"><img src="../../assets/deck/23-claude-house-star.png" alt="" width="64" height="64" loading="lazy">Claude Community House.</span></p>
+          <figure class="barcelona-quote">
+            <blockquote><p>“This is one of the first times this is happening in the world.”</p></blockquote>
+            <figcaption>Benjamin Tarenne, Claude Ambassador Barcelona</figcaption>
+          </figure>
+        </div>
         <pre class="gitlog" aria-hidden="true">$ git log --oneline -1
 • 240926b  barcelona: second run, on the seafront</pre>
       </div>
@@ -254,6 +266,114 @@ fatal: your current branch 'san-francisco' does not have any commits yet</pre>
     </div>
     <div class="hogrun" aria-hidden="true"><div class="hogx"><img class="hog" src="../../assets/deck/34-posthog-marathon-hog.svg" alt="" width="1000" height="1000" loading="lazy"></div></div>
   </section>
+
+  <section class="sf-format" id="format" data-nav="san-francisco" aria-labelledby="format-heading">
+    <div class="relay-split">
+      <div class="relay-choose">
+        <div class="relay-copy">
+          <h2 class="h" id="format-heading">Choose your relay.</h2>
+          <p class="sub">Both relays use the same track. Each with its own standings.</p>
+          <dl class="relay-kinds">
+            <div>
+              <dt>Company relay</dt>
+              <dd>Run and build with two colleagues.</dd>
+            </div>
+            <div>
+              <dt>Independent relay</dt>
+              <dd>Enter with two other builders under a team name.</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="relay-photo">
+          <img src="../../assets/catalogue/london/team-on-track-1200.webp" srcset="../../assets/catalogue/london/team-on-track-640.webp 640w, ../../assets/catalogue/london/team-on-track-1200.webp 1200w, ../../assets/catalogue/london/team-on-track-2000.webp 2000w" sizes="(max-width: 900px) 100vw, 50vw" alt="Three teammates in black shirts standing together on the running track while another runner blurs past behind them." width="2000" height="1333" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div class="relay-board">
+        <h3 class="h">Company relay leaderboard</h3>
+        <p class="sub">Example standings, ranked by distance so far.</p>
+        <table class="board">
+          <caption class="sr">Example San Francisco company relay leaderboard standings</caption>
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Team</th>
+              <th scope="col">Distance</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="board-rank">1</td>
+              <th scope="row">Company 3</th>
+              <td class="board-dist">14.2 km</td>
+              <td class="board-status">Building</td>
+            </tr>
+            <tr>
+              <td class="board-rank">2</td>
+              <th scope="row">Team 7</th>
+              <td class="board-dist">13.9 km</td>
+              <td class="board-status">Building</td>
+            </tr>
+            <tr>
+              <td class="board-rank">3</td>
+              <th scope="row">Company 5</th>
+              <td class="board-dist">11.4 km</td>
+              <td class="board-status">Building</td>
+            </tr>
+            <tr class="is-stationary">
+              <td class="board-rank">4</td>
+              <th scope="row">Team 3</th>
+              <td class="board-dist">8.9 km</td>
+              <td class="board-status">Stationary</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="board-note">When a runner is moving, they can build.</p>
+      </div>
+    </div>
+
+    <div class="raceday">
+      <div class="wrap">
+        <h3 class="h raceday-title">Race day</h3>
+        <ol class="raceday-steps">
+          <li>
+            <h4 class="h">At the <span class="wordmark-cut">start</span> line</h4>
+            <p class="sub">Teams collect their bibs, decide what to build and send their first runner onto the track.</p>
+          </li>
+          <li>
+            <h4 class="h">During the relay</h4>
+            <p class="sub">When one runner comes off the track, the next takes over. The leaderboard shows each team’s distance.</p>
+          </li>
+          <li>
+            <h4 class="h">During judging</h4>
+            <p class="sub">Judges score each team’s project and total distance. The highest-scoring teams demo what they built to the crowd.</p>
+          </li>
+        </ol>
+        <p class="raceday-note">Spectators are welcome trackside — live leaderboard, DJ, partner stands and final demos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="join" data-nav="san-francisco" aria-labelledby="closing-heading">
+    <figure class="closing-photo">
+      <img src="../../assets/journey/mic-on-the-run-1280.webp" srcset="../../assets/journey/mic-on-the-run-768.webp 768w, ../../assets/journey/mic-on-the-run-1280.webp 1280w, ../../assets/journey/mic-on-the-run-1920.webp 1920w" sizes="(max-width: 860px) 100vw, 58vw" alt="Two participants run side by side on the London track, one in an Arsenal shirt speaking into a small microphone." width="1920" height="1080" loading="lazy" decoding="async">
+    </figure>
+    <div class="closing-body">
+      <h2 class="h" id="closing-heading"><span class="wordmark-cut">Join</span> us in<br><span class="wordmark-cut">San</span> Francisco</h2>
+      <ul class="closing-actions">
+        <li>
+          <a href="sign-up.html"><span>Take part in the race.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a>
+        </li>
+        <li>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=runninghackathon@gmail.com&amp;su=Sponsorship%20enquiry%20%7C%20Running%20Hackathon%20San%20Francisco&amp;body=Hi%20Running%20Hackathon%20team%2C%0A%0AI'm%20%5Bname%5D%20from%20%5Bcompany%5D.%20We'd%20like%20to%20hear%20more%20about%20sponsoring%20Running%20Hackathon%20San%20Francisco%20in%20April%202027.%0A%0AThanks" target="_blank" rel="noopener noreferrer"><span>Sponsor the event.</span><span class="sr"> (opens a draft email in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a>
+        </li>
+      </ul>
+      <div class="closing-contact">
+        <p class="closing-label">Get in touch:</p>
+        <p class="mailrow"><a class="mail" href="mailto:runninghackathon@gmail.com">runninghackathon@gmail.com</a><button type="button" class="copy" data-copy="runninghackathon@gmail.com" aria-label="Copy the email address" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></svg></button><span class="copied" role="status"></span></p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="foot" id="footer">
@@ -272,6 +392,7 @@ fatal: your current branch 'san-francisco' does not have any commits yet</pre>
     <a href="https://barcelona.runninghackathon.com/" target="_blank" rel="noopener noreferrer">Run <span class="wordmark-cut">Hack</span> Barcelona<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
   </nav>
   <div class="foot-details">
+    <a href="https://www.linkedin.com/company/running-hackathon/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr"> (opens in a new tab)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
     <a href="privacy.html">Privacy</a>
     <p class="mailrow"><a class="mail" href="mailto:runninghackathon@gmail.com">runninghackathon@gmail.com</a><button type="button" class="copy" data-copy="runninghackathon@gmail.com" aria-label="Copy the email address" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></svg></button><span class="copied" role="status"></span></p>
   </div>
