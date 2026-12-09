@@ -832,11 +832,20 @@ html:not(.js) .film-pause{display:none}
   font-size:var(--supporting-title);
   line-height:1.04;
 }
-.raceday-steps .sub {
-  max-width:30ch;
-  margin-top:.65em;
+.raceday-points {
+  margin:.75em 0 0;
+  padding:0 0 0 1.15em;
+  display:grid;
+  gap:.45em;
+  max-width:32ch;
   font-size:var(--story-copy);
-  line-height:1.38;
+  font-weight:500;
+  line-height:1.35;
+}
+.raceday-points li {
+  padding:0;
+  border:0;
+  text-wrap:pretty;
 }
 .raceday-note {
   margin-top:clamp(24px,2.8vw,40px);
@@ -859,7 +868,7 @@ html:not(.js) .film-pause{display:none}
     grid-template-columns:1fr;
     gap:clamp(22px,4vw,30px);
   }
-  .raceday-steps .sub {
+  .raceday-points {
     max-width:46ch;
   }
 }
