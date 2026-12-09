@@ -485,13 +485,13 @@ html:not(.js) .film-pause{display:none}
 /* The gallery sits on the same paper as the London results. Equal text rows frame the photo strip. */
 .distance{display:grid;grid-template-rows:auto auto auto;background:var(--panel);color:var(--ink)}
 .distance .lane{position:relative;inset:auto;height:auto;padding:clamp(22px,2.6vw,42px) var(--m);min-width:0}
-.distance .lane-1{flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:clamp(16px,2.2vw,28px) clamp(24px,4vw,64px)}
-.distance-stat{display:flex;flex-direction:column;gap:.32em}
+.distance .lane-1{flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(14px,1.8vw,24px)}
+.distance-stat{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px var(--gap)}
 .distance .lane-1 .h{font-size:var(--story-title)}
 .distance .lane-1 .sub{font-size:var(--story-copy)}
-.distance-quote{max-width:30ch}
-.distance-quote blockquote p{font-size:clamp(1.125rem,1.55vw,1.5rem);font-weight:800;line-height:1.22;text-wrap:pretty}
-.distance-quote figcaption{margin-top:.45em;font-size:var(--small);line-height:1.3;color:#4a4947}
+.distance-quote{max-width:none}
+.distance-quote blockquote p{font-size:clamp(1.125rem,1.55vw,1.5rem);font-weight:800;line-height:1.24}
+.distance-quote figcaption{margin-top:.35em;font-size:var(--small);line-height:1.3;color:#4a4947}
 .distance .lane-2{display:block;height:clamp(220px,24vw,380px);padding:0}
 /* The photographs: a strip the visitor scrolls sideways by hand (swipe, trackpad, drag or the two buttons). It never
    ends (site.js lays the set three times and steps back to the middle copy whenever it comes to rest), London and
@@ -539,8 +539,8 @@ html:not(.js) .film-pause{display:none}
 .to{white-space:nowrap}
 .to svg{display:inline-block;width:.84em;height:.56em;margin:0 .06em;vertical-align:.05em;fill:none;stroke:currentColor;stroke-width:4.1;stroke-linejoin:miter}
 @media (max-width:760px){
-  .distance .lane-1{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:1.1em}
-  .distance-quote{max-width:34ch}
+  .distance-stat{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:.4em}
+  .distance-quote blockquote p{text-wrap:pretty}
 }
 
 /* ---------- Barcelona ---------- */
