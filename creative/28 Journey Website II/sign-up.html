@@ -38,10 +38,28 @@
     .edition { font-size: clamp(1rem, 1.4vw, 1.25rem); }
     h1 { margin: .18em 0 .28em; font-size: clamp(3.5rem, 6.6vw, 6.8rem); line-height: .98; }
     .nb { white-space: nowrap; }
-    .sub { max-width: 28ch; font-size: clamp(1.15rem, 1.7vw, 1.6rem); line-height: 1.35; text-wrap: pretty; }
-    .links { display: flex; flex-wrap: wrap; gap: .25rem clamp(1.25rem, 2.1vw, 2rem); margin-top: 1rem; }
-    .links + .links { margin-top: .25rem; }
-    .links a { font-size: clamp(1.3rem, 1.8vw, 1.7rem); line-height: 1.2; text-decoration-thickness: .07em; text-underline-offset: .2em; }
+    .sub { max-width: 30ch; font-size: clamp(1.15rem, 1.7vw, 1.55rem); line-height: 1.35; text-wrap: pretty; }
+    .waitlist { margin-top: clamp(1.25rem, 2.4vw, 2rem); max-width: 30rem; }
+    .waitlist-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .waitlist-field { flex: 1 1 14rem; min-width: 0; }
+    .waitlist-input { width: 100%; min-height: 48px; padding: .75rem .95rem; border: 1.5px solid rgba(21, 23, 28, .35); border-radius: 0; background: #fff; color: var(--ink); font: 500 1.05rem/1.2 var(--text-face); transition: border-color .15s ease; }
+    .waitlist-input::placeholder { color: #6c6a66; }
+    .waitlist-input:focus { outline: none; border-color: var(--ink); }
+    .waitlist-input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    .waitlist-submit { min-height: 48px; padding: .75rem 1.35rem; border: 1.5px solid var(--ink); border-radius: 0; background: var(--ink); color: var(--paper); font: 700 1.05rem/1.2 var(--text-face); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .45em; white-space: nowrap; transition: background-color .15s ease, color .15s ease, opacity .15s ease; }
+    .waitlist-submit:hover { background: transparent; color: var(--ink); }
+    .waitlist-submit:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .waitlist-submit[disabled] { opacity: .6; cursor: wait; }
+    .waitlist-consent { margin-top: .6rem; font-size: .9rem; line-height: 1.4; color: #4a4947; }
+    .waitlist-consent a { text-underline-offset: .18em; }
+    .waitlist-status { margin-top: .75rem; font-size: 1rem; line-height: 1.4; font-weight: 600; min-height: 1.4em; }
+    .waitlist-status.is-ok { color: #165b33; }
+    .waitlist-status.is-err { color: #9c1f1f; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .follow-label { margin-top: clamp(1.35rem, 2.5vw, 2rem); font-size: .95rem; color: #4a4947; }
+    .links { display: flex; flex-wrap: wrap; gap: .25rem clamp(1.25rem, 2.1vw, 2rem); margin-top: .35rem; }
+    .links + .links { margin-top: .2rem; }
+    .links a { font-size: clamp(1.1rem, 1.45vw, 1.35rem); line-height: 1.2; text-decoration-thickness: .07em; text-underline-offset: .2em; }
     .links a:hover { text-decoration-thickness: .12em; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     @media (max-width: 760px) {
@@ -50,7 +68,8 @@
       .invitation { margin: 0; padding: 0; }
       h1 { font-size: clamp(2.9rem, 9.2vw, 4.7rem); line-height: 1.03; }
       .sub { max-width: 32ch; }
-      .links { margin-top: .65rem; }
+      .waitlist-submit { width: 100%; }
+      .links { margin-top: .35rem; }
       .links + .links { margin-top: .2rem; }
       .story-photo { margin-top: clamp(1.5rem, 5vw, 2.5rem); }
       .story-photo img { aspect-ratio: 1.45; }
@@ -67,13 +86,27 @@
   <div class="invitation">
     <p class="edition">San Francisco, April 2027</p>
     <h1><span class="nb wordmark-cut">Sign-ups</span> <span class="nb">open soon.</span></h1>
-    <p class="sub">We’ll share the sign-up link on LinkedIn when it’s ready.</p>
+    <p class="sub">Leave your email and we’ll notify you first when San Francisco sign-ups open.</p>
+    <form class="waitlist" id="waitlist-form" novalidate>
+      <div class="waitlist-row">
+        <div class="waitlist-field">
+          <label class="sr" for="waitlist-email">Email address</label>
+          <input class="waitlist-input" id="waitlist-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+        </div>
+        <button class="waitlist-submit" id="waitlist-submit" type="submit">Notify me<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke-linecap="square"/></svg></button>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="waitlist-website">Website</label>
+        <input id="waitlist-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="waitlist-consent">By joining, you agree we can email you when San Francisco sign-ups open. You can unsubscribe anytime. <a href="privacy.html">Privacy</a>.</p>
+      <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="follow-label">Or follow updates on LinkedIn:</p>
     <p class="links">
-      <a class="btn" href="https://www.linkedin.com/company/running-hackathon/" target="_blank" rel="noopener noreferrer">Follow Running Hackathon<span class="sr"> on LinkedIn (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-    </p>
-    <p class="links">
-      <a class="btn" href="https://www.linkedin.com/in/luke-balabanovic/" target="_blank" rel="noopener noreferrer">Follow Luke<span class="sr"> on LinkedIn (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-      <a class="btn" href="https://www.linkedin.com/in/sienakinsale/" target="_blank" rel="noopener noreferrer">Follow Siena<span class="sr"> on LinkedIn (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="btn" href="https://www.linkedin.com/company/running-hackathon/" target="_blank" rel="noopener noreferrer">Running Hackathon<span class="sr"> on LinkedIn (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="btn" href="https://www.linkedin.com/in/luke-balabanovic/" target="_blank" rel="noopener noreferrer">Luke<span class="sr"> on LinkedIn (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="btn" href="https://www.linkedin.com/in/sienakinsale/" target="_blank" rel="noopener noreferrer">Siena<span class="sr"> on LinkedIn (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </p>
   </div>
   <figure class="story-photo">
@@ -84,5 +117,60 @@
     <figcaption>London, August 2026.</figcaption>
   </figure>
 </main>
+<script>
+  (() => {
+    const form = document.getElementById('waitlist-form');
+    const emailInput = document.getElementById('waitlist-email');
+    const websiteInput = document.getElementById('waitlist-website');
+    const submitBtn = document.getElementById('waitlist-submit');
+    const statusEl = document.getElementById('waitlist-status');
+
+    function setStatus(message, kind) {
+      statusEl.textContent = message;
+      statusEl.className = 'waitlist-status' + (kind ? ' is-' + kind : '');
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setStatus('Please enter a valid email address.', 'err');
+        emailInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      setStatus('Adding you to the waitlist…', '');
+
+      try {
+        const res = await fetch('/api/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email,
+            website: websiteInput.value,
+            source: window.location.hostname + window.location.pathname,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          setStatus(data.error || 'Something went wrong. Please try again.', 'err');
+          submitBtn.disabled = false;
+          return;
+        }
+        if (data.alreadyRegistered) {
+          setStatus('You’re already on the waitlist — we’ll email you when sign-ups open.', 'ok');
+        } else {
+          setStatus('You’re on the list. We’ll email you first when San Francisco sign-ups open.', 'ok');
+        }
+        emailInput.value = '';
+        submitBtn.disabled = false;
+      } catch {
+        setStatus('Could not connect right now. Please try again in a moment.', 'err');
+        submitBtn.disabled = false;
+      }
+    });
+  })();
+</script>
 </body>
 </html>

@@ -86,6 +86,15 @@ for (const name of FILES) {
 
 for (const name of STATIC_FILES) fs.copyFileSync(path.join(SRC, name), path.join(OUT, name));
 
+// Copy Vercel Serverless Functions (e.g. api/waitlist.mjs) so `vercel deploy dist` deploys them alongside the site.
+if (fs.existsSync('api')) {
+  fs.mkdirSync(path.join(OUT, 'api'), { recursive: true });
+  for (const entry of fs.readdirSync('api')) {
+    const from = path.join('api', entry);
+    if (fs.statSync(from).isFile()) fs.copyFileSync(from, path.join(OUT, 'api', entry));
+  }
+}
+
 let bytes = 0;
 for (const rel of [...used].sort()) {
   if (!fs.existsSync(rel) || !fs.statSync(rel).isFile()) fail(`a page asks for ${rel}, which is not in the repository`);
