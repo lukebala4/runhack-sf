@@ -15,7 +15,7 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/inter-tight-latin.woff2">
   <link rel="stylesheet" href="type/lettering.css">
   <style>
-    :root { color-scheme: light; --paper: #F4F3EF; --ink: #1311D1; --gutter: clamp(1.25rem, 5vw, 5rem); }
+    :root { color-scheme: light; --paper: #F4F3EF; --ink: #15171C; --blue: #1311D1; --gutter: clamp(1.25rem, 5vw, 5rem); }
     *, *::before, *::after { box-sizing: border-box; }
     html { background: var(--paper); -webkit-text-size-adjust: 100%; }
     body { max-width: 100rem; margin: 0 auto; color: var(--ink); font: 500 1.125rem/1.4 var(--text-face); -webkit-font-smoothing: antialiased; }
@@ -33,7 +33,7 @@
     main { display: grid; align-items: center; grid-template-columns: repeat(12, minmax(0, 1fr)); padding-block: clamp(1.6rem, 3.5vw, 4rem) clamp(2rem, 5vw, 5rem); }
     .story-photo { grid-area: 1 / 1 / 2 / 8; }
     .story-photo img { display: block; width: 100%; aspect-ratio: 1.28; height: auto; object-fit: cover; object-position: 48% 48%; }
-    figcaption { margin-top: .55rem; font-size: 1rem; color: #3c5578; }
+    figcaption { margin-top: .55rem; font-size: 1rem; color: #4a4947; }
     .invitation { position: relative; z-index: 1; grid-area: 1 / 7 / 2 / -1; margin-left: clamp(1rem, 3vw, 3.2rem); padding: clamp(1.5rem, 3.6vw, 4rem) 0 clamp(1.5rem, 3.6vw, 4rem) clamp(1.5rem, 3.6vw, 4rem); background: var(--paper); }
     .edition { font-size: clamp(1rem, 1.4vw, 1.25rem); }
     h1 { margin: .18em 0 .28em; font-size: clamp(3.5rem, 6.6vw, 6.8rem); line-height: .98; }
@@ -42,21 +42,21 @@
     .waitlist { margin-top: clamp(1.25rem, 2.4vw, 2rem); max-width: 30rem; }
     .waitlist-row { display: flex; flex-wrap: wrap; gap: .6rem; }
     .waitlist-field { flex: 1 1 14rem; min-width: 0; }
-    .waitlist-input { width: 100%; min-height: 48px; padding: .75rem .95rem; border: 1.5px solid rgb(19 17 209 / .35); border-radius: 0; background: #fff; color: var(--ink); font: 500 1.05rem/1.2 var(--text-face); transition: border-color .15s ease; }
-    .waitlist-input::placeholder { color: rgb(60 85 120 / .75); }
-    .waitlist-input:focus { outline: none; border-color: var(--ink); }
-    .waitlist-input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-    .waitlist-submit { min-height: 48px; padding: .75rem 1.35rem; border: 1.5px solid var(--ink); border-radius: 0; background: var(--ink); color: var(--paper); font: 700 1.05rem/1.2 var(--text-face); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .45em; white-space: nowrap; transition: background-color .15s ease, color .15s ease, opacity .15s ease; }
-    .waitlist-submit:hover { background: transparent; color: var(--ink); }
-    .waitlist-submit:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .waitlist-input { width: 100%; min-height: 48px; padding: .75rem .95rem; border: 1.5px solid rgba(21, 23, 28, .35); border-radius: 0; background: #fff; color: var(--ink); font: 500 1.05rem/1.2 var(--text-face); transition: border-color .15s ease; }
+    .waitlist-input::placeholder { color: #6c6a66; }
+    .waitlist-input:focus { outline: none; border-color: var(--blue); }
+    .waitlist-input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .waitlist-submit { min-height: 48px; padding: .75rem 1.35rem; border: 1.5px solid var(--blue); border-radius: 0; background: var(--blue); color: var(--paper); font: 700 1.05rem/1.2 var(--text-face); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .45em; white-space: nowrap; transition: background-color .15s ease, color .15s ease, opacity .15s ease; }
+    .waitlist-submit:hover { background: transparent; color: var(--blue); }
+    .waitlist-submit:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
     .waitlist-submit[disabled] { opacity: .6; cursor: wait; }
-    .waitlist-consent { margin-top: .6rem; font-size: .9rem; line-height: 1.4; color: #3c5578; }
+    .waitlist-consent { margin-top: .6rem; font-size: .9rem; line-height: 1.4; color: #4a4947; }
     .waitlist-consent a { text-underline-offset: .18em; }
     .waitlist-status { margin-top: .75rem; font-size: 1rem; line-height: 1.4; font-weight: 600; min-height: 1.4em; }
     .waitlist-status.is-ok { color: #165b33; }
     .waitlist-status.is-err { color: #9c1f1f; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-    .follow-label { margin-top: clamp(1.35rem, 2.5vw, 2rem); font-size: .95rem; color: #3c5578; }
+    .follow-label { margin-top: clamp(1.35rem, 2.5vw, 2rem); font-size: .95rem; color: #4a4947; }
     .links { display: flex; flex-wrap: wrap; gap: .25rem clamp(1.25rem, 2.1vw, 2rem); margin-top: .35rem; }
     .links + .links { margin-top: .2rem; }
     .links a { font-size: clamp(1.1rem, 1.45vw, 1.35rem); line-height: 1.2; text-decoration-thickness: .07em; text-underline-offset: .2em; }
