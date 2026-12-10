@@ -6,7 +6,7 @@
 @font-face{font-family:Martel;src:url('../../assets/fonts/martel-latin-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Martel;src:url('../../assets/fonts/martel-latin-700.woff2') format('woff2');font-weight:700;font-display:swap}
 
-:root{--ink:#15171C;--white:#fff;--panel:#F4F3EF;--track:#DBA2A8;--hl:rgba(245,216,36,.55);--r:0px;color-scheme:light}   /* --r: photographs and the film are square, like the track */
+:root{--ink:#1311D1;--ink-deep:#08182F;--white:#fff;--panel:#F4F3EF;--track:#DBA2A8;--hl:rgba(245,216,36,.55);--r:0px;color-scheme:light}   /* --r: photographs and the film are square, like the track */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--panel);color:var(--ink);font:500 1.125rem/1.3 var(--text-face);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -33,12 +33,12 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
    tap, which would leave a link underlined or a button darkened */
 @media (hover:hover){
   .btn:hover svg{transform:translateX(.22em)}
-  .btn:hover{background:#000}
-  .btn.signup:hover{background:#343740}
+  .btn:hover{background:var(--ink-deep)}
+  .btn.signup:hover{background:var(--ink-deep)}
   .btn.sponsor:hover{background:var(--panel)}
   .menu-btn.on-dark:hover{background:var(--track)}
   .menu-list a:hover,.foot a:hover{text-decoration:underline}
-  .copy:hover{background:rgba(21,23,28,.1)}
+  .copy:hover{background:rgb(19 17 209 / .1)}
   .menu-list .copy:hover,.foot .copy:hover{background:rgba(255,255,255,.16)}
   .bar-nav a:hover::after{transform:scaleX(1)}
 }
@@ -150,7 +150,7 @@ main section{position:relative}
 .wrap{padding-inline:var(--m)}
 
 /* a photograph in a window */
-.win{margin:0;overflow:hidden;overflow:clip;border-radius:var(--r);background:rgba(21,23,28,.12)}
+.win{margin:0;overflow:hidden;overflow:clip;border-radius:var(--r);background:rgb(19 17 209 / .12)}
 .win img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
 .win picture{display:block;width:100%;height:100%}
 
@@ -173,7 +173,7 @@ main section{position:relative}
 .menu-here a[aria-current] span { position:relative; }
 .menu-here a[aria-current] span::after { content:""; position:absolute; inset:auto 0 -.18em; height:2px; }
 .bar-nav a[aria-current]::after, .menu-here a[aria-current] span::after {
-  background:linear-gradient(to right,var(--track) max(3px,var(--chapter-progress,100%)),#787a80 0);
+  background:linear-gradient(to right,var(--track) max(3px,var(--chapter-progress,100%)),rgb(255 255 255 / .35) 0);
 }
 @media (prefers-reduced-motion:reduce), (forced-colors:active) {
   .bar-nav a[aria-current]::after, .menu-here a[aria-current] span::after { background:currentColor; }
@@ -243,7 +243,7 @@ main section{position:relative}
   font-size:var(--cover-date-size);
   line-height:1.2;
   font-weight:700;
-  text-shadow:0 1px 5px #15171c;
+  text-shadow:0 1px 5px var(--ink-deep);
 }
 .cover-signup {
   grid-area:1/2;
@@ -393,7 +393,7 @@ main section{position:relative}
 .sauna-break figcaption, .reach-photo figcaption {
   font-size:var(--small);
   line-height:1.3;
-  color:#4a4947;
+  color:#3c5578;
 }
 .sauna-break figcaption { padding-top:.55em; }
 .film{position:relative;margin:0}
@@ -444,7 +444,7 @@ html:not(.js) .film-pause{display:none}
   line-height:1.3;
   text-wrap:pretty;
 }
-.result + .result { border-top:1px solid #c2beb7; }
+.result + .result { border-top:1px solid rgb(19 17 209 / .22); }
 .result strong { font-weight:800; }
 .reach-photo{grid-column:2;grid-row:1/3;align-self:center}
 .reach-photo img{width:100%;height:auto}
@@ -491,7 +491,7 @@ html:not(.js) .film-pause{display:none}
 .distance .lane-1 .sub{font-size:var(--story-copy)}
 .distance-quote{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em .85em;max-width:none}
 .distance-quote blockquote p{font-size:clamp(1.0625rem,1.35vw,1.35rem);font-weight:800;line-height:1.24}
-.distance-quote figcaption{margin-top:0;font-size:var(--small);line-height:1.3;color:#4a4947;white-space:nowrap}
+.distance-quote figcaption{margin-top:0;font-size:var(--small);line-height:1.3;color:#3c5578;white-space:nowrap}
 .distance .lane-2{display:block;height:clamp(220px,24vw,380px);padding:0}
 /* The photographs: a strip the visitor scrolls sideways by hand (swipe, trackpad, drag or the two buttons). It never
    ends (site.js lays the set three times and steps back to the middle copy whenever it comes to rest), London and
@@ -515,7 +515,7 @@ html:not(.js) .film-pause{display:none}
 .pick button[aria-pressed="true"]{opacity:1;cursor:default}
 .pick button[aria-pressed="true"]::after{transform:scaleX(1)}
 .step{right:var(--m);display:none}
-.step-count{align-self:center;padding-inline:.5em .1em;color:#ddd;font:500 .875rem/1 var(--text-face);font-variant-numeric:tabular-nums;white-space:nowrap}
+.step-count{align-self:center;padding-inline:.5em .1em;color:rgb(244 243 239 / .82);font:500 .875rem/1 var(--text-face);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:360px){.step-count{font-size:.8125rem;padding-inline:.3em 0}}
 .step button{width:44px;display:grid;place-items:center;padding:0;transition:background-color .18s,color .18s}
 .step svg{width:18px;height:18px}
@@ -579,7 +579,7 @@ html:not(.js) .film-pause{display:none}
   margin-top:0;
   font-size:var(--small);
   line-height:1.3;
-  color:#c6c5c3;
+  color:rgb(244 243 239 / .8);
   white-space:nowrap;
 }
 .barcelona-quote figcaption a {
@@ -645,7 +645,7 @@ html:not(.js) .film-pause{display:none}
 .barcelona .gitlog {
   font-size:clamp(.8125rem,calc(.92vw + .09375rem),1rem);
   line-height:1.5;
-  color:#d4d3d1;
+  color:rgb(244 243 239 / .84);
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
@@ -700,7 +700,7 @@ html:not(.js) .film-pause{display:none}
 .runway-sub {
   margin-top:clamp(10px,1vw,16px);
   font-size:var(--story-copy);
-  color:#4a4947;
+  color:#3c5578;
 }
 .runway-london-track {
   margin-top:clamp(28px,3.4vw,52px);
@@ -748,7 +748,7 @@ html:not(.js) .film-pause{display:none}
   font-size:clamp(.9375rem,1.12vw,1.125rem);
   font-weight:500;
   line-height:1.25;
-  color:#4a4947;
+  color:#3c5578;
 }
 .runway-label {
   margin-top:.16em;
@@ -826,7 +826,7 @@ html:not(.js) .film-pause{display:none}
   text-align:right;
 }
 .runway-sf .runway-date {
-  color:#c6c5c3;
+  color:rgb(244 243 239 / .8);
 }
 
 @media (max-width:900px) {
@@ -917,7 +917,7 @@ html:not(.js) .film-pause{display:none}
   justify-content:space-between;
   gap:8px var(--gap);
   padding-block:clamp(44px,5.2vw,84px) clamp(24px,2.8vw,44px);
-  border-bottom:1px solid #c2beb7;
+  border-bottom:1px solid rgb(19 17 209 / .22);
 }
 .sf-heading .h {
   font-size:var(--section-title);
@@ -993,7 +993,7 @@ html:not(.js) .film-pause{display:none}
 .relay-board .sub {
   margin-top:clamp(14px,1.5vw,24px);
   font-size:var(--story-copy);
-  color:#d4d3d1;
+  color:rgb(244 243 239 / .84);
 }
 .board {
   width:100%;
@@ -1021,7 +1021,7 @@ html:not(.js) .film-pause{display:none}
   padding-bottom:clamp(10px,1vw,14px);
   font-size:clamp(.9375rem,1.08vw,1.0625rem);
   font-weight:500;
-  color:#c6c5c3;
+  color:rgb(244 243 239 / .8);
 }
 .board tbody th,
 .board tbody td {
@@ -1041,7 +1041,7 @@ html:not(.js) .film-pause{display:none}
   white-space:nowrap;
 }
 .board tr.is-stationary .board-status {
-  color:#c6c5c3;
+  color:rgb(244 243 239 / .78);
 }
 .board-note {
   margin-top:clamp(24px,2.6vw,38px);
@@ -1069,7 +1069,7 @@ html:not(.js) .film-pause{display:none}
 }
 .raceday-steps > li {
   padding-top:clamp(14px,1.5vw,22px);
-  border-top:1px solid #c2beb7;
+  border-top:1px solid rgb(19 17 209 / .22);
 }
 .raceday-steps h4 {
   margin:0;
@@ -1096,7 +1096,7 @@ html:not(.js) .film-pause{display:none}
   margin-top:clamp(24px,2.8vw,40px);
   font-size:var(--small);
   line-height:1.35;
-  color:#4a4947;
+  color:#3c5578;
 }
 
 @media (max-width:900px) {
@@ -1165,7 +1165,7 @@ html:not(.js) .film-pause{display:none}
   position:absolute;
   inset:0;
   pointer-events:none;
-  background:linear-gradient(90deg,transparent 52%,rgb(21 23 28 / 45%) 72%,rgb(21 23 28 / 90%) 86%,var(--ink) 100%);
+  background:linear-gradient(90deg,transparent 52%,rgb(19 17 209 / 45%) 72%,rgb(19 17 209 / 90%) 86%,var(--ink) 100%);
 }
 .closing-body {
   position:relative;
@@ -1178,7 +1178,7 @@ html:not(.js) .film-pause{display:none}
   margin-bottom:clamp(16px,2vw,28px);
   font-size:clamp(.8125rem,calc(.92vw + .09375rem),1rem);
   line-height:1.5;
-  color:#d4d3d1;
+  color:rgb(244 243 239 / .84);
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
@@ -1244,7 +1244,7 @@ html:not(.js) .film-pause{display:none}
 .closing-contact .mail {
   font-size:var(--story-copy);
   font-weight:500;
-  color:#e5e4e1;
+  color:#f4f3ef;
   text-decoration:none;
 }
 .closing-contact .mail:hover,
@@ -1276,7 +1276,7 @@ html:not(.js) .film-pause{display:none}
     object-position:34% 28%;
   }
   .closing-photo::after {
-    background:linear-gradient(180deg,transparent 56%,rgb(21 23 28 / 55%) 80%,var(--ink) 100%);
+    background:linear-gradient(180deg,transparent 56%,rgb(19 17 209 / 55%) 80%,var(--ink) 100%);
   }
   .closing-body {
     justify-self:stretch;
@@ -1308,7 +1308,7 @@ html:not(.js) .film-pause{display:none}
   margin:0 0 .65em;
   font-size:var(--small);
   font-weight:500;
-  color:#c6c5c3;
+  color:rgb(244 243 239 / .78);
 }
 .foot-col > a, .foot-details > a, .foot-details .mail {
   font-size:clamp(1.25rem,1.5vw,1.5rem);
