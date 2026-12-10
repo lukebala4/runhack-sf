@@ -987,13 +987,13 @@ html:not(.js) .film-pause{display:none}
   flex-direction:column;
   justify-content:center;
   padding:clamp(40px,4.8vw,74px) var(--m) clamp(36px,4.2vw,60px) clamp(28px,4vw,64px);
-  background:var(--blue);
+  background:var(--ink);
   color:#fff;
 }
 .relay-board .sub {
   margin-top:clamp(14px,1.5vw,24px);
   font-size:var(--story-copy);
-  color:rgb(244 243 239 / .84);
+  color:#d4d3d1;
 }
 .board {
   width:100%;
@@ -1021,7 +1021,7 @@ html:not(.js) .film-pause{display:none}
   padding-bottom:clamp(10px,1vw,14px);
   font-size:clamp(.9375rem,1.08vw,1.0625rem);
   font-weight:500;
-  color:rgb(244 243 239 / .8);
+  color:#c6c5c3;
 }
 .board tbody th,
 .board tbody td {
@@ -1041,7 +1041,7 @@ html:not(.js) .film-pause{display:none}
   white-space:nowrap;
 }
 .board tr.is-stationary .board-status {
-  color:rgb(244 243 239 / .78);
+  color:#c6c5c3;
 }
 .board-note {
   margin-top:clamp(24px,2.6vw,38px);
