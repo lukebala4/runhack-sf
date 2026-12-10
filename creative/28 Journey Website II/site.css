@@ -1139,7 +1139,7 @@ html:not(.js) .film-pause{display:none}
   align-items:center;
   isolation:isolate;
   overflow:hidden;
-  background:var(--ink);
+  background:var(--blue);
   color:#fff;
 }
 .closing-photo,
@@ -1165,7 +1165,7 @@ html:not(.js) .film-pause{display:none}
   position:absolute;
   inset:0;
   pointer-events:none;
-  background:linear-gradient(90deg,transparent 52%,rgb(21 23 28 / 45%) 72%,rgb(21 23 28 / 90%) 86%,var(--ink) 100%);
+  background:linear-gradient(90deg,transparent 52%,rgb(19 17 209 / 45%) 72%,rgb(19 17 209 / 90%) 86%,var(--blue) 100%);
 }
 .closing-body {
   position:relative;
@@ -1178,7 +1178,7 @@ html:not(.js) .film-pause{display:none}
   margin-bottom:clamp(16px,2vw,28px);
   font-size:clamp(.8125rem,calc(.92vw + .09375rem),1rem);
   line-height:1.5;
-  color:#d4d3d1;
+  color:rgb(244 243 239 / .84);
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
@@ -1244,7 +1244,7 @@ html:not(.js) .film-pause{display:none}
 .closing-contact .mail {
   font-size:var(--story-copy);
   font-weight:500;
-  color:#e5e4e1;
+  color:#f4f3ef;
   text-decoration:none;
 }
 .closing-contact .mail:hover,
@@ -1276,7 +1276,7 @@ html:not(.js) .film-pause{display:none}
     object-position:34% 28%;
   }
   .closing-photo::after {
-    background:linear-gradient(180deg,transparent 56%,rgb(21 23 28 / 55%) 80%,var(--ink) 100%);
+    background:linear-gradient(180deg,transparent 56%,rgb(19 17 209 / 55%) 80%,var(--blue) 100%);
   }
   .closing-body {
     justify-self:stretch;
