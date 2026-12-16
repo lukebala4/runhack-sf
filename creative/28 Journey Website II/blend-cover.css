@@ -43,8 +43,10 @@ main [tabindex="-1"]:focus,.opening:focus{outline:0}
 .runway .runway-fill{background:#e1efff;box-shadow:0 0 5px #70a7ff,0 0 16px #325bff}
 .runway .runway-rail-sf .runway-dot{box-shadow:0 0 7px #9ecaff,0 0 21px 3px #2256ff}
 @media(max-width:680px){
-  .runway .runway-stops-sf::before{background:#8bafff91;box-shadow:0 0 9px #3d65ff}
-  .runway .runway-stops-sf li::before{box-shadow:0 0 6px #bedcff,0 0 17px 2px #2256ff}
+  .runway .runway-stops-sf li:has(+ .is-done)::after{
+    width:3px;background:#e1efff;box-shadow:0 0 5px #70a7ff,0 0 16px #325bff
+  }
+  .runway .runway-stops-sf .is-done::before{box-shadow:0 0 6px #bedcff,0 0 17px 2px #2256ff}
 }
 .tour-ui .partnership{min-height:44px;display:flex;align-items:center}
 .tour-ui .mast .where{

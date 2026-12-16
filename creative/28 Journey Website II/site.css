@@ -846,21 +846,23 @@ html:not(.js) .film-pause{display:none}
     display:none;
   }
   .runway-stops-sf {
+    --stop-gap:16px;
     display:grid;
     grid-template-columns:1fr;
-    gap:24px;
+    gap:var(--stop-gap);
     margin-top:0;
     padding-left:24px;
-    position:relative;
   }
-  .runway-stops-sf::before {
+  /* Connect each marker to the next, even if its label wraps. */
+  .runway-stops-sf li:not(:last-child)::after {
     content:"";
     position:absolute;
-    left:6px;
-    top:8px;
-    bottom:8px;
+    left:-17px;
+    top:calc(.35em + 7px);
+    transform:translateX(-50%);
+    height:calc(100% + var(--stop-gap));
     width:2px;
-    background:rgba(255,255,255,.32);
+    background:#88a9ff66;
   }
   .runway-stops-sf li:nth-child(1),
   .runway-stops-sf li:nth-child(2),
@@ -872,6 +874,7 @@ html:not(.js) .film-pause{display:none}
   .runway-stops-sf li::before {
     content:"";
     position:absolute;
+    z-index:1;
     left:-24px;
     top:.35em;
     width:14px;
