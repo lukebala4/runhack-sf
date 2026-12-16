@@ -68,10 +68,6 @@
 .runway .runway-photo img{aspect-ratio:2/1}
 .runway .runway-sf{padding-block:clamp(32px,3.8vw,64px)}
 .runway .runway-sf-track{margin-top:clamp(24px,2.8vw,44px)}
-@media(max-width:680px){
- .runway .runway-stops-sf{gap:16px}
-}
-
 /* The SF link is an entry point in its own right. */
 .sf-actions{margin-top:1.2em;gap:1.65em}
 .sf-actions a{font-size:clamp(16px,1.24vw,22px);font-weight:600}
