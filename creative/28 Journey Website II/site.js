@@ -103,10 +103,19 @@ for(const dialog of all('dialog')){
     if(e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom) dialog.close();
   });
 }
-all('[data-open]').forEach(btn=>btn.onclick=e=>{e.preventDefault();openDialog(byId(btn.dataset.open))});
+all('[data-open]').forEach(btn=>btn.onclick=e=>{
+  e.preventDefault();
+  const dialog=byId(btn.dataset.open);
+  if (btn.dataset.entry==='independent') {
+    dialog.dataset.entry=btn.dataset.entry;
+    one('.invite-summary',dialog).textContent='We’ll email you when independent entries open. Apply solo or with two teammates.';
+  }
+  openDialog(dialog);
+});
+
 
 let images=[],index=0;
-const count=(i,total)=>String(i+1).padStart(2,'0')+' / '+total;
+const count=(i,total)=>String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
 function showPhoto(i){
   index=(i+images.length)%images.length;
   const src=images[index];
@@ -128,7 +137,23 @@ picture.addEventListener('touchend',e=>{
   if(Math.abs(dx)>50)showPhoto(index+(dx<0?1:-1));
 },{passive:true});
 
-const sections={rule:'The rule',london:'London',impact:'Impact',barcelona:'Barcelona','san-francisco':'San Francisco'};
+// The awards photos use the same swipe and keyboard controls as both city reels.
+const awards=all('.celebrations button');
+awards.forEach((button,i)=>button.addEventListener('click',()=>{
+  images=awards.map(item=>one('img',item));
+  showPhoto(i);
+  openDialog(picture);
+}));
+
+// Keep shared links from before the guide and stories moved off the homepage.
+const oldLocations=new Map([
+  ['#timeline','#san-francisco'],['#timeline-heading','#san-francisco'],
+  ['#questions','#race-day'],['#numbers','#impact'],['#distance','#impact'],
+  ['#sauna','blog.html#london'],['#leaderboard','mechanics.html#leaderboard']
+]);
+if(oldLocations.has(location.hash))location.replace(oldLocations.get(location.hash));
+
+const sections={rule:'The rule',london:'London',barcelona:'Barcelona','san-francisco':'San Francisco'};
 function displaySection(id){
   where.hidden=!id;
   where.textContent=sections[id] || '';
@@ -153,7 +178,7 @@ function closeNavigation(){
 all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   if(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || a.dataset.open)return;
   closeNavigation();
-  if(!a.closest('.names,.earth,.menu-main,.finish,.partnership,.intro,.brand,.photo-link,.closing-actions,.chapter-jump,.race-answers,.relay-kinds,.sf-actions'))return;
+  if(!a.closest('.names,.earth,.menu-main,.finish,.partnership,.intro,.brand,.photo-link,.closing-actions,.chapter-jump,.race-answers'))return;
   const dest=byId(a.hash.slice(1));
   if(!dest)return;
   e.preventDefault();
@@ -202,7 +227,7 @@ function markChapter(){
   if(activeMenuId===id)return;
   activeMenuId=id;
   for(const a of menuLinks){
-    if(id && a.hash==='#'+id)a.setAttribute('aria-current','location');
+    if(id && a.pathname===location.pathname && a.hash==='#'+id)a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
   }
 }
@@ -261,7 +286,7 @@ markChapter();
     second.textContent = 'the list';
     summary.textContent = duplicate
       ? 'You’re already signed up. We’ll email you when entries open.'
-      : intro[2];
+      : 'We’ll email you when entries open.';
     heading.focus();
   }
 
@@ -285,7 +310,7 @@ markChapter();
       const response = await fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: address, website: website.value, source: location.hostname + location.pathname }),
+        body: JSON.stringify({ email: address, website: website.value, source: location.hostname + location.pathname + (dialog.dataset.entry ? '#' + dialog.dataset.entry : '') }),
         signal: request.signal
       });
       const result = await response.json();
@@ -330,6 +355,7 @@ markChapter();
     form.reset();
     form.hidden = false;
     invite.hidden = fallback.hidden = true;
+    delete dialog.dataset.entry;
     [first.textContent, second.textContent, summary.textContent] = intro;
     dialog.scrollTop = 0;
   });
@@ -365,7 +391,9 @@ function openEmailOptions(kind){
   emailApp.href=`mailto:${recipient}?subject=${title}&body=${nativeText}`;
   openDialog(emailOptions);
 }
-one('.sponsor-contact').addEventListener('click',()=>openEmailOptions('sponsor'));
+for(const button of all('button[data-contact]')){
+  button.addEventListener('click',()=>openEmailOptions(button.dataset.contact));
+}
 for(const contact of all('a[href^="mailto:runninghackathon@gmail.com"]')){
   if(contact===emailApp)continue;
   contact.setAttribute('aria-haspopup','dialog');

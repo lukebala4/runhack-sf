@@ -60,13 +60,4 @@
     sync();
   }
 
-  // the highlighter on the press clipping is drawn once
-  const clip = document.querySelector('.clip');
-  if (clip && io) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { clip.classList.add('seen'); o.disconnect(); } }, { threshold: 0.6 }).observe(clip);
-  else if (clip) clip.classList.add('seen');
-
-  // the hedgehog runs in once, when its lane has come on screen
-  const lane = document.querySelector('.hogrun');
-  if (lane && io) { lane.classList.add('ready'); new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { lane.classList.add('run'); o.disconnect(); } }, { threshold: 0.6 }).observe(lane); }
-
 })();

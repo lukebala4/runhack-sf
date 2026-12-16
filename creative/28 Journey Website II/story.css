@@ -38,20 +38,19 @@
 }
 
 /* Chapter links and race stories. */
-.rule .section-heading,.sf-actions,.chapter-jump,.sf-actions button{
+.rule .section-heading,.chapter-jump{
   display:flex;align-items:center;
 }
 .rule .section-heading{justify-content:space-between;gap:16px}
-.chapter-jump,.sf-actions button,.sf-actions a{
+.chapter-jump{
   color:var(--blue);font:650 clamp(16px,1.43vw,22px)/1.14 var(--text-face);
   letter-spacing:-.02em;gap:.55em;
 }
-.chapter-jump,.sf-actions button,.sf-actions a{
+.chapter-jump{
   min-height:44px;border:0;background:none;padding:0;text-decoration:none;cursor:pointer;
 }
-.sf-actions a{display:inline-flex;align-items:center}
-.chapter-jump .arr,.sf-actions .arr{width:1.65em;flex-shrink:0}
-.chapter-jump:hover,.sf-actions :is(a,button):hover{text-decoration:underline;text-underline-offset:.21em}
+.chapter-jump .arr{width:1.65em;flex-shrink:0}
+.chapter-jump:hover{text-decoration:underline;text-underline-offset:.21em}
 @media(max-width:700px){
  .chapter-jump{font-size:15px}
  .chapter-jump .arr{width:1.35em}
@@ -62,21 +61,6 @@
 }
 
 
-/* Keep the timeline type full size and take the extra height out of the gaps. */
-.runway .runway-london-body{padding-block:clamp(26px,3.4vw,56px)}
-.runway .runway-london-track{margin-top:clamp(22px,2.7vw,44px)}
-.runway .runway-photo img{aspect-ratio:2/1}
-.runway .runway-sf{padding-block:clamp(32px,3.8vw,64px)}
-.runway .runway-sf-track{margin-top:clamp(24px,2.8vw,44px)}
-/* The SF link is an entry point in its own right. */
-.sf-actions{margin-top:1.2em;gap:1.65em}
-.sf-actions a{font-size:clamp(16px,1.24vw,22px);font-weight:600}
-.relay-choose .relay-copy{padding-top:clamp(28px,3.45vw,65px);padding-bottom:clamp(18px,2.2vw,42px)}
-.relay-choose .relay-copy .sub,.relay-choose .relay-kinds dd{max-width:36ch}
-.relay-choose .relay-kinds{margin-top:1.3em;gap:1em}
-.relay-kinds a{color:var(--blue);text-decoration:underline;text-underline-offset:.15em}
-.relay-choose .relay-photo{flex:1;display:flex;align-items:stretch}
-.relay-choose .relay-photo img{height:auto;object-fit:cover}
 .race-faq{display:grid;grid-template-columns:5fr 7fr;align-items:start;border-top:1px solid #c2beb7;gap:var(--gap);padding-block:clamp(42px,5.6vw,100px)}
 .race-faq .h{font-size:var(--story-title);margin:0}
 .race-faq p{font-size:var(--story-copy);line-height:1.42;max-width:54ch;text-wrap:pretty}
