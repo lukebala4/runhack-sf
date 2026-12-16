@@ -1,3 +1,41 @@
+/* Light along the upper edge, with a dark base for white type. */
+:root{
+  --night:#06091a;
+  --night-panel:
+    radial-gradient(ellipse 42% 68% at 77% -14%,#377fff70 0%,#1c3dff42 38%,transparent 88%),
+    linear-gradient(115deg,#070b1f 15%,#0c143d 70%,#06091a);
+  --night-rim:inset 0 0 0 1px #95baff52,inset 0 2px 13px #467bff28;
+  --night-shadow:var(--night-rim),0 0 36px #153bf333,0 20px 90px #0009;
+}
+.tour-ui .mast.solid{
+  background:radial-gradient(ellipse 44% 130% at 22% -35%,#548dffad,transparent 85%),
+    linear-gradient(112deg,#0e1f97,#1311d1 54%,#0b1668);
+  box-shadow:inset 0 0 0 1px #91bfff6b,inset 0 2px 9px #83abff57,0 2px 12px #132dff24;
+}
+.tour-ui .partnership{min-height:44px;display:flex;align-items:center}
+.tour-ui .mast .where{
+  margin:0 auto 0 18px;padding-left:18px;border-left:1px solid #ffffff66;
+  min-height:0;font:800 18px/1.15 var(--display-face);
+}
+html:has(#directory[open]){overflow:hidden;scrollbar-gutter:stable}
+html:has(#directory[open]) .mast{visibility:hidden}
+.tour-ui :is(.mast,.menu-top){text-transform:none;font-size:clamp(14px,1.02vw,18px)}
+.tour-ui .actions{font-size:inherit}
+.tour-ui .menu-art img[data-city="barcelona"]{object-position:50% 19%}
+@media (max-width:450px){
+ .tour-ui .actions,.tour-ui .menu-top{font-size:13px}
+ .tour-ui .actions{gap:clamp(9px,3.3vw,16px)}
+ .tour-ui .mast [data-open="directory"]{width:clamp(84px,26vw,110px);padding-inline:13px}
+ .tour-ui .actions button[data-open="waitlist"]{gap:4px}
+}
+@media(max-width:369px){
+ .tour-ui .actions .arr{display:none}
+ .tour-ui .brand img{width:52px}
+}
+@media(max-width:370px){
+ .tour-ui .actions{font-size:12px;gap:9px}
+ .tour-ui .mast [data-open="directory"]{width:77px;padding-inline:10px}
+}
 /* Open in place, keeping Close under the same pointer as Menu. */
 .tour-ui #directory{
   width:var(--nav-width);height:auto;--spread-x:0px;

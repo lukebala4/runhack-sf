@@ -19,7 +19,7 @@ const FILES = [
   ...PUBLIC_PAGES, 'privacy.html', 'sign-up.html', 'type/lettering.css', 'site.css',
   'blend.css', 'blend-cover.css', 'leaderboard.css', 'finish.css', 'globe.css',
   'invitation.css', 'relay.css', 'story.css', 'directory.css', 'chapter.css', 'edition.css',
-  'site.js', 'chapters.js', 'globe.js', 'globe-land.js', 'mechanics.js',
+  'site.js', 'dialogs.js', 'directory.js', 'chapters.js', 'globe.js', 'globe-land.js', 'mechanics.js',
 ];
 const STATIC_FILES = ['atlas.svg', 'type/run-hack-display.woff2', 'type/run-hack-display-italic.woff2', 'favicon.ico', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png'];
 
@@ -101,6 +101,24 @@ function bundleStyles(name) {
 const versioned = name => name + '?v=' + createHash('sha256').update(built(name)).digest('hex').slice(0, 12);
 const styles = /<link rel="stylesheet" href="([^"]+\.css)">/g;
 const home = built('index.html');
+// Keep one menu across the three pages. The standalone article sources retain
+// their simple link bar when opened outside the site build.
+function withNavigation(name) {
+  const mast = home.match(/<header class="mast">[\s\S]*?<\/header>/)?.[0];
+  const dialog = home.match(/<dialog id="directory"[\s\S]*?<\/dialog>/)?.[0];
+  const waitlist = home.match(/<dialog id="waitlist"[\s\S]*?<\/dialog>/)?.[0];
+  const article = built(name);
+  const fallback = /<header class="sitebar">[\s\S]*?<\/header>/;
+  if (!mast || !dialog || !waitlist || !fallback.test(article)) fail(`${name}: missing navigation markup`);
+  const label = name === 'mechanics.html' ? 'Rules &amp; judging' : 'Race stories';
+  const nav = [mast, dialog, waitlist].join('\n')
+    .replace('<span class="where" hidden></span>', `<span class="where">${label}</span>`)
+    .replaceAll('href="#cities"', 'href="./"')
+    .replaceAll('href="#', 'href="./#')
+    .replaceAll(`href="${name}#`, 'href="#')
+    .replaceAll('href="mechanics.html"', name === 'mechanics.html' ? 'href="#relay"' : 'href="mechanics.html"');
+  return article.replace(fallback, `<div class="tour-ui">${nav}</div>`);
+}
 const links = [...home.matchAll(styles)];
 if (!links.length) fail('no homepage stylesheets found');
 // Keep the existing cascade, including the scoped cover and footer styles.
@@ -112,7 +130,7 @@ const bundledHome = home.replace(styles, (tag, name, offset) => offset === links
 // Version the final CSS and JS after all source paths and globe imports have been rewritten.
 const localResource = /(<(?:link|script)\b[^>]*?\s(?:href|src)="\/?)([\w./-]+\.(?:css|js))(?:\?[^"]*)?"/g;
 for (const name of PUBLIC_PAGES) {
-  const page = name === 'index.html' ? bundledHome : built(name);
+  const page = name === 'index.html' ? bundledHome : withNavigation(name);
   const html = page.replace(localResource, (_, prefix, file) => prefix + versioned(file) + '"');
   fs.writeFileSync(output(name), html);
 }

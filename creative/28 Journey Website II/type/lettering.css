@@ -35,7 +35,7 @@ body { letter-spacing:normal; }
   font-weight:800;
   font-synthesis:none;
 }
-#rule-heading, #london-heading, .wordmark-cut, .result strong, .btn.sponsor {
+#london-heading, .wordmark-cut, .result strong, .btn.sponsor {
   font-feature-settings:"ss01" 1;
 }
 .bar-nav, .menu-here {

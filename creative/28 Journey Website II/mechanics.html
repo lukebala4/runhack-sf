@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#070a1d">
-  <title>How the Running Hackathon works | San Francisco</title>
+  <title>Relay rules and judging | Running Hackathon San Francisco</title>
   <meta name="description" content="How teams of three build software by voice in a relay, how handovers work and how the San Francisco finalists and winners are chosen.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://www.runninghackathon.com/mechanics.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Running Hackathon">
-  <meta property="og:title" content="How the Running Hackathon works | San Francisco">
+  <meta property="og:title" content="Relay rules and judging | Running Hackathon San Francisco">
   <meta property="og:description" content="How teams of three build software by voice in a relay, how handovers work and how the San Francisco finalists and winners are chosen.">
   <meta property="og:url" content="https://www.runninghackathon.com/mechanics.html">
   <meta property="og:image" content="https://www.runninghackathon.com/assets/journey/evening-lap-1920.webp">
@@ -24,6 +24,11 @@
   <link rel="stylesheet" href="leaderboard.css">
   <script defer src="mechanics.js"></script>
   <link rel="stylesheet" href="edition.css">
+  <link rel="stylesheet" href="blend.css">
+  <link rel="stylesheet" href="invitation.css">
+  <link rel="stylesheet" href="relay.css">
+  <link rel="stylesheet" href="directory.css">
+  <script defer src="dialogs.js"></script><script defer src="directory.js"></script>
 </head>
 <body class="mechanics" id="top">
   <a class="skip" href="#content">Skip to content</a>
@@ -37,22 +42,22 @@
       <img src="../../assets/journey/evening-lap-1920.webp" alt="The London pack on the floodlit track." width="1920" height="1080" fetchpriority="high">
       <div>
         <p>San Francisco &nbsp; April 2027</p>
-        <h1>How it works</h1>
-        <p>Three teammates, one project and 5½ hours on the clock.</p>
+        <h1>Rules &amp; judging</h1>
+        <p>Three teammates. One project. You have 5½ hours to build it by voice while you run.</p>
       </div>
     </header>
     <nav class="contents" aria-label="Race mechanics">
-      <a href="#relay">The relay</a><a href="#leaderboard">Leaderboard</a><a href="#judging">Judging</a>
+      <a href="#relay">Relay rules</a><a href="#leaderboard">Leaderboard</a><a href="#judging">Judging</a>
     </nav>
-    <section class="spread rules" id="relay" aria-labelledby="runner-title">
+    <section class="spread rules" id="relay" tabindex="-1" aria-labelledby="runner-title">
       <div class="text">
         <h2 id="runner-title">One runner at a time</h2>
         <h3>Before the first lap</h3>
-        <p>Pick a project, decide who runs first and agree on the first feature to build.</p>
+        <p>Agree on a project, the first feature and who runs the opening lap.</p>
         <h3>On the track</h3>
-        <p>Only the runner can prompt the AI, by voice on a phone. They can check the result and talk through a fix. The other two teammates can plan the next move, but they can’t edit the project.</p>
+        <p>Only the runner can prompt the AI. Speak into your phone, check the result and talk through a fix. Your teammates can plan the next move from the sidelines, but they can’t edit the project.</p>
         <h3>Changing runners</h3>
-        <p>Tell the next runner what works and what broke. Nobody can prompt during the exchange. Once your teammate is running, they pick up the same project where you left off.</p>
+        <p>Stop prompting when you stop running. Tell your teammate what works and what broke. They can pick up the same project as soon as they start running.</p>
         <details>
           <summary>How fast does a lap have to be?</summary>
           <p>We’ll confirm the San Francisco pace rule when entries open. In London, a 400 m lap had to take 2 minutes 48 seconds or less, a pace of 7:00/km. Walking paused the build.</p>
@@ -62,18 +67,18 @@
         <img src="../../assets/journey/strip/london-building-by-voice-1440.webp" width="960" height="1440" alt="A London runner speaks into the phone on a lap." loading="lazy">
       </figure>
     </section>
-    <section class="board-scene" id="leaderboard" aria-labelledby="board-heading">
+    <section class="board-scene" id="leaderboard" tabindex="-1" aria-labelledby="board-heading">
       <div>
         <div class="text">
           <h2 id="board-heading">The leaderboard</h2>
-          <p>Company and independent teams share one board. Your rank comes from the distance all three runners cover together.</p>
+          <p>Company and independent teams share one board, ranked by distance. To pick the finalists, judges also look at what you built.</p>
         </div>
         <div class="snapshots" role="group" aria-label="Show a moment in the example race" hidden>
           <button type="button" data-phase="run" aria-pressed="true" aria-controls="example">Running</button>
           <button type="button" data-phase="swap" aria-pressed="false" aria-controls="example">Handover</button>
           <button type="button" data-phase="finish" aria-pressed="false" aria-controls="example">Finish</button>
         </div>
-        <p class="explanation" id="explain" aria-live="polite">Last Lap leads by 900 metres. Their runner can prompt the AI. False Start is changing runners, so their build is paused.</p>
+        <p class="explanation" role="status" aria-atomic="true"><span class="sr" id="announcement"></span><span id="explain">Last Lap leads by two laps. False Start is changing runners, so their build is paused.</span></p>
       </div>
       <div class="relay-board" id="example">
         <div class="standings">
@@ -83,41 +88,48 @@
             <colgroup><col class="position"><col class="team"><col class="project"><col class="distance-run"><col class="state"></colgroup>
             <thead><tr><th scope="col">Rank</th><th scope="col">Team</th><th class="project" scope="col">Build</th><th scope="col">Distance</th><th scope="col">Status</th></tr></thead>
             <tbody>
-              <tr><td>1</td><th scope="row">Last Lap<span>Independent</span></th><td class="project">Pace predictor</td><td>15.1 km</td><td class="running">Running</td></tr>
-              <tr><td>2</td><th scope="row">Outpost<span>Company</span></th><td class="project">AI run coach</td><td>14.2 km</td><td class="running">Running</td></tr>
-              <tr><td>3</td><th scope="row">Switchyard<span>Company</span></th><td class="project">Voice browser</td><td>13.9 km</td><td class="running">Running</td></tr>
-              <tr><td>4</td><th scope="row">False Start<span>Independent</span></th><td class="project">Hill finder</td><td>12.6 km</td><td>Handover</td></tr>
+              <tr><td>1</td><th scope="row">Last Lap<span>Independent</span></th><td class="project">Pace predictor</td><td>10.0 km</td><td class="running">Running</td></tr>
+              <tr><td>2</td><th scope="row">Outpost<span>Company</span></th><td class="project">AI run coach</td><td>9.2 km</td><td class="running">Running</td></tr>
+              <tr><td>3</td><th scope="row">Switchyard<span>Company</span></th><td class="project">Voice browser</td><td>8.8 km</td><td class="running">Running</td></tr>
+              <tr><td>4</td><th scope="row">False Start<span>Independent</span></th><td class="project">Hill finder</td><td>8.4 km</td><td>Handover</td></tr>
             </tbody>
           </table>
+          <p class="lap-note">Each lap counts for 400 m.</p>
         </div>
       </div>
+      <a class="judging-link" href="#judging">How judging works <span aria-hidden="true">↓</span></a>
     </section>
-    <section class="spread review" id="judging" aria-labelledby="judging-title">
+    <section class="spread review" id="judging" tabindex="-1" aria-labelledby="judging-title">
       <figure class="feature">
         <img src="../../assets/journey/strip/pitch-on-track-960.webp" width="960" height="640" alt="A London finalist pitches their project from the track." loading="lazy">
         <figcaption>London finals, August 2026</figcaption>
       </figure>
       <div class="text">
         <h2 id="judging-title">How do you win?</h2>
-        <h3>At the cutoff</h3>
-        <p>Time’s up at 5½ hours. Your distance and build freeze together. Judges review the version you finished with.</p>
-        <h3>Distance and build quality</h3>
-        <p>A team that runs fewer laps can still make the final with a stronger product.</p>
-        <p>San Francisco’s scoring weights and tie-break rules are still to be confirmed.</p>
+        <h3>Making the final</h3>
+        <p>After 5½ hours, your distance and project freeze. Judges weigh the kilometres you ran and the quality of your build to pick five finalists. A stronger project can make up for fewer laps.</p>
+        <h3>On stage</h3>
+        <p>All five finalists demo what they built. The judges choose one company team and one independent team to win.</p>
+        <p class="scoring-note">San Francisco’s scoring weights and tie-break rules are still to be confirmed.</p>
         <details>
-          <summary>How did London score it?</summary>
-          <p>In London we added the judges’ average build score to the team’s kilometres and divided by two.</p>
-          <p>For example, a team with 40 km and a build score of 60 would score 50. A team with 36 km and a build score of 68 would finish ahead on 52.</p>
+          <summary id="london-scoring">How did London score it?</summary>
+          <p>In London we added each team’s kilometres to its average build score and divided by two. Here’s how that would work for the two company teams in the example race.</p>
+          <table class="scores">
+            <caption class="sr">Example finish using the London formula</caption>
+            <thead><tr><th scope="col">Team</th><th scope="col">Km</th><th scope="col">Build</th><th scope="col">Score</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Outpost</th><td>49.6</td><td>60</td><td>54.8</td></tr>
+              <tr><th scope="row">Switchyard</th><td>46.4</td><td>68</td><td>57.2</td></tr>
+            </tbody>
+          </table>
+          <p>Switchyard ran eight fewer laps and still finished ahead on points.</p>
         </details>
-        <h3>Five demos, two winners</h3>
-        <p>Five finalists show their work on stage. One company team and one independent team take home the awards.</p>
-        <a class="inline-link" href="./#san-francisco">Enter San Francisco <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
   <footer>
     <div><h2>San Francisco<sup>03</sup></h2><p>April 2027</p></div>
-    <a href="./#san-francisco" class="lit">Choose your team <span aria-hidden="true">↗</span></a>
+    <a href="./#san-francisco" class="lit">How to enter <span aria-hidden="true">↗</span></a>
     <nav aria-label="Site links">
       <a href="./">Home</a>
       <a href="blog.html">Race stories</a>

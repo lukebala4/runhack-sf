@@ -1,7 +1,8 @@
 /* The guide and the two photo essays share the same typography and top bar. */
 :root{--navy:#070a1d;--ink:#15171c;--cream:#f4f3ef;--gutter:max(5vw,calc((100vw - 1440px)/2));--space:clamp(38px,5vw,94px);--blue:#1311d1}
 *{box-sizing:border-box}
-html{scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
+html{scroll-padding-top:calc(66px + env(safe-area-inset-top));-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);font:500 clamp(17px,1.32vw,22px)/1.48 var(--text-face);color:var(--ink);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,figure,blockquote{margin:0}
 img{display:block;width:100%;height:auto}
@@ -9,7 +10,10 @@ a{color:inherit;text-decoration:none}
 nav a:hover,.sitebar a:not(.lit):hover{text-decoration:underline;text-underline-offset:.28em}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #6197ff;outline-offset:4px}
 .sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-.skip:focus{position:fixed;z-index:5;inset:5px auto auto 10px;background:white;color:var(--ink);padding:12px}
+.skip:focus{position:fixed;z-index:12;inset:5px auto auto 10px;background:white;color:var(--ink);padding:12px}
+.tour-ui #waitlist .jump figcaption{color:white;margin:0}
+.tour-ui .mast{background:linear-gradient(100deg,#080a1bf5,#0c1234f2 82%,#10216a);box-shadow:var(--night-rim),0 5px 20px #03091f24}
+.tour-ui .mast a:focus-visible,.tour-ui .mast button:focus-visible,.tour-ui #directory :focus-visible{outline-color:white}
 .sitebar{
   position:fixed;z-index:4;inset:calc(12px + env(safe-area-inset-top)) 1.6vw auto;
   display:flex;align-items:center;gap:clamp(17px,2.2vw,36px);min-height:60px;
@@ -38,8 +42,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #61
 sup{vertical-align:top;font-size:.33em;position:relative;top:.3em;letter-spacing:0}
 .splash p{font-size:clamp(16px,1.6vw,26px);line-height:1.24;text-wrap:balance}
 .splash p:last-child{font-size:clamp(19px,1.9vw,34px);max-width:44ch}
-.contents{display:flex;align-items:center;gap:clamp(24px,3vw,50px);padding:8px var(--gutter);background:var(--navy);color:white;font-weight:620}
-.contents a,.story-links a,.inline-link,footer nav a{min-height:44px;display:inline-flex;align-items:center;gap:.4em}
+.contents{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(24px,3vw,50px);padding:8px var(--gutter);background:var(--navy);color:white;font-weight:620}
+.contents a,.story-links a,.judging-link,footer nav a{min-height:44px;display:inline-flex;align-items:center;gap:.4em}
+.contents a{white-space:nowrap}
+.contents a:hover,.contents a:focus-visible,.judging-link:is(:hover,:focus-visible){text-shadow:0 0 14px #6197ff}
+/* Section padding already clears part of the floating header. */
+.mechanics section[tabindex="-1"]{scroll-margin-top:calc(-1 * min(66px,var(--space)))}
+.mechanics section[tabindex="-1"]:focus,.blog article[tabindex="-1"]:focus{outline:none}
+.mechanics section[tabindex="-1"]:focus-visible h2,.blog article[tabindex="-1"]:focus-visible h2{position:relative}
+.mechanics section[tabindex="-1"]:focus-visible h2::before,.blog article[tabindex="-1"]:focus-visible h2::before{
+  content:"";position:absolute;inset:0 auto 0 -.2em;width:3px;background:currentColor;
+}
+.spread :focus-visible{outline-color:var(--blue)}
+.spread summary:focus-visible{outline-offset:2px}
+.spread details[open] summary{margin-bottom:.3em}
 .contents sup{top:-.45em;font-size:.67em}
 .spread,.board-scene{
   padding:var(--space) var(--gutter);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
@@ -61,25 +77,37 @@ summary::after{content:"+";font-size:1.35em;line-height:1}
 details[open] summary::after{content:"−"}
 details p:last-child{padding-bottom:1em}
 .text summary+p{margin:0}
-.inline-link,.story-links a{font-weight:650;color:var(--blue);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#1311d16b}
-.inline-link{margin-top:1.25em}
+.score-link,.story-links a{font-weight:650;color:var(--blue);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#1311d16b}
+.judging-link{justify-self:start;font-weight:650;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#96b8ff}
+.scoring-note,.lap-note{font-size:.91em;color:#474855}
+.scores{margin-block:1em;width:100%;border-collapse:collapse;font-size:.95em;text-align:right;font-variant-numeric:tabular-nums}
+.scores tr{border-bottom:1px solid #c6c6cc}
+.scores :is(th,td){padding:.52em 0}
+.scores th:first-child{text-align:left}
+.scores td:last-child{font-weight:730}
 .story-links{display:flex;flex-wrap:wrap;gap:0 1.35em;font-size:.91em;margin-top:1em}
 .board-scene,footer,.quotation{
   color:white;background:radial-gradient(ellipse 52% 115% at 70% 75%,#162b8a,transparent),#06091c;
 }
-.board-scene{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:4vw}
+.board-scene{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:.45em 4vw}
+@media(min-width:941px){
+  .board-scene>div:first-child{align-self:end}
+  .board-scene .judging-link{align-self:start}
+  #example{grid-area:1 / 2 / 3 / 3}
+}
 #example{
   --muted:#bdc9e8;--subtle:#d0d8ee;--line:#8eabff52;--accent:#b1d7ff;
   container-type:inline-size;padding:0 clamp(14px,2.4vw,42px);color:white;border:1px solid #99b8ff66;
   background:linear-gradient(126deg,#0e1635e0,#070c26e8);border-radius:20px;box-shadow:0 0 45px #1743fa35;
 }
-#example .standings-label{font:700 clamp(19px,4.2cqi,34px)/1.2 var(--text-face);justify-content:space-between;margin:0}
+#example .standings-label{font:700 clamp(19px,4.2cqi,34px)/1.2 var(--text-face);justify-content:space-between;flex-wrap:wrap;gap:.25em;margin:0}
+.lap-note{color:var(--muted);font-size:clamp(14px,2.15cqi,20px);margin-top:1em}
 #clock{font-size:max(.64em,13px);font-weight:550;color:#c3d3fc}
-.snapshots:not([hidden]){display:flex;gap:3px;border-radius:80px;padding:4px;background:#04081f7d;border:1px solid #8cb3ff6b;width:fit-content;max-width:100%;margin:1.5em 0 1em}
+.snapshots:not([hidden]){display:flex;flex-wrap:wrap;gap:3px;border-radius:28px;padding:4px;background:#04081f7d;border:1px solid #8cb3ff6b;width:fit-content;max-width:100%;margin:1.5em 0 1em}
 .snapshots button{border:0;border-radius:60px;padding:0 clamp(.6em,1.15vw,1.15em);font:620 clamp(14px,1.11vw,19px)/1 var(--text-face);color:white;background:none;cursor:pointer;min-height:44px}
 .snapshots button[aria-pressed=true]{background:#f5f7ff;color:var(--navy);box-shadow:0 0 14px #3967ffa3}
 .snapshots button:hover:not([aria-pressed=true]){background:#293963}
-.explanation{font-size:.97em;color:#cfdbff;min-height:4.7em;max-width:44ch}
+.explanation{font-size:.97em;color:#cfdbff;min-height:3.1em;max-width:44ch}
 .blog .contents{padding-top:calc(85px + env(safe-area-inset-top));justify-content:flex-start}
 .blog .contents a{gap:3px}
 .blog .splash{min-height:clamp(370px,36vw,680px)}
@@ -110,7 +138,9 @@ footer nav a:last-child{margin-left:auto}
   .sitebar{top:calc(10px + env(safe-area-inset-top));left:9px;right:9px;min-height:48px;padding:2px 5px 2px 13px;gap:4vw;font-size:clamp(13px,3.8vw,16px)}
   .wordmark{width:clamp(64px,18vw,93px)}
   .sitebar .lit{padding:.4em .85em;gap:.35em;min-height:39px}
-  .contents{gap:6vw;font-size:16px}
+  .contents{gap:0 5vw;font-size:16px}
+  .mechanics .contents{justify-content:space-between}
+  .mechanics .splash h1{font-size:min(14.3vw,94px)}
   .blog .contents{padding-top:calc(66px + env(safe-area-inset-top))}
   .blog .splash{min-height:345px}
   .splash{min-height:405px}
@@ -123,13 +153,14 @@ footer nav a:last-child{margin-left:auto}
   .feature img,.rules .feature img{aspect-ratio:1.36}
   .rules .feature img{object-position:center 34%}
   .snapshots button{padding:0 4vw;font-size:clamp(14px,4vw,17px)}
-  .board-scene .explanation{font-size:16px;min-height:4.6em}
+  .board-scene .explanation{font-size:16px;min-height:3em}
+  .board-scene .standings{padding-block:18px}
   .story-links{gap:0 1.15em}
   footer nav{font-size:16px;gap:0 1.3em}
   footer nav a:last-child{margin-left:0}
 }
 @media(max-width:370px){
-  .contents{font-size:15px;gap:5vw}
+  .contents{font-size:15px;gap:0 3vw}
   .snapshots button{padding-inline:3vw}
   #example{padding-inline:9px}
   #example .standings tbody td:last-child{font-size:12px}
