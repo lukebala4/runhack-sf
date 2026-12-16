@@ -5,6 +5,12 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "runninghackathon-sf.vercel.app" }],
+      "destination": "https://www.runninghackathon.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "runninghackathon-sf.vercel.app" }],
       "destination": "https://www.runninghackathon.com/:path*",
