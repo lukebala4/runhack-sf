@@ -2,19 +2,10 @@
 //
 //   node scripts/build_site.mjs        (run from the repository root; needs nothing but Node)
 //
-// runninghackathon.com serves only the
-// journey site: this script copies creative/28 Journey Website II into dist/ with its pages at the root, and with
-// them only the files under assets/ that those pages, stylesheets and script actually use. The deploy script
-// publishes dist/ to the domain.
-//
-// What changes on the way:
-//   - "../../assets/..." becomes "assets/..." (the pages now sit at the root);
-//   - the picture used when the link is shared is taken from the new address, not from github.io;
-//   - the home page says which address is the real one (rel=canonical, og:url);
-//   - the home page loses its "do not list me" marker (robots noindex), so Google may show runninghackathon.com in
-//     its results. The marker dates from when this site was one draft among many in the workspace, and it stays on
-//     the GitHub Pages copy, which is a second copy of the same page, and on the privacy and sign-up pages.
-// Nothing else is touched: same HTML, same stylesheet, same script.
+// Publish the journey site with its referenced assets and the existing waitlist API.
+// Keep draft pages out of the public sitemap.
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -62,12 +53,16 @@ for (const name of FILES) {
       '@graph': [
         {
           '@type': 'WebSite',
+          '@id': `${SITE}/#website`,
+          publisher: { '@id': `${SITE}/#organizer` },
           name: 'Running Hackathon',
           alternateName: 'Run Hack',
           url: `${SITE}/`,
         },
         {
           '@type': 'Organization',
+          '@id': `${SITE}/#organizer`,
+          sameAs: ['https://www.linkedin.com/company/running-hackathon/'],
           name: 'The Running Hackathon',
           alternateName: 'Running Hackathon',
           url: `${SITE}/`,
@@ -81,13 +76,39 @@ for (const name of FILES) {
     const hidden = /^[ \t]*<meta name="robots" content="noindex">\r?\n/m;
     if (!hidden.test(text)) fail('index.html: the robots line this script removes has changed');
     text = text.replace(hidden, '');
-    if (/name="robots"/.test(text)) fail('index.html: a robots marker is left after removing the one this script knows');
+    if (/name="robots"/.test(text)) fail('unexpected additional robots metadata on the homepage');
+    text = text.replace('</head>', '  <meta name="robots" content="max-image-preview:large">\n</head>');
   }
   if (text.includes('../../')) fail(`${name}: a path that climbs out of the site is left after rewriting`);
   if (text.includes(PAGES_HOST)) fail(`${name}: a github.io address is left after rewriting`);
   fs.mkdirSync(path.join(OUT, directory), { recursive: true });
   fs.writeFileSync(path.join(OUT, name), text);
 }
+
+// Resolve every URL against the stylesheet that originally declared it.
+const output = name => path.join(OUT, name);
+const built = name => fs.readFileSync(output(name), 'utf8');
+function bundleStyles(name) {
+  const dir = path.posix.dirname(name);
+  return built(name).replace(/url\((['"]?)([^'")]+)\1\)/g, (match, quote, url) => {
+    if (/^(?:[a-z]+:|\/|#)/i.test(url)) return match;
+    return 'url(' + quote + path.posix.join(dir, url) + quote + ')';
+  });
+}
+const versioned = name => name + '?v=' + createHash('sha256').update(built(name)).digest('hex').slice(0, 12);
+const styles = /<link rel="stylesheet" href="([^"]+\.css)">/g;
+const home = built('index.html');
+const links = [...home.matchAll(styles)];
+if (!links.length) fail('no homepage stylesheets found');
+// Keep the existing cascade, including the scoped cover and footer styles.
+fs.writeFileSync(output('home.css'), links.map(m => bundleStyles(m[1])).join('\n'));
+const land = versioned('globe-land.js');
+fs.writeFileSync(output('globe.js'), built('globe.js').replace("'./globe-land.js'", "'./" + land + "'"));
+const page = home
+  .replace(styles, (tag, name, offset) => offset === links[0].index
+    ? `<link rel="stylesheet" href="${versioned('home.css')}">\n<link rel="modulepreload" href="${land}">` : '')
+  .replace(/<script ([^>]*?)src="([\w.-]+\.js)"/g, (_, attrs, name) => `<script ${attrs}src="${versioned(name)}"`);
+fs.writeFileSync(output('index.html'), page);
 
 for (const name of STATIC_FILES) fs.copyFileSync(path.join(SRC, name), path.join(OUT, name));
 
@@ -120,9 +141,13 @@ fs.writeFileSync(
   path.join(OUT, 'robots.txt'),
   `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`
 );
+// Use the last content commit, never the build date. Omit the date outside a Git checkout.
+const lastEdit = spawnSync('git', ['log', '-1', '--format=%cs', '--', path.join(SRC, 'index.html')], { encoding: 'utf8' });
+const date = lastEdit.stdout?.trim();
+const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `\n    <lastmod>${date}</lastmod>` : '';
 fs.writeFileSync(
   path.join(OUT, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE}/</loc>\n  </url>\n</urlset>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE}/</loc>${lastmod}\n  </url>\n</urlset>\n`
 );
 
 console.log(`build_site: ${FILES.length + STATIC_FILES.length} site files and ${used.size} shared assets (${(bytes / 1048576).toFixed(1)} MB) written to ${OUT}/`);
