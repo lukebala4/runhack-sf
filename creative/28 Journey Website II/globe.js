@@ -15,7 +15,7 @@ const rollC = cos(12 * rad), rollS = sin(12 * rad);
 const limit = (x,min,max) => Math.max(min,Math.min(max,x));
 const startYaw = 60 * rad, startPitch = 30 * rad;
 let yaw = startYaw, pitch = startPitch;
-const palette = ['#213ea4','#244dea','#345bff','#507dff','#7298ff','#96beff','#c6e3ff','#e1f3ff']
+const palette = ['#324b96','#3a5ed0','#4f73eb','#658dee','#86aaff','#a6c6ff','#cce2ff','#e7f4ff']
   .map(hex=>[1,3,5].map(j=>parseInt(hex.slice(j,j+2),16)));
 const cities = [
   ['lon',-.1276,51.5072],
@@ -91,7 +91,7 @@ function drawAtlas() {
     map.width=map.height=side;
     surface=ctx.createImageData(side,side);
     ctx.setTransform(side/1000,0,0,side/1000,0,0);
-    ctx.strokeStyle='#668fff61';
+    ctx.strokeStyle='#8faeff50';
     ctx.lineWidth=1.1;
   }
   const pixels=surface.data, m=matrix;

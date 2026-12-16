@@ -58,10 +58,8 @@ menu.addEventListener('click', event => {
 });
 
 // Map the cursor across the whole control, keeping its hit area and text still.
-const rimControls='.mast [data-open="directory"], .menu-top [data-close], .finish-bar .up';
-for(const button of all(rimControls+', :is(a,button):has(> svg.arr)')){
-  const rim=button.matches(rimControls);
-  const arrow=button.querySelector('svg.arr');
+for(const arrow of all(':is(a,button) > svg.arr')){
+  const button=arrow.parentElement;
   const down=button.matches('.down'),up=button.matches('.up');
   const left=button.matches('.prev,[data-shift="-1"]');
   const diagonal=button.matches('.mast [data-open="waitlist"]');
@@ -69,8 +67,6 @@ for(const button of all(rimControls+', :is(a,button):has(> svg.arr)')){
     if(reduced.matches || event.pointerType!=='mouse')return;
     const box=button.getBoundingClientRect();
     const x=Math.max(-1,Math.min(1,2*(event.clientX-box.left)/box.width-1));
-    if(rim)button.style.setProperty('--pointer-x',((x+1)*50).toFixed(1)+'%');
-    if(!arrow)return;
     const y=Math.max(-1,Math.min(1,2*(event.clientY-box.top)/box.height-1));
     // The left arrow is mirrored, while the vertical ones are rotated.
     const [along,across]=down?[y,-x]:up?[-y,x]:left?[-x,y]:
@@ -79,9 +75,8 @@ for(const button of all(rimControls+', :is(a,button):has(> svg.arr)')){
     arrow.style.setProperty('--reach',(4.5+along*2.5).toFixed(1));
   };
   const reset=()=>{
-    if(rim)button.style.removeProperty('--pointer-x');
-    arrow?.style.removeProperty('--aim');
-    arrow?.style.removeProperty('--reach');
+    arrow.style.removeProperty('--aim');
+    arrow.style.removeProperty('--reach');
   };
   button.addEventListener('pointerenter',follow);
   button.addEventListener('pointermove',follow);

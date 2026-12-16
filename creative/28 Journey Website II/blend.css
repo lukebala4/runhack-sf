@@ -4,9 +4,9 @@
   --ink:#050610; --paper:#f8f8f3; --blue:#1311d1; --rule:1px solid #ffffff45;
   --edge:4.6vw; --bar:clamp(78px,7vw,110px); --space:clamp(82px,10vw,190px);
   --motion:cubic-bezier(.22,.75,.14,1);
-  --nav-y:max(10px,env(safe-area-inset-top)); --nav-height:46px;
-  --nav-width:min(100% - 20px,clamp(680px,64%,1120px)); --nav-button:clamp(148px,15vw,235px);
-  --nav-fill:rgba(13,14,23,.80); --nav-inset:5px 5px 5px 20px;
+  --signal:#aec8ff;
+  --nav-y:max(10px,env(safe-area-inset-top)); --nav-height:52px;
+  --nav-width:min(100% - 20px,clamp(700px,64%,1120px)); --nav-inset:0 7px 0 21px;
   background:var(--ink); color:var(--paper); color-scheme:dark;
   font:560 clamp(16px,1.35vw,24px)/1.32 var(--text-face);
   scroll-padding-top:var(--bar); -webkit-font-smoothing:antialiased;
@@ -42,30 +42,33 @@ sup{display:inline-block;vertical-align:top;font:750 .196em/1 var(--text-face);l
   .text-link:has(.play):hover .play{transform:scale(1.18)}
 }
 .mast,.menu-top,.actions,.intro,.bottom,.rail,footer{display:flex;align-items:center;justify-content:space-between}
-/* Floating masthead and its expanded menu share the same upper edge. */
-.mast,.menu-top{padding:var(--nav-inset);height:var(--nav-height);flex:none;font-size:12px;font-weight:720;text-transform:uppercase}
-.mast,#directory{position:fixed;inset:var(--nav-y) 0 auto;margin:0 auto;border-radius:33px;background:var(--nav-fill);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px)}
-.mast{z-index:10;width:var(--nav-width);transition:background .28s}
-.mast.solid{background:rgba(10,11,20,.91)}
+/* Menu and Close share a baseline, including on phones with a notch. */
+.mast,.menu-top{padding:var(--nav-inset);height:var(--nav-height);flex:none;font-weight:660}
+.mast,#directory{position:fixed;inset:var(--nav-y) 0 auto;margin:0 auto;background:var(--night);border-radius:28px}
+.mast{z-index:10;width:var(--nav-width);background:#0c1023ef;box-shadow:0 3px 14px #03082024}
+.mast.solid{background:linear-gradient(110deg,#142775,#152c9d 56%,#102067);box-shadow:inset 0 0 0 1px #b4cbff50,0 3px 14px #0d185b22}
 .brand{display:flex;align-items:center;min-height:44px;flex:none}
-.brand img{filter:brightness(0) invert(1);width:70px;height:auto}
+.brand img{filter:brightness(0) invert(1);width:73px;height:auto}
 .actions{gap:clamp(16px,2vw,32px)}
 .actions button,.menu-top button{letter-spacing:.005em;text-transform:inherit}
 .actions button:first-child{gap:.42em}
 .actions .arr{width:1em;rotate:-39deg}
 .mast [data-open="directory"],.menu-top [data-close]{
-  position:relative;justify-content:space-between;width:var(--nav-button);min-height:44px;padding-inline:20px;border-radius:33px;
+  position:relative;min-height:44px;justify-content:space-between;border-radius:30px;
+  width:clamp(94px,15vw,194px);padding-inline:clamp(13px,1.5vw,22px);
 }
 .mast [data-open="directory"]::before,.menu-top [data-close]::before{
-  content:"";position:absolute;inset:4px 0;border:1px solid currentColor;border-radius:inherit;opacity:.76;transition:background .2s,opacity .2s;
+  content:"";position:absolute;inset:4px 0;border:1px solid #afc8ffab;border-radius:inherit;
+  background:linear-gradient(135deg,#6089ff20,#7298ff08);
 }
-:is(.mast [data-open="directory"],.menu-top [data-close]):is(:hover,:focus-visible)::before{background:#ffffff14;opacity:1}
+:is(.mast [data-open="directory"],.menu-top [data-close]):is(:hover,:focus-visible)::before{border-color:white;background:#9dbdff24}
+.mast .actions>:is(a,[data-open="waitlist"]):is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.26em}
 :is(.mast,.menu-top) :focus-visible{outline-offset:-2px}
 :is(.mast,.menu-top) .brand:focus-visible{outline:none}
 .brand:focus-visible img{outline:2px solid white;outline-offset:3px;border-radius:3px}
 .burger,.cross{width:1.48em;position:relative;height:1em}
 :is(.burger,.cross)::before,:is(.burger,.cross)::after{content:"";display:block;width:100%;height:2px;position:absolute;top:50%;background:currentColor;transition:transform .24s}
-.burger,.menu-top .cross{width:13px;height:1px}
+.burger,.menu-top .cross{width:14px;height:1px}
 .burger{background:currentColor}
 .burger::before,.burger::after,.menu-top .cross::before,.menu-top .cross::after{height:1px;top:0}
 .burger::before{transform:translateY(-4px)}
@@ -74,14 +77,12 @@ sup{display:inline-block;vertical-align:top;font:750 .196em/1 var(--text-face);l
 .cross::after{transform:rotate(-45deg)}
 .where{display:flex;align-items:center;min-height:44px;font-weight:600;white-space:nowrap;text-transform:none;font-size:13px}
 @media(max-width:740px){
-  :scope{--nav-width:calc(100% - 20px);--nav-inset:5px 10px;--nav-button:clamp(94px,34vw,132px)}
-  .mast,#directory{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  :scope{--nav-height:46px;--nav-inset:0 6px 0 13px}
   .brand img{width:61px}
   .actions{gap:clamp(10px,3.5vw,18px)}
 }
 @media(max-width:360px){
   .actions,.menu-top{font-size:11px}
-  .mast [data-open="directory"],.menu-top [data-close]{padding-inline:14px}
   .brand img{width:54px}
 }
 /* The city links are the cover. */
@@ -96,9 +97,8 @@ sup{display:inline-block;vertical-align:top;font:750 .196em/1 var(--text-face);l
 .sky .peek[data-for=london]{width:68%;object-position:50% 34%}
 .sky .peek[data-for=barcelona]{width:95%;object-position:50% 19%}
 .sky .peek[data-for=san-francisco]{width:66%;object-position:50% 38%}
-.sky::after,.future::before{content:"";position:absolute;inset:0;background:#2228ff;mix-blend-mode:color;opacity:0;transition:opacity .36s}
+.future::before{content:"";position:absolute;inset:0;background:#2228ff;mix-blend-mode:color;opacity:0;transition:opacity .36s}
 .opening[data-peek] .home-photo{opacity:0}
-.opening[data-peek] .sky::after{opacity:.8;mask-image:linear-gradient(90deg,transparent 30%,black 57%)}
 .peek.on{opacity:1}
 .names{font-size:min(12.85vw,21svh);align-self:center;display:grid;justify-items:start;padding-bottom:.2em}
 .names a{position:relative;padding-right:.9em}
@@ -224,14 +224,13 @@ dialog::backdrop{background:#000c}
 }
 #directory::backdrop{background:#02031242}
 :scope:has(#directory[open]){scrollbar-gutter:stable}
-@media(min-width:741px){#directory .menu-top{padding-right:15px}}
 :scope:has(#directory[open]) .mast{visibility:hidden}
 #directory[open]{display:flex;flex-direction:column;animation:unfold .38s var(--motion)}
 .menu-top{position:sticky;top:0;z-index:1;animation:widen .38s var(--motion);background:linear-gradient(var(--ink),transparent)}
 #directory[open] .menu-main{animation:reveal-menu .25s .08s both}
 @keyframes unfold{
-  from{clip-path:inset(0 var(--spread-x) calc(100% - var(--nav-height)) round 33px)}
-  to{clip-path:inset(0 round 33px)}
+  from{clip-path:inset(0 var(--spread-x) calc(100% - var(--nav-height)) round 26px)}
+  to{clip-path:inset(0 round 22px)}
 }
 @keyframes widen{from{margin-inline:var(--spread-x)}to{margin-inline:0}}
 @keyframes reveal-menu{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}

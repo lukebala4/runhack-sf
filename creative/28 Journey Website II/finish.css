@@ -3,7 +3,7 @@
 .tour-ui .menu-art img[src*="mic-on-the-run-"]{object-position:34% 39%}
 .tour-ui .finish{
   display:flex;flex-direction:column;align-items:stretch;min-height:100svh;
-  gap:0;position:relative;isolation:isolate;border:0;background:#050716;
+  gap:0;position:relative;isolation:isolate;border:0;background:var(--night);
   padding:0 0 max(20px,env(safe-area-inset-bottom));
 }
 .finish .world{
@@ -13,10 +13,10 @@
 html.js .finish:not(.photo-ready){--finish-photo:none}
 .finish::before{
   content:"";position:absolute;inset:0 0 105px;z-index:-1;
-  background:linear-gradient(90deg,#050716ed,#060929a1 39%,#0c11551f 80%),
-    linear-gradient(#293cfd75,#07369b45),
+  background:linear-gradient(0deg,var(--night),#0b102888 26%,transparent 52%),
+    linear-gradient(90deg,#070b21ef,#09113797 40%,#16358933 88%),
+    linear-gradient(#3049c24d,#143bb238),
     var(--finish-photo,url(../../assets/journey/golden-gate-fog-1920.webp)) 0% 49% / max(126%,180svh) auto no-repeat;
-  background-blend-mode:normal,color,normal;
   mask-image:linear-gradient(0deg,transparent 1%,#000 34%);
 }
 .finish .destination{position:relative;max-width:55vw;pointer-events:none}
@@ -24,11 +24,11 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
 .finish .race-actions{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(20px,2.4vw,50px)}
 .finish .sponsor-contact{
   display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:.65em 1.1em;
-  color:white;background:#080e334d;border:1px solid #c5d5ffb3;border-radius:99px;
+  color:#fff;background:#0b122740;border:1px solid #c4d4f5b3;border-radius:40px;
   font-size:clamp(16px,1.37vw,24px);font-weight:650;text-decoration:none;white-space:nowrap;
 }
 .finish .sponsor-contact svg{width:1em;height:1em}
-.finish .sponsor-contact:is(:hover,:focus-visible,:active){background:#142fb366;border-color:#e0edff}
+.finish .sponsor-contact:is(:hover,:focus-visible,:active){background:#ffffff20;border-color:#fff}
 @media(prefers-reduced-motion:no-preference){
   .finish .sponsor-contact{transition:background-color .18s,border-color .18s}
 }
@@ -40,19 +40,14 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
 .tour-ui .finish .finish-bar{
   display:grid;grid-template-columns:1.1fr .95fr 1fr max-content;align-items:start;gap:2vw;
   position:relative;width:calc(100% - 2 * var(--edge));max-width:1600px;margin:0 auto;
-  padding:clamp(26px,2.25vw,52px) clamp(30px,3.4vw,68px) clamp(18px,1.7vw,42px);
-  border-radius:clamp(22px,2.25vw,40px);color:white;
-  background:var(--night-panel);box-shadow:var(--night-rim),0 0 22px #153bf324;
+  padding:clamp(26px,2.3vw,48px) clamp(24px,3vw,56px) clamp(12px,1.7vw,42px);
+  background:var(--night-panel);border-radius:22px;color:var(--paper);
+  box-shadow:inset 0 0 0 1px #9cb7ff45;
   font-size:clamp(15px,1.25vw,22px);font-weight:530;line-height:1.2;text-transform:none;
-}
-.finish .finish-bar::before{
-  content:"";position:absolute;top:0;left:46%;width:49%;height:1px;
-  background:linear-gradient(90deg,transparent,#7cafff 54%,#c0deff 62%,#417cff 75%,transparent);
-  pointer-events:none;filter:drop-shadow(0 0 4px #6296ff);
 }
 .finish .finish-bar a{margin-left:0}
 .finish .finish-identity .site-privacy{
-  display:inline-flex;align-items:center;min-height:44px;color:#cbd5f6;
+  display:inline-flex;align-items:center;min-height:44px;color:#c8d3ed;
   font-size:clamp(14px,1.1vw,19px);font-weight:500;text-underline-offset:.21em;
 }
 .finish .site-privacy:is(:hover,:focus-visible){color:white;text-decoration:underline}
@@ -60,14 +55,15 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
 .finish .finish-bar .brand img{width:clamp(125px,12.8vw,220px)}
 .finish .up{
   position:relative;display:inline-flex;align-items:center;justify-content:space-between;
-  min-height:46px;gap:1.6em;padding:0 1.25em;border-radius:32px;font-weight:680;font-size:.95em;
+  min-height:46px;gap:1.15em;padding-inline:1.1em;border-radius:30px;font-weight:680;font-size:.95em;
 }
-.finish .up::before{content:"";position:absolute;inset:4px 0;border-radius:inherit;border:1px solid #afc9ff}
-.finish .up .arr{width:1.25em;rotate:-90deg}
+.finish .up::before{content:"";position:absolute;inset:4px 0;border-radius:inherit;border:1px solid #afc8ffab}
+.finish .up:is(:hover,:focus-visible)::before{background:#9dbdff20;border-color:white}
+.finish .up .arr{color:#fff;width:1.25em;rotate:-90deg}
 .finish .finish-bar h3{font:800 clamp(24px,2.2vw,42px)/1.1 var(--display-face);letter-spacing:-.015em;margin:0 0 .3em}
 .finish .finish-bar nav{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .finish .finish-bar nav a{
-  display:inline-flex;align-items:center;gap:.36em;min-height:44px;max-width:100%;color:#fafaff;
+  display:inline-flex;align-items:center;gap:.36em;min-height:44px;max-width:100%;color:#e7edff;
   letter-spacing:-.015em;text-underline-offset:.22em;
 }
 .finish .finish-bar nav a:is(:hover,:focus-visible){text-decoration:underline}
@@ -79,9 +75,8 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
 .finish .finish-contact .copy svg{width:1.05em}
 .finish .finish-contact .copy:hover{background:#ffffff1a}
 .finish .finish-bar :focus-visible{outline-offset:2px;border-radius:4px}
-.finish .finish-bar .up:focus-visible{border-radius:30px}
 @media (max-width:980px){
- .tour-ui .finish .finish-bar{width:calc(100% - 24px);padding:24px;gap:18px 3vw;grid-template-columns:1fr 1fr max-content}
+ .tour-ui .finish .finish-bar{padding:24px;gap:18px 3vw;grid-template-columns:1fr 1fr max-content}
  .finish .finish-identity{grid-column:1/-1;flex-direction:row;align-items:center;padding-bottom:17px;border-bottom:1px solid #ffffff47}
  .finish .finish-bar .brand img{width:110px}
 }
@@ -89,16 +84,15 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
  .finish .world{padding:max(120px,38svh - 150px) var(--edge) 34px}
  .finish::before{
    inset:0 0 auto;height:max(270px,65svh - 110px);
-   background:linear-gradient(0deg,#050716,#0507224d 34%,#080d416b 65%,#080c2826),linear-gradient(#2736fa96,#1134ffa6),
-     var(--finish-photo,url(../../assets/journey/golden-gate-fog-960.webp)) center 56% / cover no-repeat;
-   background-blend-mode:normal,color,normal;
-   mask-image:linear-gradient(0deg,transparent 1%,#000 48%);
+   background:linear-gradient(0deg,var(--night),#0b12418a 52%,#263ab054),linear-gradient(#2347e448,#0e27b44d),
+     var(--finish-photo,url(../../assets/journey/golden-gate-fog-960.webp)) 15% 56% / cover no-repeat;
+    mask-image:linear-gradient(0deg,transparent 1%,#000 48%);
  }
  .finish .destination{text-align:center;min-width:0;max-width:none}
- .finish .race-actions{justify-content:center;gap:8px 18px}
+ .finish .race-actions{justify-content:center;gap:10px 20px}
  .finish .sponsor-contact{font-size:15px;padding-inline:.9em}
  .finish .destination>p{justify-content:center;font-size:16px}
- .finish .destination h2{font-size:min(15.9vw,84px);margin:.2em 0 .09em}
+ .finish .destination h2{font-size:min(15.9vw,84px);margin:.2em 0 .28em}
  .finish .destination .text-link{font-size:clamp(17px,4.75vw,20px)}
  .finish .destination .text-link .arr{width:1.25em}
  @media(max-width:390px){
@@ -112,14 +106,14 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
 }
 @media(max-width:680px){
  .tour-ui .finish .finish-bar{
-   width:calc(100% - 20px);grid-template-columns:repeat(2,minmax(0,1fr));padding:15px clamp(18px,5vw,32px) 20px;
-   gap:15px 12px;font-size:15px;border-radius:21px;
+   width:calc(100% - 20px);grid-template-columns:repeat(2,minmax(0,1fr));padding:14px clamp(14px,4.6vw,30px) 18px;
+   gap:16px 12px;font-size:15px;
  }
  .finish .finish-identity{gap:8px;padding-bottom:12px}
  .finish .finish-bar .brand img{width:min(24vw,102px)}
  .finish .finish-identity .site-privacy{font-size:clamp(13px,3.55vw,15px)}
  .finish .finish-bar .up .arr{width:1.12em}
- .finish .finish-bar .up{gap:.65em;padding-inline:.9em;font-size:14px}
+ .finish .finish-bar .up{gap:.6em;padding-inline:.8em;font-size:14px}
  .finish .finish-bar h3{margin-bottom:4px}
  .finish .finish-bar .finish-contact{
    grid-column:1/-1;border-top:1px solid #ffffff47;padding-top:16px;
@@ -128,7 +122,7 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
  .finish .finish-contact .copy{margin-right:-10px}
 }
 @media(max-width:364px){
- .tour-ui .finish .finish-bar{padding-inline:15px;font-size:14px}
+ .tour-ui .finish .finish-bar{font-size:14px}
  .finish .finish-bar h3{font-size:22px}
  .finish .finish-bar .brand img{width:94px}
  .finish .finish-bar .up{width:44px;justify-content:center;padding:0}

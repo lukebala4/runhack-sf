@@ -12,7 +12,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #61
 .sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 .skip:focus{position:fixed;z-index:12;inset:5px auto auto 10px;background:white;color:var(--ink);padding:12px}
 .tour-ui #waitlist .jump figcaption{color:white;margin:0}
-.tour-ui .mast{background:linear-gradient(100deg,#080a1bf5,#0c1234f2 82%,#10216a);box-shadow:var(--night-rim),0 5px 20px #03091f24}
 .tour-ui .mast a:focus-visible,.tour-ui .mast button:focus-visible,.tour-ui #directory :focus-visible{outline-color:white}
 .sitebar{
   position:fixed;z-index:4;inset:calc(12px + env(safe-area-inset-top)) 1.6vw auto;
