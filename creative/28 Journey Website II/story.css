@@ -1,65 +1,19 @@
 /* Tour cover. Leave the globe, city names and live photographs as the main graphic. */
-.tour-ui :is(.mast,.menu-top){text-transform:none;font-size:clamp(14px,1.02vw,18px)}
-.tour-ui .actions{font-size:inherit}
-.home-identity{margin-bottom:clamp(18px,3.3svh,40px)}
-.home-identity .home-mark{margin:0}
-.home-identity p{
-  font:550 clamp(16px,min(1.48vw,2.55svh),25px)/1.23 var(--text-face);
-  letter-spacing:-.02em;margin-top:.82em;color:#f5f5ff;text-shadow:0 1px 5px #02071fd9;
-}
-.home-identity p span{display:block}
+.tour-ui .opening .intro{justify-content:flex-end}
 @media(min-width:741px) and (orientation:landscape){
  .tour-ui .opening .intro{padding-top:clamp(24px,4svh,44px)}
- .tour-ui .opening .home-mark{width:min(19.5vw,30svh)}
+ .tour-ui .opening .home-mark{width:min(19.5vw,30svh);margin-bottom:clamp(18px,3.3svh,40px)}
 }
 @media(max-width:740px),(orientation:portrait),(max-height:560px) and (orientation:landscape){
- .home-identity{display:flex;align-items:center;gap:clamp(12px,3vw,24px);margin-bottom:2svh}
- .home-identity p{max-width:24ch;font-size:clamp(14px,3.7vw,19px);line-height:1.16;margin:0;text-wrap:pretty}
- .home-identity p span{display:inline}
- .tour-ui .opening .home-mark{width:min(32vw,16svh);flex-shrink:0;margin:0}
-}
-@media(max-width:450px){
- .tour-ui .actions,.tour-ui .menu-top{font-size:13px}
- .tour-ui .opening .home-identity p{font-size:clamp(13px,3.6vw,15.5px)}
- .tour-ui .actions{gap:clamp(9px,3.3vw,16px)}
-}
-@media(max-width:370px){
- .tour-ui .actions{font-size:12px;gap:9px}
- .tour-ui .mast [data-open="directory"]{width:77px;padding-inline:10px}
+ .tour-ui .opening .home-mark{width:min(32vw,16svh);margin-bottom:2svh}
 }
 @media(max-height:560px) and (orientation:landscape){
- .tour-ui .opening .home-mark{width:26svh}
- .home-identity{gap:2vw;margin-bottom:2.2svh}
- .home-identity p{font-size:clamp(12px,3.15svh,16px);max-width:25ch}
+ .tour-ui .opening .home-mark{width:26svh;margin-bottom:2.2svh}
  .tour-ui .opening .names{font-size:min(8.4vw,12.5svh);padding-bottom:19px}
  .tour-ui .opening .names a:last-child .stamp{display:flex;position:absolute;top:100%;margin-top:4px;font-size:13px;transform:none}
  .tour-ui .opening .names a:last-child .stamp::after{display:none}
  .tour-ui .opening .intro{padding-top:0}
 }
-
-/* Chapter links and race stories. */
-.rule .section-heading,.chapter-jump{
-  display:flex;align-items:center;
-}
-.rule .section-heading{justify-content:space-between;gap:16px}
-.chapter-jump{
-  color:var(--blue);font:650 clamp(16px,1.43vw,22px)/1.14 var(--text-face);
-  letter-spacing:-.02em;gap:.55em;
-}
-.chapter-jump{
-  min-height:44px;border:0;background:none;padding:0;text-decoration:none;cursor:pointer;
-}
-.chapter-jump .arr{width:1.65em;flex-shrink:0}
-.chapter-jump:hover{text-decoration:underline;text-underline-offset:.21em}
-@media(max-width:700px){
- .chapter-jump{font-size:15px}
- .chapter-jump .arr{width:1.35em}
-}
-@media(max-width:360px){
- .chapter-jump{font-size:14px;gap:.28em}
- .rule .section-heading{gap:7px}
-}
-
 
 .race-faq{display:grid;grid-template-columns:5fr 7fr;align-items:start;border-top:1px solid #c2beb7;gap:var(--gap);padding-block:clamp(42px,5.6vw,100px)}
 .race-faq .h{font-size:var(--story-title);margin:0}

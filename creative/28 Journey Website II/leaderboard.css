@@ -38,8 +38,8 @@
 @container (max-width:540px){
  .standings{padding-block:27px 32px}
  .standings .project{display:none}
- .standings .position{width:12%}
- .standings .team{width:39%}
+ .standings .position{width:14%}
+ .standings .team{width:37%}
  .standings .distance-run{width:24%}
  .standings .state{width:25%}
  .standings tbody :is(td,th){font-size:clamp(14px,4.45cqi,18px);height:55px}

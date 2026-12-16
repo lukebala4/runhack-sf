@@ -1,13 +1,11 @@
 html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
-html:has(#directory[open]) .mast{visibility:hidden}
 main [id]{scroll-margin-top:calc(68px + env(safe-area-inset-top))}
 main{--chapter-top:calc(clamp(84px,7.5vw,116px) + env(safe-area-inset-top))}
-main > :is(#rule,#london,#barcelona,#san-francisco,#impact,#join){scroll-margin-top:0}
-main .rule,main .london,main .barcelona-intro,main .sf-heading{padding-top:var(--chapter-top)}
+main > :is(#london,#barcelona,#san-francisco,#impact,#join){scroll-margin-top:0}
+main .london,main .barcelona-intro,main .sf-heading{padding-top:var(--chapter-top)}
 .tour-ui .sky .peek[data-for=london]{object-position:14% 38%;mask-image:linear-gradient(to right,transparent,#000 36%)}
 /* Keep the runner's face in view in both Barcelona previews. */
-.tour-ui .sky .peek[data-for=barcelona],
-.tour-ui .menu-art img[src$="runner-1200.webp"]{object-position:50% 19%}
+.tour-ui .sky .peek[data-for=barcelona]{object-position:50% 19%}
 main .barcelona{background:var(--panel);color:var(--ink)}
 main .barcelona :is(.photo,.film-b){background-color:var(--panel)}
 /* In Barcelona the film itself is the play/pause target. */
@@ -21,25 +19,6 @@ main .barcelona-intro h2{font-size:min(var(--section-title),10.5vw)}
 #barcelona-heading>span{display:inline-block}
 main .barcelona-quote{margin-top:.5em}
 main [tabindex="-1"]:focus,.opening:focus{outline:0}
-/* Light along the upper edge, with a dark base for white type. */
-:root{
-  --night:#06091a;
-  --night-panel:
-    radial-gradient(ellipse 42% 68% at 77% -14%,#377fff70 0%,#1c3dff42 38%,transparent 88%),
-    linear-gradient(115deg,#070b1f 15%,#0c143d 70%,#06091a);
-  --night-rim:inset 0 0 0 1px #95baff52,inset 0 2px 13px #467bff28;
-  --night-shadow:var(--night-rim),0 0 36px #153bf333,0 20px 90px #0009;
-}
-.tour-ui .mast.solid{
-  background:radial-gradient(ellipse 44% 130% at 22% -35%,#548dffad,transparent 85%),
-    linear-gradient(112deg,#0e1f97,#1311d1 54%,#0b1668);
-  box-shadow:inset 0 0 0 1px #91bfff6b,inset 0 2px 9px #83abff57,0 2px 12px #132dff24;
-}
-.tour-ui .partnership{min-height:44px;display:flex;align-items:center}
-.tour-ui .mast .where{
-  margin:0 auto 0 18px;padding-left:18px;border-left:1px solid #ffffff66;
-  min-height:0;font:800 18px/1.15 var(--display-face);
-}
 .tour-ui .opening{background:#060716;padding:clamp(82px,11svh,150px) var(--m) 3vw;min-height:100svh}
 .tour-ui .sky .home-photo{width:92%;object-position:45% center;mask-image:linear-gradient(to right,transparent,#000 44%)}
 .tour-ui .opening::after{background:linear-gradient(0deg,#050612b0,transparent 32%,transparent 86%,#03040a40),linear-gradient(90deg,#0506129e,transparent 68%)}
@@ -108,16 +87,6 @@ main .photo-reel header{display:flex;align-items:center;gap:clamp(12px,1.75vw,36
 @media(max-width:370px){
  .photo-reel .h{max-width:6.7em}
  .frame-number{font-size:12px;margin-right:0}
-}
-@media (max-width:450px){
- .tour-ui .actions{font-size:11px;gap:clamp(10px,3.5vw,16px)}
- .tour-ui .mast [data-open="directory"]{width:clamp(84px,26vw,110px);padding-inline:13px}
- .tour-ui .actions button[data-open="waitlist"]{gap:4px}
-}
-@media(max-width:369px){
- .tour-ui .actions .arr{display:none}
- .tour-ui .brand img{width:52px}
- .tour-ui .actions{gap:10px}
 }
 @media (orientation:portrait),(max-width:740px){
  .tour-ui .opening{padding:76px var(--m) max(25px,4svh);gap:2.3svh}

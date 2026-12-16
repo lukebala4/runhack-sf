@@ -5,7 +5,7 @@ const byId = id => document.getElementById(id);
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
 const portrait = matchMedia('(orientation:portrait)');
 const cover = one('.opening'), menu=byId('directory'), picture=byId('picture');
-const where = one('.where'), mast=one('.mast'), film=one('#player video');
+const where = one('.where'), mast=one('.mast');
 
 function preview(link){
   const city=link?.hash.slice(1);
@@ -24,29 +24,6 @@ function listenForChoice(nav,show){
   nav.addEventListener('focusout',()=>show());
 }
 listenForChoice(one('.names'),preview);
-
-// Keep the next race in view until someone explores a past event.
-const menuPreview=one('.menu-art img');
-const menuCaption=one('.menu-art span');
-function menuArt(link){
-  const city=link?.hash.slice(1) || 'san-francisco';
-  if(menuPreview.dataset.city===city)return;
-  const art=one('.peek[data-for="'+city+'"]');
-  menuPreview.dataset.city=city;
-  menuPreview.src=art.dataset.menuSrc || art.dataset.src;
-  menuCaption.textContent=link?.querySelector('span').textContent || '';
-}
-// On compact screens the bridge sits behind the SF title and stays there.
-const sidePreview=matchMedia('(min-width:661px) and (min-height:531px)');
-for(const link of all('.menu-past a')){
-  link.addEventListener('pointerenter',e=>{
-    if(sidePreview.matches && e.pointerType!=='touch')menuArt(link);
-  });
-  link.addEventListener('pointerleave',()=>menuArt());
-  link.addEventListener('focus',()=>{if(sidePreview.matches)menuArt(link)});
-  link.addEventListener('blur',()=>menuArt());
-}
-sidePreview.addEventListener('change',()=>{if(menu.open)menuArt()});
 
 // Load each city photo on hover or keyboard focus.
 function preparePreview(event){
@@ -76,43 +53,6 @@ function whenNear(element,load){
 }
 const finishPhoto=one('.finish');
 if(finishPhoto)whenNear(finishPhoto,()=>finishPhoto.classList.add('photo-ready'));
-
-const syncClip=()=>document.dispatchEvent(new Event("dialog-change"));
-function closeDialogs(){
-  all('dialog[open]').forEach(dialog=>dialog.close());
-}
-function openDialog(dialog){
-  closeDialogs();
-  if(dialog===menu) menuArt();
-  dialog.showModal();
-  syncClip();
-  if (dialog.id==='player'){
-    film.muted=true;
-    film.play().catch(()=>{});
-  }
-}
-for(const dialog of all('dialog')){
-  dialog.addEventListener('close',()=>{
-    if(dialog.id==='player')film.pause();
-    syncClip();
-  });
-  one('[data-close]',dialog).onclick=()=>dialog.close();
-  dialog.addEventListener('click',e=>{
-    if(e.target!==dialog)return;
-    const box=dialog.getBoundingClientRect();
-    if(e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom) dialog.close();
-  });
-}
-all('[data-open]').forEach(btn=>btn.onclick=e=>{
-  e.preventDefault();
-  const dialog=byId(btn.dataset.open);
-  if (btn.dataset.entry==='independent') {
-    dialog.dataset.entry=btn.dataset.entry;
-    one('.invite-summary',dialog).textContent='We’ll email you when independent entries open. Apply solo or with two teammates.';
-  }
-  openDialog(dialog);
-});
-
 
 let images=[],index=0;
 const count=(i,total)=>String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
@@ -147,13 +87,20 @@ awards.forEach((button,i)=>button.addEventListener('click',()=>{
 
 // Keep shared links from before the guide and stories moved off the homepage.
 const oldLocations=new Map([
+  ['#rule','mechanics.html#relay'],['#rule-heading','mechanics.html#relay'],
   ['#timeline','#san-francisco'],['#timeline-heading','#san-francisco'],
   ['#questions','#race-day'],['#numbers','#impact'],['#distance','#impact'],
-  ['#sauna','blog.html#london'],['#leaderboard','mechanics.html#leaderboard']
+  ['#sauna','blog.html#london'],['#leaderboard','mechanics.html#leaderboard'],
+  ['#judging','mechanics.html#judging'],['#relay','mechanics.html#relay']
 ]);
-if(oldLocations.has(location.hash))location.replace(oldLocations.get(location.hash));
+function followOldLocation(){
+  const destination=oldLocations.get(location.hash);
+  if(destination)location.replace(destination);
+}
+followOldLocation();
+window.addEventListener('hashchange',followOldLocation);
 
-const sections={rule:'The rule',london:'London',barcelona:'Barcelona','san-francisco':'San Francisco'};
+const sections={london:'London',barcelona:'Barcelona','san-francisco':'San Francisco'};
 function displaySection(id){
   where.hidden=!id;
   where.textContent=sections[id] || '';
@@ -178,7 +125,7 @@ function closeNavigation(){
 all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   if(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || a.dataset.open)return;
   closeNavigation();
-  if(!a.closest('.names,.earth,.menu-main,.finish,.partnership,.intro,.brand,.photo-link,.closing-actions,.chapter-jump,.race-answers'))return;
+  if(!a.closest('.names,.earth,.menu-main,.finish,.partnership,.intro,.brand,.photo-link,.closing-actions,.race-answers'))return;
   const dest=byId(a.hash.slice(1));
   if(!dest)return;
   e.preventDefault();
@@ -189,7 +136,7 @@ all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
     dest.tabIndex=-1;
     dest.focus({preventScroll:true});
   }
-  const jump=a.closest('.names,.earth,.menu-main,.chapter-jump,.finish-bar') || dest===cover || dest.id==='sponsor';
+  const jump=a.closest('.names,.earth,.menu-main,.finish-bar') || dest===cover || dest.id==='sponsor';
   dest.scrollIntoView({behavior:reduced.matches||jump?'instant':'auto'});
 }));
 matchMedia('(orientation:portrait)').addEventListener('change',()=>preview());
@@ -251,116 +198,6 @@ window.addEventListener('resize',markChapter);
 markChapter();
 
 
-(() => {
-  const dialog = document.getElementById('waitlist');
-  const canRegister = ['https://www.runninghackathon.com', 'https://runninghackathon.com'].includes(location.origin);
-  const form = dialog.querySelector('form');
-  const { email, website } = form.elements;
-  const submit = form.querySelector('button');
-  const heading = dialog.querySelector('h2');
-  const [first, second] = heading.querySelectorAll('span');
-  const summary = dialog.querySelector('.invite-summary');
-  const intro = [first.textContent, second.textContent, summary.textContent];
-  const status = dialog.querySelector('#invite-status');
-  const invite = dialog.querySelector('.team-invite');
-  const fallback = invite.querySelector('textarea');
-  const share = {
-    title: 'Running Hackathon San Francisco',
-    text: 'Want to race with me in San Francisco in April 2027? Three of us take turns running and building software by voice.',
-    url: 'https://www.runninghackathon.com/#san-francisco'
-  };
-  let pending;
-
-  if (navigator.share) invite.querySelector('#invite-hint').textContent = 'Choose how to share the race link.';
-
-  function busy(value) {
-    submit.disabled = email.readOnly = value;
-    status.textContent = value ? 'Joining the waitlist…' : '';
-  }
-
-  function confirmSignup(duplicate) {
-    form.reset();
-    form.hidden = true;
-    invite.hidden = false;
-    first.textContent = 'You’re on';
-    second.textContent = 'the list';
-    summary.textContent = duplicate
-      ? 'You’re already signed up. We’ll email you when entries open.'
-      : 'We’ll email you when entries open.';
-    heading.focus();
-  }
-
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (pending || form.hidden) return;
-    const address = email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
-      status.textContent = 'Please enter a valid email address.';
-      email.focus();
-      return;
-    }
-    if (!canRegister) {
-      status.textContent = 'The waitlist is temporarily unavailable. Please try again later.';
-      return;
-    }
-    busy(true);
-    const request = pending = new AbortController();
-    const timer = setTimeout(() => request.abort(), 15000);
-    try {
-      const response = await fetch('/api/waitlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: address, website: website.value, source: location.hostname + location.pathname + (dialog.dataset.entry ? '#' + dialog.dataset.entry : '') }),
-        signal: request.signal
-      });
-      const result = await response.json();
-      if (pending !== request) return;
-      busy(false);
-      if (response.ok && result.ok === true) confirmSignup(result.alreadyRegistered);
-      else status.textContent = result.error || 'We couldn’t add you. Please try again.';
-    } catch {
-      if (pending !== request) return;
-      busy(false);
-      status.textContent = 'We couldn’t confirm your signup. Please try again.';
-    } finally {
-      clearTimeout(timer);
-      if (pending === request) pending = null;
-    }
-  });
-
-  invite.querySelector('button').addEventListener('click', async () => {
-    status.textContent = '';
-    fallback.hidden = true;
-    const message = share.text + '\n' + share.url;
-    try {
-      if (navigator.share) await navigator.share(share);
-      else {
-        await navigator.clipboard.writeText(message);
-        if (dialog.open && !invite.hidden) status.textContent = 'Invitation copied. Paste it into your group chat.';
-      }
-    } catch (error) {
-      if (error.name === 'AbortError' || !dialog.open || invite.hidden) return;
-      status.textContent = 'Select and copy this invitation.';
-      fallback.value = message;
-      fallback.hidden = false;
-      fallback.focus();
-      fallback.select();
-    }
-  });
-
-  dialog.addEventListener('close', () => {
-    pending?.abort();
-    pending = null;
-    busy(false);
-    form.reset();
-    form.hidden = false;
-    invite.hidden = fallback.hidden = true;
-    delete dialog.dataset.entry;
-    [first.textContent, second.textContent, summary.textContent] = intro;
-    dialog.scrollTop = 0;
-  });
-})();
-
 // Only the mail client opens the draft. No contact form data is submitted.
 const emailOptions=byId('email-options');
 const emailApp=one('.email-app',emailOptions);
@@ -410,17 +247,6 @@ emailOptions.addEventListener('close',()=>{
   address.classList.remove('done');
   one('.copied',address).textContent='';
 });
-
-// A shared link can open the same dialog as the cover and footer.
-const invite=byId('waitlist');
-function checkInvite(){
-  if(location.hash==='#waitlist' && !invite.open)openDialog(invite);
-}
-invite.addEventListener('close',()=>{
-  if(location.hash==='#waitlist') history.replaceState(null,'',location.pathname+location.search);
-});
-window.addEventListener('hashchange',checkInvite);
-checkInvite();
 
 // Reserve the rail's height in CSS, then populate it near the viewport.
 for(const reel of all('.photo-reel'))whenNear(reel,()=>initialiseReel(reel));
@@ -592,36 +418,4 @@ function initialiseReel(reel){
     const frame=e.target.closest('[data-frame]');
     if(frame && !moving)expand(Number(frame.dataset.frame));
   });
-}
-
-// Map the cursor across the whole control, keeping its hit area and text still.
-const rimControls='.mast [data-open="directory"], .menu-top [data-close], .finish-bar .up';
-for(const button of all(rimControls+', :is(a,button):has(> svg.arr)')){
-  const rim=button.matches(rimControls);
-  const arrow=button.querySelector('svg.arr');
-  const down=button.matches('.down'),up=button.matches('.up');
-  const left=button.matches('.prev,[data-shift="-1"]');
-  const diagonal=button.matches('.mast [data-open="waitlist"]');
-  const follow=event=>{
-    if(reduced.matches || event.pointerType!=='mouse')return;
-    const box=button.getBoundingClientRect();
-    const x=Math.max(-1,Math.min(1,2*(event.clientX-box.left)/box.width-1));
-    if(rim)button.style.setProperty('--pointer-x',((x+1)*50).toFixed(1)+'%');
-    if(!arrow)return;
-    const y=Math.max(-1,Math.min(1,2*(event.clientY-box.top)/box.height-1));
-    // The left arrow is mirrored, while the vertical ones are rotated.
-    const [along,across]=down?[y,-x]:up?[-y,x]:left?[-x,y]:
-      diagonal?[(x-y)/2,(x+y)/2]:[x,y];
-    arrow.style.setProperty('--aim',(across*7).toFixed(1)+'deg');
-    arrow.style.setProperty('--reach',(4.5+along*2.5).toFixed(1));
-  };
-  const reset=()=>{
-    if(rim)button.style.removeProperty('--pointer-x');
-    arrow?.style.removeProperty('--aim');
-    arrow?.style.removeProperty('--reach');
-  };
-  button.addEventListener('pointerenter',follow);
-  button.addEventListener('pointermove',follow);
-  button.addEventListener('pointerleave',reset);
-  button.addEventListener('pointercancel',reset);
 }
