@@ -1,0 +1,93 @@
+/* The leaderboard follows the width of the right-hand panel. */
+.relay-board#leaderboard {
+  --orange: #fc4c02;
+  --muted: #b8bfcb;
+  --subtle: #c8ced6;
+  --line: #49515e;
+  container-type: inline-size;
+  background: #15181d;
+  color: #fff;
+  padding: 0 5.55% 0 4.7%;
+  justify-content: center;
+}
+.standings {
+  font-family: var(--text-face);
+  font-weight: 500;
+  padding-block: 4.1cqi 5.45cqi;
+}
+.standings-label {
+  display: flex;
+  align-items: center;
+  gap: .92em;
+  font-size: clamp(13px,2.5cqi,26px);
+  line-height: 1.2;
+  color: var(--muted);
+}
+.standings-label strong {
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  color: white;
+  font-weight: 700;
+}
+.standings .building::before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--orange);
+  width: .68em;
+  height: .68em;
+}
+.standings h3 {
+  font: 600 clamp(26px,6.07cqi,70px)/1.1 var(--text-face);
+  margin-top: 5.16cqi;
+  letter-spacing: -.015em;
+}
+.standings-description {
+  font-size: clamp(15px,2.91cqi,32px);
+  line-height: 1.24;
+  color: var(--subtle);
+  margin-top: 1.36cqi;
+}
+.standings table {
+  table-layout: fixed;
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  margin-top: 3cqi;
+  line-height: 1.2;
+}
+.standings .position{width:9%}
+.standings .team{width:24%}
+.standings .project{width:28%}
+.standings .distance-run{width:20%}
+.standings .state{width:19%}
+.standings :is(td,th){padding:0;text-align:left;vertical-align:middle}
+.standings thead tr,.standings tbody tr:not(:last-child){border-bottom:1px solid var(--line)}
+.standings thead th,.standings tbody th span{
+  font-weight:500;font-size:clamp(13px,2.45cqi,25px);color:var(--subtle)
+}
+.standings thead th{height:max(40px,7cqi)}
+.standings tbody :is(td,th){height:max(57px,9.5cqi);font-size:clamp(16px,3cqi,34px);font-weight:600;white-space:nowrap}
+.standings tbody th span{display:block;margin-top:.1em;font-size:clamp(13px,2.19cqi,22px)}
+.standings tbody td.project{font-size:clamp(14px,2.5cqi,25px);font-weight:500;white-space:normal;padding-right:5px}
+.standings tbody tr:first-child td:first-child{color:var(--orange);font-weight:700}
+.standings tbody td:last-child{font-size:clamp(14px,2.59cqi,28px);font-weight:500}
+.standings .building::before{height:.53em;width:.53em;margin-right:.32em;vertical-align:.035em;background:#30d59a}
+.standings .stationary :is(td:first-child,td:last-child){color:var(--muted)}
+.standings-note{font-weight:650;font-size:clamp(18px,3.4cqi,34px);margin-top:3.4cqi}
+.standings-detail{font-size:clamp(15px,2.7cqi,28px);line-height:1.35;color:var(--subtle);margin-top:.45em;max-width:52ch}
+@container (max-width:540px){
+ .standings{padding-block:27px 32px}
+ .standings h3{font-size:clamp(24px,7.75cqi,32px);margin-top:18px}
+ .standings-description{margin-top:8px}
+ .standings .project{display:none}
+ .standings .position{width:12%}
+ .standings .team{width:39%}
+ .standings .distance-run{width:24%}
+ .standings .state{width:25%}
+ .standings tbody :is(td,th){font-size:clamp(14px,4.45cqi,18px);height:55px}
+ .standings tbody td:last-child{font-size:clamp(13px,4cqi,16px)}
+ .standings thead th,.standings tbody th span{font-size:clamp(12px,3.65cqi,14px)}
+ .standings-note{margin-top:20px}
+}

@@ -1,0 +1,219 @@
+/* The final invitation sits over the San Francisco photograph. */
+.tour-ui .finish #join{background:none;padding:0;scroll-margin-top:84px}
+main #race-day{scroll-margin-top:0;padding-top:var(--chapter-top)}
+/* Keep older bookmarks to the race-day schedule aligned with the new link. */
+main #questions{scroll-margin-top:var(--chapter-top)}
+.tour-ui .menu-art img[src*="mic-on-the-run-"]{object-position:34% 39%}
+.tour-ui .finish{
+  display:flex;flex-direction:column;align-items:stretch;min-height:100svh;
+  gap:0;position:relative;isolation:isolate;border:0;background:#050716;
+  padding:0 0 max(20px,env(safe-area-inset-bottom));
+}
+.finish .world{
+  position:relative;flex:1;overflow-anchor:none;
+  padding:max(86px,41svh - 11.5vw) var(--edge) clamp(24px,4svh,85px);
+}
+html.js .finish:not(.photo-ready){--finish-photo:none}
+.finish::before{
+  content:"";position:absolute;inset:0 0 105px;z-index:-1;
+  background:linear-gradient(90deg,#050716ed,#060929a1 39%,#0c11551f 80%),
+    linear-gradient(#293cfd75,#07369b45),
+    var(--finish-photo,url(../../assets/journey/golden-gate-fog-1920.webp)) 0% 49% / max(126%,180svh) auto no-repeat;
+  background-blend-mode:normal,color,normal;
+  mask-image:linear-gradient(0deg,transparent 1%,#000 34%);
+}
+.finish .destination{position:relative;max-width:55vw;pointer-events:none}
+.finish .destination :is(a,button){pointer-events:auto}
+.finish .race-actions{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(20px,2.4vw,50px)}
+.finish .sponsor-contact{
+  display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:.65em 1.1em;
+  color:white;background:#080e334d;border:1px solid #c5d5ffb3;border-radius:99px;
+  font-size:clamp(16px,1.37vw,24px);font-weight:650;text-decoration:none;white-space:nowrap;
+}
+.finish .sponsor-contact svg{width:1em;height:1em}
+.finish .sponsor-contact:is(:hover,:focus-visible,:active){background:#142fb366;border-color:#e0edff}
+@media(prefers-reduced-motion:no-preference){
+  .finish .sponsor-contact{transition:background-color .18s,border-color .18s}
+}
+.finish .destination>p{display:flex;align-items:center;gap:.4em;font-size:clamp(16px,1.5vw,26px)}
+.finish .destination h2{font-size:8.3vw;line-height:.93;letter-spacing:-.018em;white-space:nowrap;margin:.16em 0 .33em}
+.finish .destination h2 a,.finish .destination h2 a:hover{text-decoration:none}
+.finish .destination .text-link{font-size:clamp(20px,1.85vw,36px);gap:.63em}
+/* The same links stay visible at every size. */
+.tour-ui .finish .finish-bar{
+  display:grid;grid-template-columns:1.1fr .95fr 1fr max-content;align-items:start;gap:2vw;
+  position:relative;width:calc(100% - 2 * var(--edge));max-width:1600px;margin:0 auto;
+  padding:clamp(26px,2.25vw,52px) clamp(30px,3.4vw,68px) clamp(18px,1.7vw,42px);
+  border-radius:clamp(22px,2.25vw,40px);color:white;
+  background:var(--night-panel);box-shadow:var(--night-rim),0 0 22px #153bf324;
+  font-size:clamp(15px,1.25vw,22px);font-weight:530;line-height:1.2;text-transform:none;
+}
+.finish .finish-bar::before{
+  content:"";position:absolute;top:0;left:46%;width:49%;height:1px;
+  background:linear-gradient(90deg,transparent,#7cafff 54%,#c0deff 62%,#417cff 75%,transparent);
+  pointer-events:none;filter:drop-shadow(0 0 4px #6296ff);
+}
+.finish .finish-bar a{margin-left:0}
+.finish .finish-identity .site-privacy{
+  display:inline-flex;align-items:center;min-height:44px;color:#cbd5f6;
+  font-size:clamp(14px,1.1vw,19px);font-weight:500;text-underline-offset:.21em;
+}
+.finish .site-privacy:is(:hover,:focus-visible){color:white;text-decoration:underline}
+.finish .finish-identity{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:5px}
+.finish .finish-bar .brand img{width:clamp(125px,12.8vw,220px)}
+.finish .up{
+  position:relative;display:inline-flex;align-items:center;justify-content:space-between;
+  min-height:46px;gap:1.6em;padding:0 1.25em;border-radius:32px;font-weight:680;font-size:.95em;
+}
+.finish .up::before{content:"";position:absolute;inset:4px 0;border-radius:inherit;border:1px solid #afc9ff}
+.finish .up .arr{width:1.25em;rotate:-90deg}
+.finish .finish-bar h3{font:800 clamp(24px,2.2vw,42px)/1.1 var(--display-face);letter-spacing:-.015em;margin:0 0 .3em}
+.finish .finish-bar nav{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.finish .finish-bar nav a{
+  display:inline-flex;align-items:center;gap:.36em;min-height:44px;max-width:100%;color:#fafaff;
+  letter-spacing:-.015em;text-underline-offset:.22em;
+}
+.finish .finish-bar nav a:is(:hover,:focus-visible){text-decoration:underline}
+.finish .finish-bar nav a svg{width:.84em;height:.84em;flex:none;stroke:currentColor;stroke-width:1.65;fill:none}
+.finish .finish-contact .mailrow{gap:0;max-width:100%}
+.finish .finish-contact .mail{min-width:0;overflow-wrap:anywhere}
+.finish .finish-contact .copy{width:44px;min-height:44px;align-items:center;justify-content:center;margin:0;flex-shrink:0}
+.finish .finish-contact .copy::after{content:none}
+.finish .finish-contact .copy svg{width:1.05em}
+.finish .finish-contact .copy:hover{background:#ffffff1a}
+.finish .finish-bar :focus-visible{outline-offset:2px;border-radius:4px}
+.finish .finish-bar .up:focus-visible{border-radius:30px}
+@media (max-width:980px){
+ .tour-ui .finish .finish-bar{width:calc(100% - 24px);padding:24px;gap:18px 3vw;grid-template-columns:1fr 1fr max-content}
+ .finish .finish-identity{grid-column:1/-1;flex-direction:row;align-items:center;padding-bottom:17px;border-bottom:1px solid #ffffff47}
+ .finish .finish-bar .brand img{width:110px}
+}
+@media (max-width:740px),(max-width:1000px) and (orientation:portrait){
+ .finish .world{padding:max(120px,38svh - 150px) var(--edge) 34px}
+ .finish::before{
+   inset:0 0 auto;height:max(270px,65svh - 110px);
+   background:linear-gradient(0deg,#050716,#0507224d 34%,#080d416b 65%,#080c2826),linear-gradient(#2736fa96,#1134ffa6),
+     var(--finish-photo,url(../../assets/journey/golden-gate-fog-960.webp)) center 56% / cover no-repeat;
+   background-blend-mode:normal,color,normal;
+   mask-image:linear-gradient(0deg,transparent 1%,#000 48%);
+ }
+ .finish .destination{text-align:center;min-width:0;max-width:none}
+ .finish .race-actions{justify-content:center;gap:8px 18px}
+ .finish .sponsor-contact{font-size:15px;padding-inline:.9em}
+ .finish .destination>p{justify-content:center;font-size:16px}
+ .finish .destination h2{font-size:min(15.9vw,84px);margin:.2em 0 .09em}
+ .finish .destination .text-link{font-size:clamp(17px,4.75vw,20px)}
+ .finish .destination .text-link .arr{width:1.25em}
+ @media(max-width:390px){
+  .finish .race-actions{column-gap:13px}
+  .finish .sponsor-contact{font-size:14px}
+ }
+}
+@media(min-width:681px) and (max-width:1000px) and (orientation:portrait){
+ .finish::before{height:78svh}
+ .finish .world{display:grid;align-items:center;padding-block:clamp(96px,11svh,156px) 48px}
+}
+@media(max-width:680px){
+ .tour-ui .finish .finish-bar{
+   width:calc(100% - 20px);grid-template-columns:repeat(2,minmax(0,1fr));padding:15px clamp(18px,5vw,32px) 20px;
+   gap:15px 12px;font-size:15px;border-radius:21px;
+ }
+ .finish .finish-identity{gap:8px;padding-bottom:12px}
+ .finish .finish-bar .brand img{width:min(24vw,102px)}
+ .finish .finish-identity .site-privacy{font-size:clamp(13px,3.55vw,15px)}
+ .finish .finish-bar .up .arr{width:1.12em}
+ .finish .finish-bar .up{gap:.65em;padding-inline:.9em;font-size:14px}
+ .finish .finish-bar h3{margin-bottom:4px}
+ .finish .finish-bar .finish-contact{
+   grid-column:1/-1;border-top:1px solid #ffffff47;padding-top:16px;
+ }
+ .finish .finish-contact .mailrow{width:100%;justify-content:space-between}
+ .finish .finish-contact .copy{margin-right:-10px}
+}
+@media(max-width:364px){
+ .tour-ui .finish .finish-bar{padding-inline:15px;font-size:14px}
+ .finish .finish-bar h3{font-size:22px}
+ .finish .finish-bar .brand img{width:94px}
+ .finish .finish-bar .up{width:44px;justify-content:center;padding:0}
+ .finish .finish-bar .up span{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+ .finish *{transition:none}
+}
+
+/* A compact photo and an email app chooser share the waitlist's lighting. */
+.tour-ui #email-options{
+  --gutter:clamp(23px,3.3vw,40px);width:min(824px,94vw);max-height:calc(100dvh - 28px);
+  overflow:auto;border-radius:20px;background:var(--night-panel);color:#fff;
+  box-shadow:var(--night-shadow);padding:0;font:520 16px/1.25 var(--text-face);
+}
+.tour-ui #email-options[open]{display:grid;grid-template-columns:42% 58%}
+.tour-ui #email-options::backdrop{background:#01031bc9;backdrop-filter:blur(11px)}
+#email-options [data-close]{
+  position:absolute;z-index:1;top:14px;right:14px;justify-content:center;
+  width:44px;height:44px;font-size:14px;border-radius:50%;background:#0206176b;border:1px solid #fff6;
+}
+#email-options [data-close]:is(:hover,:focus-visible){background:#243f9f88;border-color:white}
+#email-options .contact-shot{
+  display:flex;align-items:flex-end;padding:24px;
+  background:linear-gradient(0deg,#040724bf,transparent 36%),
+    url("../../assets/journey/mic-on-the-run-1280.webp") 27% 50% / cover no-repeat;
+}
+#email-options .contact-shot img{width:114px;height:auto;filter:brightness(0) invert(1)}
+.contact-body{min-width:0;padding:42px var(--gutter) 24px}
+#email-options h2{font:800 clamp(38px,5vw,50px)/.99 var(--display-face);letter-spacing:-.02em}
+#email-prompt{font-size:clamp(14px,1.6vw,16px);margin:.95em 0 1.6em;color:#c8d3f3;line-height:1.33}
+.email-options a{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:30px 1fr 22px;
+  align-items:center;min-height:62px;gap:16px;border-top:1px solid #d3e0ff42;
+  font-size:clamp(19px,2.1vw,22px);font-weight:620;
+}
+.email-options .app-icon{width:26px;height:26px}
+.email-options a>svg:last-child{width:21px;height:21px;color:#cedaff}
+.email-options a::before{
+  content:"";position:absolute;z-index:-1;inset:2px -13px;border-radius:12px;
+  background:radial-gradient(ellipse 55% 105% at 82% -30%,#518fff88,transparent),#1746e333;
+  box-shadow:inset 0 0 0 1px #699cff77,inset 0 0 13px #3d64ffc4,0 0 14px #143fff2e;
+  opacity:0;pointer-events:none;
+}
+.email-options a:is(:hover,:focus-visible)::before{opacity:1}
+.email-options a:is(:hover,:focus-visible)>svg:last-child{color:white;filter:drop-shadow(0 0 6px #84b3ff)}
+.email-address{
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:0 6px;
+  border-top:1px solid #d3e0ff42;padding-top:13px;color:#d1dafa;font-size:clamp(14px,1.5vw,16px)
+}
+.email-address button{display:inline-flex;align-items:center;min-height:44px;gap:6px;color:#fff;font-weight:650}
+.email-address button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+.email-address button svg{width:17px;height:17px}
+.email-address .copied:empty{position:absolute}
+.email-address.done>span:first-child{display:none}
+.email-address .copied{order:-1}
+@media(prefers-reduced-motion:no-preference){
+ .email-options a::before{transition:opacity .17s ease}
+}
+@media(max-width:760px){
+ .tour-ui #email-options{width:min(440px,94vw);--gutter:clamp(19px,5.6vw,30px)}
+ .tour-ui #email-options[open]{grid-template-columns:1fr}
+ #email-options .contact-shot{height:clamp(125px,24dvh,195px);padding:16px var(--gutter);background-position:center,9% 12%;background-size:auto,139% auto}
+ #email-options .contact-shot img{width:88px}
+ .contact-body{padding-block:25px 15px}
+ #email-options h2{font-size:clamp(35px,10vw,44px)}
+ #email-prompt{margin:.8em 0 1.15em}
+ .email-options a{min-height:55px;gap:11px}
+ .email-address{padding-top:7px}
+ .email-address button{gap:4px}
+}
+@media(max-width:355px){
+ .email-address{font-size:13px}
+ .email-address button svg{display:none}
+ .email-address button{min-width:44px;justify-content:center}
+}
+@media(max-height:535px){
+ .tour-ui #email-options[open]{grid-template-columns:1fr;width:min(460px,94vw)}
+ #email-options .contact-shot{display:none}
+ .contact-body{padding-block:20px 10px}
+ #email-options h2{font-size:34px}
+ #email-prompt{margin:.55em 0 1em}
+ .email-options a{min-height:49px}
+ .email-address{padding-top:4px}
+}

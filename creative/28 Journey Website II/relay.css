@@ -1,0 +1,67 @@
+.tour-ui .opening .cover-join{min-height:44px}
+@media(max-width:369px){
+ .tour-ui #waitlist .enter-email button{gap:5px;padding-inline:10px;font-size:14px}
+ .tour-ui #waitlist .enter-email button .arr{display:block;width:1.12em}
+}
+
+/* The outer SVG keeps its compass direction. Only the drawing inside it moves. */
+svg.arr{overflow:visible;pointer-events:none}
+.tour-ui :is(a,button):is(:hover,:focus-visible,:active) > .arr,
+.photo-reel button[data-shift]:hover > .arr{translate:none}
+:is(a,button):is(:hover,:focus-visible,:active) > .arr{
+  filter:drop-shadow(0 0 5px #659effa6);
+}
+@media(prefers-reduced-motion:no-preference){
+  svg.arr{transition:filter .2s ease}
+  .pointer-arrow,.pointer-arrow .shaft,.pointer-arrow .tip{
+    transform-origin:1px 14px;
+    transition:transform .3s cubic-bezier(.2,.9,.25,1);
+  }
+  .pointer-arrow{
+    --extend:0;
+    transform:rotate(var(--aim,0deg));
+  }
+  .pointer-arrow .shaft{transform:scaleX(calc(1 + var(--extend) / 44))}
+  .pointer-arrow .tip{transform:translateX(calc(var(--extend) * 1px))}
+  :is(a,button):focus-visible > .arr .pointer-arrow{--extend:5}
+  @media(hover:hover){
+    :is(a,button):hover > .arr .pointer-arrow{--extend:var(--reach,5)}
+    :is(a,button):hover > .arr .pointer-arrow,
+    :is(a,button):hover > .arr .pointer-arrow path{transition-duration:.16s}
+  }
+  :is(a,button):active > .arr .pointer-arrow{--extend:-2;transform:rotate(0deg)}
+  :is(a,button):active > .arr .pointer-arrow path{transition-duration:.08s}
+}
+
+/* Borrow the light along the globe's rim for the two matching navigation bars. */
+.tour-ui :is(.mast [data-open="directory"],.menu-top [data-close],.finish-bar .up){
+  --rim-x:var(--pointer-x,76%);
+  isolation:isolate;
+}
+.tour-ui :is(.mast [data-open="directory"],.menu-top [data-close],.finish-bar .up)::before{
+  z-index:-1;pointer-events:none;opacity:1;border-color:#9cbcffb8;
+  background:radial-gradient(ellipse 46% 85% at var(--rim-x) 0%,#497dff66,transparent);
+  box-shadow:inset 0 1px 5px #a1cdff40,inset 0 0 15px #162aff73,0 0 7px #2149ff8f,0 0 17px #122dff54;
+}
+.tour-ui :is(.mast [data-open="directory"],.menu-top [data-close],.finish-bar .up)::after{
+  content:"";position:absolute;inset:4px 0;pointer-events:none;border-radius:inherit;
+  padding:1.5px;
+  background:radial-gradient(ellipse 45% 95% at var(--rim-x) 0%,white 0%,#98dfff 24%,#4282ff 57%,transparent);
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+}
+.tour-ui :is(.mast [data-open="directory"],.menu-top [data-close],.finish-bar .up):is(:hover,:focus-visible,:active)::before{
+  border-color:#cde7ff;background-color:#1a38ed55;
+  box-shadow:inset 0 1px 6px #b6deff7a,inset 0 0 14px #103effbf,0 0 8px 1px #326bffba,0 0 22px 2px #132dff8c;
+}
+
+.finish .sponsor-contact:is(:hover,:focus-visible,:active) svg{filter:drop-shadow(0 0 5px #659effa6)}
+.tour-ui #waitlist .enter-email:focus-within{
+  box-shadow:0 0 12px #93cfffad,0 0 26px #478aff8c;
+}
+@media(prefers-reduced-motion:no-preference){
+  .tour-ui :is(.mast [data-open="directory"],.menu-top [data-close],.finish-bar .up)::before{
+    transition:box-shadow .22s,border-color .22s,background-color .22s;
+  }
+  .tour-ui #waitlist .enter-email{transition:box-shadow .2s}
+}
