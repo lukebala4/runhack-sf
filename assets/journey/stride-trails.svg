@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" fill="none" stroke="#2036fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>In stride</title>
+  <!-- A small brush of speed behind the raised heel, parallel to the track. -->
+  <g stroke="none" fill="#2036fa">
+    <path d="M60 432Q169 469 268 489L268 494Q168 471 60 432Z"/>
+    <path d="M164 477Q218 493 267 501L267 504Q212 493 164 477Z"/>
+  </g>
+</svg>

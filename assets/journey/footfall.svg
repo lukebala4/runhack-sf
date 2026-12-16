@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="700" viewBox="0 0 560 700" fill="none" stroke="#c2ff44" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Footfall</title>
+  <defs>
+    <clipPath id="sole">
+      <path d="M0 0H120L161 422Q184 450 211 457Q232 466 257 461Q288 456 307 425L305 390 314 0H560V700H0Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#sole)">
+    <g transform="translate(243 466) rotate(-9)">
+      <ellipse rx="52" ry="15"/>
+      <ellipse rx="96" ry="28"/>
+      <ellipse rx="160" ry="46"/>
+    </g>
+  </g>
+</svg>

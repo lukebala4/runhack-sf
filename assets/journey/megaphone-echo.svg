@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="960" viewBox="0 0 640 960" fill="none" stroke="#ffe337" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+  <title>Loudspeaker</title>
+  <!-- Each wavefront follows the tilt of the horn. -->
+  <g transform="translate(334 262) rotate(22)">
+    <ellipse rx="44" ry="38"/>
+    <path d="M-55 26C-37 72 37 72 55 26M-80 44C-50 110 50 110 80 44M-114 68C-71 165 71 165 114 68"/>
+  </g>
+</svg>

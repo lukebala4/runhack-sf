@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1710" viewBox="0 0 960 1710" fill="none" stroke="#fffdf1" stroke-width="3">
+  <title>Barcelona seafront wave</title>
+  <!-- Follow the motion into the phone, leaving the runner clear. -->
+  <path d="M-6 646C37 646 47 607 80 607S129 686 170 686 225 521 285 521 339 699 399 699"/>
+  <circle cx="399" cy="699" r="23"/>
+  <circle cx="399" cy="699" r="5" fill="#fffdf1"/>
+</svg>

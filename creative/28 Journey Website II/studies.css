@@ -6,10 +6,32 @@
   --crop:50% 60%;
   --tone:grayscale(1) contrast(1.12) brightness(1.07);
 }
-.frames [data-frame]:has(> img[data-study="code"]){
-  --drawing:url(../../assets/journey/seafront-code.svg);
+.frames [data-frame]:has(> img[data-study="echo"]){
+  --drawing:url(../../assets/journey/megaphone-echo.svg);
+  --tone:grayscale(1) contrast(1.12) brightness(.84);
+}
+.frames [data-frame]:has(> img[data-study="stride"]){
+  --drawing:url(../../assets/journey/stride-trails.svg);
+  --crop:28% 50%;
+  --tone:saturate(.86);
+}
+.frames [data-frame]:has(> img[data-study="wave"]){
+  --drawing:url(../../assets/journey/seafront-wave.svg);
   --crop:50% 63%;
   --tone:saturate(.57) sepia(.19) brightness(.74) contrast(1.06);
+}
+.frames [data-frame]:has(> img[data-study="earbud"]){
+  --drawing:url(../../assets/journey/earbud-wave.svg);
+  --crop:50% 18%;
+  --tone:saturate(.94);
+}
+.frames [data-frame]:has(> img[data-study="footfall"]){
+  --drawing:url(../../assets/journey/footfall.svg);
+  --tone:saturate(.78) contrast(1.04);
+}
+.frames [data-frame]:has(> img[data-study="dusk"]){
+  --drawing:url(../../assets/journey/skyline-orbit.svg);
+  --tone:saturate(.86) contrast(1.04);
 }
 :is(.frames [data-frame],.rules .feature):has(> img[data-study]){
   position:relative;
@@ -17,11 +39,11 @@
 }
 :is(.frames [data-frame],.rules .feature) > img[data-study]{
   filter:var(--tone);
-  object-position:var(--crop);
+  object-position:var(--crop,center);
 }
 :is(.frames [data-frame],.rules .feature):has(> img[data-study])::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:var(--drawing) var(--crop) / cover no-repeat;
+  background:var(--drawing) var(--crop,center) / cover no-repeat;
 }
 /* Preserve both ends of the vertical axis on narrow and very wide screens. */
 .rules .feature:has(> img[data-study]){width:min(100%,608px);justify-self:center}

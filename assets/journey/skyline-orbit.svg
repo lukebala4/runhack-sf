@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" fill="none" stroke="#ffed83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Last light</title>
+  <!-- The arc sets behind the rooftops. -->
+  <path d="M207 453A268 268 0 0 1 743 423"/>
+  <circle cx="665" cy="249" r="17" fill="#ffed83" stroke="none"/>
+</svg>
