@@ -3,7 +3,7 @@ html:has(#directory[open]) .mast{visibility:hidden}
 main [id]{scroll-margin-top:calc(68px + env(safe-area-inset-top))}
 main{--chapter-top:calc(clamp(84px,7.5vw,116px) + env(safe-area-inset-top))}
 main > :is(#rule,#london,#barcelona,#san-francisco,#impact,#join){scroll-margin-top:0}
-main .rule,main .london,main .barcelona-intro,main .sf-heading,main .reach{padding-top:var(--chapter-top)}
+main .rule,main .london,main .barcelona-intro,main .sf-heading{padding-top:var(--chapter-top)}
 .tour-ui .sky .peek[data-for=london]{object-position:14% 38%;mask-image:linear-gradient(to right,transparent,#000 36%)}
 /* Keep the runner's face in view in both Barcelona previews. */
 .tour-ui .sky .peek[data-for=barcelona],
@@ -34,19 +34,6 @@ main [tabindex="-1"]:focus,.opening:focus{outline:0}
   background:radial-gradient(ellipse 44% 130% at 22% -35%,#548dffad,transparent 85%),
     linear-gradient(112deg,#0e1f97,#1311d1 54%,#0b1668);
   box-shadow:inset 0 0 0 1px #91bfff6b,inset 0 2px 9px #83abff57,0 2px 12px #132dff24;
-}
-.runway .runway-sf{
-  background:radial-gradient(ellipse 52% 106% at 35% 102%,#122982 0%,transparent 88%),
-    linear-gradient(112deg,#07091a,#0c1645 55%,#06091a);
-}
-.runway .runway-rail-sf::before{background:#88a9ff66}
-.runway .runway-fill{background:#e1efff;box-shadow:0 0 5px #70a7ff,0 0 16px #325bff}
-.runway .runway-rail-sf .runway-dot{box-shadow:0 0 7px #9ecaff,0 0 21px 3px #2256ff}
-@media(max-width:680px){
-  .runway .runway-stops-sf li:has(+ .is-done)::after{
-    width:3px;background:#e1efff;box-shadow:0 0 5px #70a7ff,0 0 16px #325bff
-  }
-  .runway .runway-stops-sf .is-done::before{box-shadow:0 0 6px #bedcff,0 0 17px 2px #2256ff}
 }
 .tour-ui .partnership{min-height:44px;display:flex;align-items:center}
 .tour-ui .mast .where{
@@ -106,8 +93,6 @@ main .photo-reel header{display:flex;align-items:center;gap:clamp(12px,1.75vw,36
 .frames.dragging{scroll-snap-type:none}
 .frames.dragging [data-frame]{cursor:grabbing}
 .barcelona .photo-reel{padding-bottom:clamp(44px,6vw,96px)}
-.distance{grid-template-rows:auto auto}
-.distance .lane-3{padding-top:0}
 @media(max-width:760px){
  main .photo-reel{--frame-height:min(85vw,57svh)}
  main .photo-reel header{gap:4px;margin-bottom:18px}

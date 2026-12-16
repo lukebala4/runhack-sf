@@ -13,11 +13,13 @@ const SRC = 'creative/28 Journey Website II';
 const OUT = 'dist';
 const SITE = 'https://www.runninghackathon.com';
 const PAGES_HOST = 'https://lukebala4.github.io/runhack-sf/';
+const PUBLIC_PAGES = ['index.html', 'mechanics.html', 'blog.html'];
+const canonical = name => SITE + '/' + (name === 'index.html' ? '' : name);
 const FILES = [
-  'index.html', 'privacy.html', 'sign-up.html', 'type/lettering.css', 'site.css',
+  ...PUBLIC_PAGES, 'privacy.html', 'sign-up.html', 'type/lettering.css', 'site.css',
   'blend.css', 'blend-cover.css', 'leaderboard.css', 'finish.css', 'globe.css',
-  'invitation.css', 'relay.css', 'story.css', 'directory.css',
-  'site.js', 'chapters.js', 'globe.js', 'globe-land.js',
+  'invitation.css', 'relay.css', 'story.css', 'directory.css', 'chapter.css', 'edition.css',
+  'site.js', 'chapters.js', 'globe.js', 'globe-land.js', 'mechanics.js',
 ];
 const STATIC_FILES = ['atlas.svg', 'type/run-hack-display.woff2', 'type/run-hack-display-italic.woff2', 'favicon.ico', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png'];
 
@@ -35,13 +37,12 @@ for (const name of FILES) {
   // Assets move to the root in dist. Nested stylesheets need one more directory step than the pages.
   const directory = path.posix.dirname(name);
   text = text.replace(/(?:\.\.\/)+(assets\/[A-Za-z0-9_\-./%]+)/g, (_, p) => path.posix.relative(directory, asset(p)));
-  // absolute links to this site's own files on GitHub Pages (the share picture)
-  text = text.split(PAGES_HOST + 'assets/').map((part, i) => {
-    if (i === 0) return part;
+  // Share images may already have an absolute production URL and appear nowhere else.
+  text = text.replaceAll(PAGES_HOST + 'assets/', SITE + '/assets/');
+  for (const part of text.split(SITE + '/assets/').slice(1)) {
     const m = /^[A-Za-z0-9_\-./%]+/.exec(part);
     if (m) asset('assets/' + m[0]);
-    return SITE + '/assets/' + part;
-  }).join('');
+  }
   if (name.endsWith('.html')) {
     text = text.replace(/(<link\s+rel="(?:icon|apple-touch-icon)"\s+href=")(?!\/|https?:)/g, '$1/');
   }
@@ -73,11 +74,13 @@ for (const name of FILES) {
     });
     text = text.replace(at, `  <link rel="canonical" href="${SITE}/">\n${at}\n  <meta property="og:url" content="${SITE}/">`);
     text = text.replace('</head>', `  <script type="application/ld+json">${jsonLd}</script>\n</head>`);
-    const hidden = /^[ \t]*<meta name="robots" content="noindex">\r?\n/m;
-    if (!hidden.test(text)) fail('index.html: the robots line this script removes has changed');
-    text = text.replace(hidden, '');
-    if (/name="robots"/.test(text)) fail('unexpected additional robots metadata on the homepage');
-    text = text.replace('</head>', '  <meta name="robots" content="max-image-preview:large">\n</head>');
+  }
+  if (PUBLIC_PAGES.includes(name)) {
+    if (!text.includes(`<link rel="canonical" href="${canonical(name)}">`)) fail(`${name}: missing canonical URL`);
+    const hidden = '<meta name="robots" content="noindex">';
+    if (!text.includes(hidden)) fail(`${name}: missing draft robots marker`);
+    text = text.replace(hidden, '<meta name="robots" content="max-image-preview:large">');
+    if (/noindex/i.test(text) || text.split('name="robots"').length !== 2) fail(`${name}: unexpected robots metadata`);
   }
   if (text.includes('../../')) fail(`${name}: a path that climbs out of the site is left after rewriting`);
   if (text.includes(PAGES_HOST)) fail(`${name}: a github.io address is left after rewriting`);
@@ -104,11 +107,15 @@ if (!links.length) fail('no homepage stylesheets found');
 fs.writeFileSync(output('home.css'), links.map(m => bundleStyles(m[1])).join('\n'));
 const land = versioned('globe-land.js');
 fs.writeFileSync(output('globe.js'), built('globe.js').replace("'./globe-land.js'", "'./" + land + "'"));
-const page = home
-  .replace(styles, (tag, name, offset) => offset === links[0].index
-    ? `<link rel="stylesheet" href="${versioned('home.css')}">\n<link rel="modulepreload" href="${land}">` : '')
-  .replace(/<script ([^>]*?)src="([\w.-]+\.js)"/g, (_, attrs, name) => `<script ${attrs}src="${versioned(name)}"`);
-fs.writeFileSync(output('index.html'), page);
+const bundledHome = home.replace(styles, (tag, name, offset) => offset === links[0].index
+  ? '<link rel="stylesheet" href="home.css">\n<link rel="modulepreload" href="globe-land.js">' : '');
+// Version the final CSS and JS after all source paths and globe imports have been rewritten.
+const localResource = /(<(?:link|script)\b[^>]*?\s(?:href|src)="\/?)([\w./-]+\.(?:css|js))(?:\?[^"]*)?"/g;
+for (const name of PUBLIC_PAGES) {
+  const page = name === 'index.html' ? bundledHome : built(name);
+  const html = page.replace(localResource, (_, prefix, file) => prefix + versioned(file) + '"');
+  fs.writeFileSync(output(name), html);
+}
 
 for (const name of STATIC_FILES) fs.copyFileSync(path.join(SRC, name), path.join(OUT, name));
 
@@ -136,18 +143,21 @@ for (const rel of [...used].sort()) {
 const { $schema, framework, buildCommand, outputDirectory, installCommand, ...serving } = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
 fs.writeFileSync(path.join(OUT, 'vercel.json'), JSON.stringify({ $schema, ...serving }, null, 2) + '\n');
 
-// Crawl directives and XML sitemap for the canonical indexable page only (privacy.html and sign-up.html stay noindex).
+// Only public pages belong in the sitemap. Privacy and sign-up stay noindex.
 fs.writeFileSync(
   path.join(OUT, 'robots.txt'),
   `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`
 );
 // Use the last content commit, never the build date. Omit the date outside a Git checkout.
-const lastEdit = spawnSync('git', ['log', '-1', '--format=%cs', '--', path.join(SRC, 'index.html')], { encoding: 'utf8' });
-const date = lastEdit.stdout?.trim();
-const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `\n    <lastmod>${date}</lastmod>` : '';
+const entries = PUBLIC_PAGES.map(name => {
+  const lastEdit = spawnSync('git', ['log', '-1', '--format=%cs', '--', path.join(SRC, name)], { encoding: 'utf8' });
+  const date = lastEdit.stdout?.trim();
+  const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `\n    <lastmod>${date}</lastmod>` : '';
+  return `  <url>\n    <loc>${canonical(name)}</loc>${lastmod}\n  </url>`;
+});
 fs.writeFileSync(
   path.join(OUT, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE}/</loc>${lastmod}\n  </url>\n</urlset>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`
 );
 
 console.log(`build_site: ${FILES.length + STATIC_FILES.length} site files and ${used.size} shared assets (${(bytes / 1048576).toFixed(1)} MB) written to ${OUT}/`);
