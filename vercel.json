@@ -5,6 +5,32 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "runninghackathon-sf.vercel.app" }],
+      "destination": "https://www.runninghackathon.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sign-up.html",
+      "destination": "/#waitlist",
+      "permanent": true
+    },
+    {
+      "source": "/sign-up",
+      "destination": "/#waitlist",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
       "source": "/event-privacy",
       "destination": "https://barcelona.runninghackathon.com/event-privacy",
       "permanent": true
