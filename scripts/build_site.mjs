@@ -2,7 +2,7 @@
 //
 //   node scripts/build_site.mjs        (run from the repository root; needs nothing but Node)
 //
-// GitHub Pages serves this whole repository, creative workspace and all. runninghackathon.com serves only the
+// runninghackathon.com serves only the
 // journey site: this script copies creative/28 Journey Website II into dist/ with its pages at the root, and with
 // them only the files under assets/ that those pages, stylesheets and script actually use. The deploy script
 // publishes dist/ to the domain.
@@ -22,8 +22,13 @@ const SRC = 'creative/28 Journey Website II';
 const OUT = 'dist';
 const SITE = 'https://www.runninghackathon.com';
 const PAGES_HOST = 'https://lukebala4.github.io/runhack-sf/';
-const FILES = ['index.html', 'privacy.html', 'sign-up.html', 'site.css', 'site.js', 'type/lettering.css'];
-const STATIC_FILES = ['type/run-hack-display.woff2', 'type/run-hack-display-italic.woff2', 'favicon.ico', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png'];
+const FILES = [
+  'index.html', 'privacy.html', 'sign-up.html', 'type/lettering.css', 'site.css',
+  'blend.css', 'blend-cover.css', 'leaderboard.css', 'finish.css', 'globe.css',
+  'invitation.css', 'relay.css', 'story.css', 'directory.css',
+  'site.js', 'chapters.js', 'globe.js', 'globe-land.js',
+];
+const STATIC_FILES = ['atlas.svg', 'type/run-hack-display.woff2', 'type/run-hack-display-italic.woff2', 'favicon.ico', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png'];
 
 const fail = (why) => { console.error('build_site: ' + why); process.exit(1); };
 if (!fs.existsSync(path.join(SRC, 'index.html'))) fail(`run me from the repository root (no ${SRC}/index.html here)`);

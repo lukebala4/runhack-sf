@@ -1,0 +1,72 @@
+/* Running Hackathon San Francisco. Plain script, no dependencies, nothing that runs while the reader scrolls the page. */
+
+/* The address can be copied with one press. */
+(() => {
+  for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', () => {
+    const text = b.dataset.copy, row = b.parentNode, note = row.querySelector('.copied');
+    const done = () => { if (!note) return; note.textContent = 'Copied to clipboard'; row.classList.add('done'); clearTimeout(b._t); b._t = setTimeout(() => { note.textContent = ''; row.classList.remove('done'); }, 2200); };
+    const old = () => {
+      const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      (b.closest('dialog') || document.body).append(t); t.select();
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+      t.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, old); else old();
+  });
+})();
+
+/* Mark the current section and pause the films outside the viewport. */
+(() => {
+  'use strict';
+  const io = 'IntersectionObserver' in window;
+
+  let settled=false;
+  for(const t of ["wheel","touchstart","keydown","pointerdown"]) addEventListener(t,()=>{settled=true},{passive:true,once:true});
+  // A visitor who arrived at a part of the page is put back on it once the typefaces are in (they shift things a
+  // line or so), unless they have already started to move about, or the browser is putting them back where they
+  // were (a reload, the Back button). Links within the page glide only after that (html.arrived in site.css): a
+  // glide still running when the typefaces land would carry on from the wrong place and stop short of the section.
+  const arrived = () => requestAnimationFrame(() => document.documentElement.classList.add('arrived'));
+  const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  if (location.hash.length > 1 && (!nav || nav.type === 'navigate') && document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      if (!settled) { let t = null; try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {} if (t) t.scrollIntoView(); }
+      arrived();
+    }, arrived);
+  } else arrived();
+
+  // films: fetched when near, playing only while on screen, with a pause button
+  const tall = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+  for (const fig of document.querySelectorAll('.film')) {
+    const v = fig.querySelector('video.loop'), btn = fig.querySelector('.film-pause');
+    if (!v) continue;
+    let want = !quiet, seen = false, loaded = false;
+    v.addEventListener('loadeddata', () => fig.classList.add('rolling'), { once: true });   // until then the still shows
+    const load = () => { if (loaded) return; loaded = true; v.src = tall ? v.dataset.tall : v.dataset.wide; };
+    const sync = () => {
+      // only a refusal to play by itself switches the loop off; a play cut short by scrolling on is not one
+      if (seen && want && !document.hidden && !document.querySelector('dialog[open]')) { load(); const p = v.play(); if (p && p.catch) p.catch(err => { if (!err || err.name !== 'NotAllowedError') return; want = false; if (btn) btn.setAttribute('aria-pressed', 'true'); }); }
+      else if (!v.paused) v.pause();
+      if (btn) btn.setAttribute('aria-pressed', String(!want));
+    };
+    if (io) {
+      new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting && want) load(); }, { rootMargin: '60% 0px' }).observe(fig);
+      new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.35 }).observe(fig);
+    }
+    if (btn) btn.addEventListener('click', () => { want = !want; sync(); });
+    document.addEventListener('visibilitychange', sync);
+    document.addEventListener('dialog-change',sync);
+    sync();
+  }
+
+  // the highlighter on the press clipping is drawn once
+  const clip = document.querySelector('.clip');
+  if (clip && io) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { clip.classList.add('seen'); o.disconnect(); } }, { threshold: 0.6 }).observe(clip);
+  else if (clip) clip.classList.add('seen');
+
+  // the hedgehog runs in once, when its lane has come on screen
+  const lane = document.querySelector('.hogrun');
+  if (lane && io) { lane.classList.add('ready'); new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { lane.classList.add('run'); o.disconnect(); } }, { threshold: 0.6 }).observe(lane); }
+
+})();

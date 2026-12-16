@@ -1,341 +1,599 @@
-/* Running Hackathon San Francisco. Plain script, no dependencies, nothing that runs while the reader scrolls the page. */
+'use strict';
+const one = (sel,root=document) => root.querySelector(sel);
+const all = (sel,root=document) => Array.from(root.querySelectorAll(sel));
+const byId = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+const portrait = matchMedia('(orientation:portrait)');
+const cover = one('.opening'), menu=byId('directory'), picture=byId('picture');
+const where = one('.where'), mast=one('.mast'), film=one('#player video');
 
-/* On a phone the sponsor buttons hand over to the phone's own mail app; on a computer they open a Gmail draft. */
-(() => {
-  if (!matchMedia('(pointer: coarse)').matches) return;
-  for (const a of document.querySelectorAll('a[href*="mail.google.com/mail/?view=cm"]')) {
-    a.href = 'mailto:runninghackathon@gmail.com?subject=' + encodeURIComponent('Sponsorship enquiry | Running Hackathon San Francisco') + '&body=' + encodeURIComponent("Hi Running Hackathon team,\n\nI'm [name] from [company]. We'd like to hear more about sponsoring Running Hackathon San Francisco in April 2027.\n\nThanks");
-    a.removeAttribute('target');
-    const note = a.querySelector('.sr'); if (note) note.textContent = ' (opens your mail app)';
-  }
-})();
-
-/* The three lines in the top bar open the menu; a press elsewhere, Escape, or choosing a link closes it. */
-(() => {
-  const btn = document.querySelector('.menu-btn'), list = document.getElementById('menu-list');
-  if (!btn || !list) return;
-  const set = open => { list.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
-  const bar = document.getElementById('bar'), cover = document.getElementById('cover');
-  if (bar && cover && 'IntersectionObserver' in window) {
-    const showBar = show => {
-      bar.toggleAttribute('inert', !show);
-      if (!show) set(false);
-    };
-    bar.classList.add('scroll-nav');
-    showBar(window.scrollY > 0);
-    new IntersectionObserver(([entry]) => {
-      showBar(entry.boundingClientRect.top < 0);
-    }, { threshold: 1 }).observe(cover.querySelector('.cover-start'));
-
-    const titles = cover.querySelector('.cover-titles');
-    new IntersectionObserver(([entry]) => {
-      titles.classList.toggle('leaving', entry.boundingClientRect.top < 0);
-    }, { threshold: .99 }).observe(cover.querySelector('h1'));
-  }
-  btn.addEventListener('click', e => { e.stopPropagation(); set(list.hidden); });
-  document.addEventListener('click', e => { if (!list.hidden && (!list.contains(e.target) || e.target.closest('a'))) set(false); });
-  document.addEventListener('pointerdown', e => { if (!list.hidden && !list.contains(e.target) && !btn.contains(e.target)) set(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !list.hidden) { set(false); btn.focus(); } });
-  // focus leaving for something outside closes it; focus that goes nowhere (plain text in the menu was pressed) does not
-  list.addEventListener('focusout', e => { const to = e.relatedTarget; if (to && !list.contains(to) && to !== btn) set(false); });
-})();
-
-/* The address can be copied with one press. */
-(() => {
-  for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', () => {
-    const text = b.dataset.copy, row = b.parentNode, note = row.querySelector('.copied');
-    const done = () => { if (!note) return; note.textContent = 'Copied to clipboard'; row.classList.add('done'); clearTimeout(b._t); b._t = setTimeout(() => { note.textContent = ''; row.classList.remove('done'); }, 2200); };
-    const old = () => {
-      const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
-      document.body.append(t); t.select();
-      try { if (document.execCommand('copy')) done(); } catch (e) {}
-      t.remove();
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, old); else old();
+function preview(link){
+  const city=link?.hash.slice(1);
+  if (city===cover.dataset.peek) return;
+  if (city) cover.dataset.peek=city;
+  else delete cover.dataset.peek;
+  all('.peek').forEach(img=>img.classList.toggle('on',img.dataset.for===city));
+  all('.names a').forEach(a=>a.classList.toggle('selected',a===link));
+}
+function listenForChoice(nav,show){
+  nav.addEventListener('pointermove',e=>{
+    if(e.pointerType==='mouse' && !portrait.matches && innerWidth>740 && innerHeight>560) show(e.target.closest('a'));
   });
-})();
+  nav.addEventListener('pointerleave',()=>show());
+  nav.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible') && !portrait.matches) show(e.target.closest('a'))});
+  nav.addEventListener('focusout',()=>show());
+}
+listenForChoice(one('.names'),preview);
 
-/* The London film plays on the page, in a full-screen player, instead of opening the file. */
-(() => {
-  const player = document.getElementById('player');
-  if (!player || !player.showModal) return;
-  const film = player.querySelector('video');
-  let opener = null;
-  for (const a of document.querySelectorAll('[data-film]')) a.addEventListener('click', e => {
-    e.preventDefault();
-    opener = a.closest('#menu-list') ? document.querySelector('.menu-btn') : a;
-    player.showModal();
-    film.focus({ preventScroll: true });
-    const p = film.play(); if (p && p.catch) p.catch(() => {});
+// Keep the next race in view until someone explores a past event.
+const menuPreview=one('.menu-art img');
+const menuCaption=one('.menu-art span');
+function menuArt(link){
+  const city=link?.hash.slice(1) || 'san-francisco';
+  if(menuPreview.dataset.city===city)return;
+  const art=one('.peek[data-for="'+city+'"]');
+  menuPreview.dataset.city=city;
+  menuPreview.src=art.dataset.menuSrc || art.dataset.src;
+  menuCaption.textContent=link?.querySelector('span').textContent || '';
+}
+// On compact screens the bridge sits behind the SF title and stays there.
+const sidePreview=matchMedia('(min-width:661px) and (min-height:531px)');
+for(const link of all('.menu-past a')){
+  link.addEventListener('pointerenter',e=>{
+    if(sidePreview.matches && e.pointerType!=='touch')menuArt(link);
   });
-  player.addEventListener('close', () => { film.pause(); if (opener) opener.focus({ preventScroll: true }); });
-  player.querySelector('.player-close').addEventListener('click', () => player.close());
-  player.addEventListener('click', e => { if (e.target === player) player.close(); });
-})();
+  link.addEventListener('pointerleave',()=>menuArt());
+  link.addEventListener('focus',()=>{if(sidePreview.matches)menuArt(link)});
+  link.addEventListener('blur',()=>menuArt());
+}
+sidePreview.addEventListener('change',()=>{if(menu.open)menuArt()});
 
-/* Mark the current section and pause the films outside the viewport. */
+// Load each city photo on hover or keyboard focus.
+function preparePreview(event){
+  const link=event.target.closest('a');
+  if(!link || portrait.matches || (event.type==='pointerover' && event.pointerType!=='mouse'))return;
+  const image=one('.peek[data-for="'+link.hash.slice(1)+'"]');
+  if(image && !image.hasAttribute('src'))image.src=image.dataset.src;
+}
+one('.names').addEventListener('pointerover',preparePreview);
+one('.names').addEventListener('focusin',preparePreview);
+
+function whenNear(element,load){
+  if(!('IntersectionObserver' in window)){load();return}
+  let loaded=false;
+  const io=new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting))start();
+  },{rootMargin:'800px 0px'});
+  function start(){
+    if(loaded)return;
+    loaded=true;
+    io.disconnect();
+    element.removeEventListener('focusin',start);
+    load();
+  }
+  element.addEventListener('focusin',start);
+  io.observe(element);
+}
+const finishPhoto=one('.finish');
+if(finishPhoto)whenNear(finishPhoto,()=>finishPhoto.classList.add('photo-ready'));
+
+const syncClip=()=>document.dispatchEvent(new Event("dialog-change"));
+function closeDialogs(){
+  all('dialog[open]').forEach(dialog=>dialog.close());
+}
+function openDialog(dialog){
+  closeDialogs();
+  if(dialog===menu) menuArt();
+  dialog.showModal();
+  syncClip();
+  if (dialog.id==='player'){
+    film.muted=true;
+    film.play().catch(()=>{});
+  }
+}
+for(const dialog of all('dialog')){
+  dialog.addEventListener('close',()=>{
+    if(dialog.id==='player')film.pause();
+    syncClip();
+  });
+  one('[data-close]',dialog).onclick=()=>dialog.close();
+  dialog.addEventListener('click',e=>{
+    if(e.target!==dialog)return;
+    const box=dialog.getBoundingClientRect();
+    if(e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom) dialog.close();
+  });
+}
+all('[data-open]').forEach(btn=>btn.onclick=e=>{e.preventDefault();openDialog(byId(btn.dataset.open))});
+
+let images=[],index=0;
+const count=(i,total)=>String(i+1).padStart(2,'0')+' / '+total;
+function showPhoto(i){
+  index=(i+images.length)%images.length;
+  const src=images[index];
+  const img=one('img',picture);
+  img.src=src.currentSrc || src.src; img.alt=src.alt;
+  one('.rail span',picture).textContent=count(index,images.length);
+}
+one('.next',picture).onclick=()=>showPhoto(index+1);
+one('.prev',picture).onclick=()=>showPhoto(index-1);
+picture.addEventListener('keydown',e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();showPhoto(index+(e.key==='ArrowRight'?1:-1));
+  }
+});
+let start;
+picture.addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true});
+picture.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-start;
+  if(Math.abs(dx)>50)showPhoto(index+(dx<0?1:-1));
+},{passive:true});
+
+const sections={rule:'The rule',london:'London',impact:'Impact',barcelona:'Barcelona','san-francisco':'San Francisco'};
+function displaySection(id){
+  where.hidden=!id;
+  where.textContent=sections[id] || '';
+  mast.classList.toggle('solid',Boolean(id));
+}
+displaySection('');
+
+// The same city can be chosen by name or by its pin on the map.
+const mapNav=one('.opening .earth');
+const cityLinks=all('.names a');
+function highlightCity(pin){
+  const city=pin && !mapNav.classList.contains('dragging') ? pin.hash : '';
+  cityLinks.forEach(link=>link.classList.toggle('from-map',link.hash===city));
+}
+listenForChoice(mapNav,highlightCity);
+mapNav.addEventListener('pointerdown',()=>highlightCity());
+
+function closeNavigation(){
+  if(menu.open)menu.close();
+  preview();
+}
+all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  if(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || a.dataset.open)return;
+  closeNavigation();
+  if(!a.closest('.names,.earth,.menu-main,.finish,.partnership,.intro,.brand,.photo-link,.closing-actions,.chapter-jump,.race-answers,.relay-kinds,.sf-actions'))return;
+  const dest=byId(a.hash.slice(1));
+  if(!dest)return;
+  e.preventDefault();
+  trackingScroll=false;
+  if(location.hash!==a.hash) history.pushState(null,'',a.hash);
+  if(dest.id==='sponsor') one('.sponsor-contact',dest).focus({preventScroll:true});
+  else {
+    dest.tabIndex=-1;
+    dest.focus({preventScroll:true});
+  }
+  const jump=a.closest('.names,.earth,.menu-main,.chapter-jump,.finish-bar') || dest===cover || dest.id==='sponsor';
+  dest.scrollIntoView({behavior:reduced.matches||jump?'instant':'auto'});
+}));
+matchMedia('(orientation:portrait)').addEventListener('change',()=>preview());
+window.addEventListener('popstate',()=>{trackingScroll=false;closeDialogs();preview()});
+
+// Keep explicit links and browser history intact. Update a copied link only after
+// the visitor has moved into a different part of the story and stopped scrolling.
+let trackingScroll=false, scrollIdle, navFrame, activeSection;
+let activeMenuId;
+const menuLinks=all('.menu-main a');
+const anchors=all('section[data-nav],.photo-reel,#film,#race-day,#faq');
+function noteScroll(event){
+  if(event.type==='keydown' && !['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))return;
+  if(!one('dialog[open]'))trackingScroll=true;
+}
+for(const name of ['keydown','wheel','touchmove','pointerdown']) window.addEventListener(name,noteScroll,{passive:true});
+function currentAnchor(items){
+  const line=Math.max(92,innerHeight*.24);
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)return byId('sponsor');
+  for(let i=items.length-1;i>=0;i--){
+    const rect=items[i].getBoundingClientRect();
+    if(rect.top<=line && rect.bottom>line)return items[i];
+  }
+  return cover;
+}
+function markChapter(){
+  navFrame=0;
+  const anchor=currentAnchor(anchors);
+  const section=anchor.closest('section[data-nav]') || cover;
+  if(activeSection!==section){
+    activeSection=section;
+    displaySection(section.dataset.nav);
+  }
+  const id=['race-day','faq','sponsor'].includes(anchor.id)?anchor.id:section.dataset.nav;
+  if(activeMenuId===id)return;
+  activeMenuId=id;
+  for(const a of menuLinks){
+    if(id && a.hash==='#'+id)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+}
+function recordPosition(){
+  if(!trackingScroll || one('dialog[open]'))return;
+  const anchor=currentAnchor(anchors);
+  const target=byId(location.hash.slice(1));
+  if(target && target!==anchor && anchor.contains(target)){
+    const r=target.getBoundingClientRect();
+    if(r.top<innerHeight*.3 && r.bottom>70)return;
+  }
+  const hash=anchor===cover?'':'#'+anchor.id;
+  if(location.hash!==hash)history.replaceState(history.state,'',location.pathname+location.search+hash);
+}
+window.addEventListener('scroll',()=>{
+  if(!navFrame)navFrame=requestAnimationFrame(markChapter);
+  clearTimeout(scrollIdle);
+  if(trackingScroll)scrollIdle=setTimeout(recordPosition,220);
+},{passive:true});
+window.addEventListener('resize',markChapter);
+markChapter();
+
+
 (() => {
-  'use strict';
-  const io = 'IntersectionObserver' in window;
-
-  // which section the reader is in: the one crossing a line a little under the bar (22% of the way down the screen),
-  // so a section is marked as soon as a link has brought it under the bar, however short it is
-  const links = [...document.querySelectorAll('.bar-nav a, .menu-here a')];
-  const bar = document.querySelector('.bar');
-  const secs = [...document.querySelectorAll('section[data-nav]')];
-  let current = null, settled = false;
-  let chapterSections = [], progressFrame = 0, lastProgress = -1;
-  function updateProgress() {
-    progressFrame = 0;
-    if (!chapterSections.length) return;
-    const top = chapterSections[0].getBoundingClientRect().top;
-    const bottom = chapterSections[chapterSections.length - 1].getBoundingClientRect().bottom;
-    const fraction = (innerHeight * .22 - top) / Math.max(1, bottom - top);
-    const percent = Math.round(Math.max(0, Math.min(1, fraction)) * 100);
-    if (percent !== lastProgress) {
-      bar.style.setProperty('--chapter-progress', percent + '%');
-      lastProgress = percent;
-    }
-  }
-  function queueProgress() {
-    if (current && !progressFrame) progressFrame = requestAnimationFrame(updateProgress);
-  }
-  const here = id => {
-    if (id === current) return;
-    current = id;
-    chapterSections = secs.filter(section => section.dataset.nav === id);
-    queueProgress();
-    for (const a of links) { if (id && a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
-    // keep the address on the section in view, so copying it shares that part (only once the visitor has done
-    // something, so the address they arrived with is not overwritten by the page settling)
-    if (settled && history.replaceState) { try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {} }
+  const dialog = document.getElementById('waitlist');
+  const canRegister = ['https://www.runninghackathon.com', 'https://runninghackathon.com'].includes(location.origin);
+  const form = dialog.querySelector('form');
+  const { email, website } = form.elements;
+  const submit = form.querySelector('button');
+  const heading = dialog.querySelector('h2');
+  const [first, second] = heading.querySelectorAll('span');
+  const summary = dialog.querySelector('.invite-summary');
+  const intro = [first.textContent, second.textContent, summary.textContent];
+  const status = dialog.querySelector('#invite-status');
+  const invite = dialog.querySelector('.team-invite');
+  const fallback = invite.querySelector('textarea');
+  const share = {
+    title: 'Running Hackathon San Francisco',
+    text: 'Want to race with me in San Francisco in April 2027? Three of us take turns running and building software by voice.',
+    url: 'https://www.runninghackathon.com/#san-francisco'
   };
-  if (io) {
-    // At a shared section boundary, use the later section.
-    const on = new Set();
-    const spy = new IntersectionObserver(es => {
-      for (const e of es) { if (e.isIntersecting) on.add(e.target); else on.delete(e.target); }
-      const last = secs.filter(s => on.has(s)).pop();
-      if (last) here(last.dataset.nav);
-      else if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) here(secs[secs.length - 1].dataset.nav);   // the foot of the page
-    }, { rootMargin: '-22% 0px -77% 0px' });
-    for (const s of secs) spy.observe(s);
-    addEventListener('scroll', queueProgress, { passive:true });
-    addEventListener('resize', queueProgress);
-  }
-  for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, () => { settled = true; }, { passive: true, once: true });
-  // A visitor who arrived at a part of the page is put back on it once the typefaces are in (they shift things a
-  // line or so), unless they have already started to move about, or the browser is putting them back where they
-  // were (a reload, the Back button). Links within the page glide only after that (html.arrived in site.css): a
-  // glide still running when the typefaces land would carry on from the wrong place and stop short of the section.
-  const arrived = () => requestAnimationFrame(() => document.documentElement.classList.add('arrived'));
-  const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-  if (location.hash.length > 1 && (!nav || nav.type === 'navigate') && document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => {
-      if (!settled) { let t = null; try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {} if (t) t.scrollIntoView(); }
-      arrived();
-    }, arrived);
-  } else arrived();
+  let pending;
 
-  // films: fetched when near, playing only while on screen, with a pause button
-  const tall = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
-  const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
-  for (const fig of document.querySelectorAll('.film')) {
-    const v = fig.querySelector('video.loop'), btn = fig.querySelector('.film-pause');
-    if (!v) continue;
-    let want = !quiet, seen = false, loaded = false;
-    v.addEventListener('loadeddata', () => fig.classList.add('rolling'), { once: true });   // until then the still shows
-    const load = () => { if (loaded) return; loaded = true; v.src = tall ? v.dataset.tall : v.dataset.wide; };
-    const sync = () => {
-      // only a refusal to play by itself switches the loop off; a play cut short by scrolling on is not one
-      if (seen && want && !document.hidden) { load(); const p = v.play(); if (p && p.catch) p.catch(err => { if (!err || err.name !== 'NotAllowedError') return; want = false; if (btn) btn.setAttribute('aria-pressed', 'true'); }); }
-      else if (!v.paused) v.pause();
-      if (btn) btn.setAttribute('aria-pressed', String(!want));
-    };
-    if (io) {
-      new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting && want) load(); }, { rootMargin: '60% 0px' }).observe(fig);
-      new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.35 }).observe(fig);
+  if (navigator.share) invite.querySelector('#invite-hint').textContent = 'Choose how to share the race link.';
+
+  function busy(value) {
+    submit.disabled = email.readOnly = value;
+    status.textContent = value ? 'Joining the waitlist…' : '';
+  }
+
+  function confirmSignup(duplicate) {
+    form.reset();
+    form.hidden = true;
+    invite.hidden = false;
+    first.textContent = 'You’re on';
+    second.textContent = 'the list';
+    summary.textContent = duplicate
+      ? 'You’re already signed up. We’ll email you when entries open.'
+      : intro[2];
+    heading.focus();
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (pending || form.hidden) return;
+    const address = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+      status.textContent = 'Please enter a valid email address.';
+      email.focus();
+      return;
     }
-    if (btn) btn.addEventListener('click', () => { want = !want; sync(); });
-    document.addEventListener('visibilitychange', sync);
-    sync();
-  }
-
-  // the highlighter on the press clipping is drawn once
-  const clip = document.querySelector('.clip');
-  if (clip && io) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { clip.classList.add('seen'); o.disconnect(); } }, { threshold: 0.6 }).observe(clip);
-  else if (clip) clip.classList.add('seen');
-
-  // the hedgehog runs in once, when its lane has come on screen
-  const lane = document.querySelector('.hogrun');
-  if (lane && io) { lane.classList.add('ready'); new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { lane.classList.add('run'); o.disconnect(); } }, { threshold: 0.6 }).observe(lane); }
-
-})();
-
-/* The photographs on the track board: a strip to scroll sideways by hand, London and Barcelona separately.
-   It never ends. Each city's set is laid several times in a row (three copies before the one the visitor starts in,
-   one after) and whenever the strip comes to rest it is stepped back to that home copy by a whole number of sets,
-   so the same pictures stay under the eye. Going forward, another copy is added at the far end whenever the end
-   comes near, which moves nothing, so a run of quick flicks can never reach it; going back there are two and a half
-   sets of runway. The strip is never moved by script while a finger is on it or while it is still gliding: on an
-   iPhone that stops the glide or makes it jump, and other browsers ignore it. */
-(() => {
-  const reel = document.querySelector('[data-reel]');
-  if (!reel) return;
-  reel.classList.add('live');   // from here on the strip has its controls and its loop (see site.css)
-  const BEFORE = 3;             // copies laid before the home copy
-  const views = [...reel.querySelectorAll('.reel-view')], picks = [...reel.querySelectorAll('.pick button')];
-  const counter = reel.querySelector('.step-count');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const st = new Map(views.map(v => [v, { built: false, w: 0, left: null, touch: false, drag: null, t: 0, extra: 0 }]));
-  let active = views.find(v => !v.hidden) || views[0], goal = null, goalAt = 0;
-
-  // one set's width, measured (it is a fraction of a pixel on most screens); a hidden view keeps its last width
-  const measure = v => {
-    const s = st.get(v);
-    if (!s.built) return 0;
-    const start = s.first.getBoundingClientRect().left;
-    const w = s.after.getBoundingClientRect().left - start;
-    if (w > 0 && w !== s.w) {
-      s.w = w;
-      s.midpoints = s.items.map(item => {
-        const box = item.getBoundingClientRect();
-        return box.left - start + box.width / 2;
+    if (!canRegister) {
+      status.textContent = 'The waitlist is temporarily unavailable. Please try again later.';
+      return;
+    }
+    busy(true);
+    const request = pending = new AbortController();
+    const timer = setTimeout(() => request.abort(), 15000);
+    try {
+      const response = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: address, website: website.value, source: location.hostname + location.pathname }),
+        signal: request.signal
       });
+      const result = await response.json();
+      if (pending !== request) return;
+      busy(false);
+      if (response.ok && result.ok === true) confirmSignup(result.alreadyRegistered);
+      else status.textContent = result.error || 'We couldn’t add you. Please try again.';
+    } catch {
+      if (pending !== request) return;
+      busy(false);
+      status.textContent = 'We couldn’t confirm your signup. Please try again.';
+    } finally {
+      clearTimeout(timer);
+      if (pending === request) pending = null;
     }
-    return w;
-  };
-  // Once most of the leading photo has left the strip, count the next one.
-  const updateCounter = v => {
-    const s = st.get(v);
-    if (v !== active || !counter || !s.w) return;
-    const position = ((v.scrollLeft % s.w) + s.w) % s.w;
-    const index = s.midpoints.findIndex(midpoint => midpoint >= position);
-    const number = index < 0 ? 1 : index + 1;
-    const label = String(number).padStart(2, '0') + ' / ' + String(s.n).padStart(2, '0');
-    if (counter.textContent !== label) counter.textContent = label;
-  };
-  // lay the copies and bring the pictures in (the copies are the same files, so they cost no extra download)
-  const build = v => {
-    const s = st.get(v); if (s.built) return; s.built = true;
-    const list = v.querySelector('.strip'), items = [...list.children];
-    for (const img of list.querySelectorAll('img')) img.loading = 'eager';
-    s.list = list; s.items = items; s.n = items.length;
-    s.copy = () => items.map(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); const img = c.querySelector('img'); if (img) img.alt = ''; return c; });
-    for (let i = 0; i < BEFORE; i++) list.prepend(...s.copy());
-    list.append(...s.copy());
-    s.first = items[0]; s.after = list.children[s.n * (BEFORE + 1)];
-    // start with the last picture of the set showing at the left edge, and make sure the right edge cuts a picture
-    // too (not the join between two), so both edges say there is more
-    if (measure(v)) {
-      const cw = v.clientWidth; let peek = Math.max(32, Math.min(120, cw * 0.1)), x = 0;
-      // d = how far the join after this picture sits past the right edge; if it is within 32 px of the edge, shift
-      // the start so that join is 48 px past it and the next picture is plainly cut
-      for (const li of items) { x += li.getBoundingClientRect().width; const d = x + peek - cw; if (Math.abs(d) < 32) { peek += 48 - d; break; } if (d > 0) break; }
-      v.scrollLeft = s.w * BEFORE - peek;
-      updateCounter(v);
-    }
-  };
-  // while it moves forward: keep at least a set of pictures ahead by adding a copy at the far end (nothing shifts)
-  const grow = v => { const s = st.get(v); if (s.built && s.w && s.extra < 60 && v.scrollLeft > v.scrollWidth - v.clientWidth - s.w) { s.list.append(...s.copy()); s.extra++; } };
-  // at rest only: step back into the home copy, then take away the copies that were added ahead
-  // an arrow press still on its way (see step, below) is not rest, whatever a scrollend says
-  const flying = v => v === active && goal !== null && Math.abs(v.scrollLeft - goal) >= 2 && performance.now() - goalAt < 2500;
-  const settle = v => {
-    const s = st.get(v); if (!s.built || s.touch || s.drag || !(measure(v) > 0)) return;
-    if (flying(v)) { rest(v); return; }
-    const lo = s.w * (BEFORE - 0.5), x = v.scrollLeft, to = ((x - lo) % s.w + s.w) % s.w + lo;
-    if (Math.abs(to - x) > 1) { v.scrollLeft = to; if (v === active && goal !== null) goal += to - x; }
-    for (; s.extra > 0; s.extra--) for (let i = 0; i < s.n; i++) s.list.lastElementChild.remove();
-  };
-  // 'at rest' is decided twice over: the browser's own scrollend where it sends one, and in any case a pause in the
-  // scroll events followed by a second look a moment later (some engines send no scrollend for a wheel or a trackpad)
-  const rest = v => { const s = st.get(v); clearTimeout(s.t); s.t = setTimeout(() => { const x = v.scrollLeft; s.t = setTimeout(() => { if (v.scrollLeft === x) settle(v); else rest(v); }, 90); }, 170); };
-
-  for (const v of views) {
-    const s = st.get(v);
-    v.addEventListener('scrollend', () => { clearTimeout(s.t); settle(v); });
-    v.addEventListener('scroll', () => { updateCounter(v); grow(v); rest(v); }, { passive: true });
-    // a finger coming down stops any glide, so that is a moment of rest too: step back before the finger takes hold
-    // (the step is by whole sets, so nothing is seen to move)
-    v.addEventListener('touchstart', () => { clearTimeout(s.t); if (v === active) goal = null; settle(v); s.touch = true; }, { passive: true });
-    v.addEventListener('wheel', () => { if (v === active) goal = null; }, { passive: true });   // the visitor has taken over from a press
-    for (const t of ['touchend', 'touchcancel']) v.addEventListener(t, e => { s.touch = [...e.touches].some(f => v.contains(f.target)); if (!s.touch) rest(v); }, { passive: true });
-    // a mouse can drag the strip (a finger and a trackpad scroll it natively)
-    const drop = () => { if (!s.drag) return; s.drag = null; v.classList.remove('dragging'); settle(v); };
-    v.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0 || !s.built) return; s.drag = { x: e.clientX, left: v.scrollLeft, moved: false, id: e.pointerId }; });
-    v.addEventListener('pointermove', e => {
-      const d = s.drag; if (!d) return;
-      if (e.pointerId !== d.id || !(e.buttons & 1)) { drop(); return; }   // the button was let go somewhere else
-      const dx = e.clientX - d.x; if (!d.moved) { if (Math.abs(dx) < 6) return; d.moved = true; goal = null; v.classList.add('dragging'); try { v.setPointerCapture(d.id); } catch (err) {} }
-      let x = d.left - dx; if (s.w) { const lo = s.w * (BEFORE - 0.5); while (x < lo) { x += s.w; d.left += s.w; } while (x >= lo + s.w) { x -= s.w; d.left -= s.w; } }
-      v.scrollLeft = x; e.preventDefault();
-    });
-    for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) v.addEventListener(t, drop);
-    addEventListener('pointerup', drop); addEventListener('blur', drop);
-  }
-  // back and forward: most of a screenful at a time. Presses in quick succession add up (each starts from where the
-  // last one was heading) but never run more than three screens ahead of the strip, and a held key takes one step
-  // at a time. There is always room to go: backwards, the strip is first stepped a whole set along (which shows
-  // nothing); forwards, copies are added at the far end.
-  const steps = [...reel.querySelectorAll('.step button')];
-  const step = (dir, held) => {
-    const s = st.get(active); if (!s.built) build(active);
-    const now = performance.now(), cw = active.clientWidth;
-    const pending = goal !== null && now - goalAt <= 2500 && Math.abs(active.scrollLeft - goal) >= 2;
-    if (held && (pending || now - goalAt < 480)) return;   // a held key: a step, a beat to look, the next step
-    if (!pending) { goal = null; settle(active); goal = active.scrollLeft; }
-    const reach = Math.min(cw * 3, (s.w || Infinity) * 0.9);
-    goal = Math.max(active.scrollLeft - reach, Math.min(active.scrollLeft + reach, goal + dir * cw * 0.8)); goalAt = now;
-    if (s.w) {
-      for (let i = 0; i < 3 && goal < s.w * 0.5; i++) { const was = active.scrollLeft; active.scrollLeft = was + s.w; goal += active.scrollLeft - was; }
-      while (s.extra < 60 && goal > active.scrollWidth - cw - 2) { s.list.append(...s.copy()); s.extra++; }
-    }
-    active.scrollTo({ left: goal, behavior: still.matches ? 'auto' : 'smooth' });
-  };
-  for (const b of steps) {
-    b.addEventListener('click', () => step(+b.dataset.step, false));
-    // On a touch screen a tap that lands while the strip is still gliding from a swipe is taken by the browser as
-    // "stop" and no click follows, so the arrow would seem dead: step when the finger lifts (if it has not moved),
-    // and call off the click that would otherwise follow.
-    let down = null;
-    b.addEventListener('touchstart', e => { const t = e.changedTouches[0]; down = { x: t.clientX, y: t.clientY }; }, { passive: true });
-    b.addEventListener('touchend', e => { const t = e.changedTouches[0], d = down; down = null; if (!d || !e.cancelable || Math.hypot(t.clientX - d.x, t.clientY - d.y) > 10) return; e.preventDefault(); step(+b.dataset.step, false); });
-    b.addEventListener('touchcancel', () => { down = null; }, { passive: true });
-  }
-  // the left and right arrow keys do the same from anywhere in the strip or its controls
-  reel.addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return; e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1, e.repeat); }, true);
-  // the other city's pictures: its first few once the board has been looked at for a moment, all of them as soon as
-  // the visitor reaches for the toggle (so the switch is instant), none at all for a visitor who is saving data
-  const other = () => views.find(v => v !== active && !st.get(v).built);
-  const warm = all => { const v = other(); if (!v || (navigator.connection && navigator.connection.saveData)) return; const imgs = [...v.querySelectorAll('.strip img')]; for (const img of all ? imgs : [imgs[imgs.length - 1], ...imgs.slice(0, 4)]) if (img) img.loading = 'eager'; };
-  const pick = reel.querySelector('.pick');
-  if (pick) for (const t of ['pointerenter', 'focusin', 'touchstart']) pick.addEventListener(t, () => warm(true), { passive: true });
-  // which city: each keeps its own place
-  for (const b of picks) b.addEventListener('click', () => {
-    const next = views.find(v => v.dataset.set === b.dataset.city);
-    if (!next || next === active) return;
-    const was = st.get(active); was.left = active.scrollLeft; was.touch = false; was.drag = null; clearTimeout(was.t); active.classList.remove('dragging');
-    active.hidden = true; next.hidden = false; active = next;
-    for (const p of picks) p.setAttribute('aria-pressed', String(p === b));
-    for (const a of steps) if (next.id) a.setAttribute('aria-controls', next.id);
-    goal = null;
-    const s = st.get(next);
-    if (!s.built) build(next);
-    else { const old = s.w; if (s.left !== null) next.scrollLeft = measure(next) > 0 && old ? s.left * s.w / old : s.left; settle(next); }
-    updateCounter(next);
   });
-  // the pictures are fetched when the board is a screen away; a resize keeps the same pictures in view
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { build(active); o.disconnect(); } }, { rootMargin: '100% 0px' }).observe(reel);
-    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { setTimeout(warm, 1200); o.disconnect(); } }, { threshold: 0.5 }).observe(reel);
-  } else build(active);
-  if ('ResizeObserver' in window) new ResizeObserver(() => {
-    const s = st.get(active);
-    goal = null;
-    if (!s.built || !s.w) return;
-    const was = s.w, at = active.scrollLeft;
-    if (measure(active) > 0 && Math.abs(s.w - was) > 0.5) active.scrollLeft = at * s.w / was;
-    updateCounter(active);
-  }).observe(reel);
+
+  invite.querySelector('button').addEventListener('click', async () => {
+    status.textContent = '';
+    fallback.hidden = true;
+    const message = share.text + '\n' + share.url;
+    try {
+      if (navigator.share) await navigator.share(share);
+      else {
+        await navigator.clipboard.writeText(message);
+        if (dialog.open && !invite.hidden) status.textContent = 'Invitation copied. Paste it into your group chat.';
+      }
+    } catch (error) {
+      if (error.name === 'AbortError' || !dialog.open || invite.hidden) return;
+      status.textContent = 'Select and copy this invitation.';
+      fallback.value = message;
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+    }
+  });
+
+  dialog.addEventListener('close', () => {
+    pending?.abort();
+    pending = null;
+    busy(false);
+    form.reset();
+    form.hidden = false;
+    invite.hidden = fallback.hidden = true;
+    [first.textContent, second.textContent, summary.textContent] = intro;
+    dialog.scrollTop = 0;
+  });
 })();
+
+// Only the mail client opens the draft. No contact form data is submitted.
+const emailOptions=byId('email-options');
+const emailApp=one('.email-app',emailOptions);
+const recipient=emailApp.getAttribute('href').slice('mailto:'.length);
+const drafts={
+  sponsor:{
+    subject:'Running Hackathon San Francisco partnership',
+    body:"I'm interested in sponsoring Running Hackathon in San Francisco in April 2027. Could you send me the sponsorship deck and let me know which options are available?"
+  },
+  access:{
+    subject:'Running Hackathon access',
+    body:"I'm interested in racing in San Francisco. Could you tell me more about access to the track and any pace requirements?"
+  },
+  general:{
+    subject:'Running Hackathon San Francisco enquiry',
+    body:"I have a question about Running Hackathon in San Francisco.\n\n[Your question]"
+  }
+};
+function openEmailOptions(kind){
+  const {subject,body}=drafts[kind];
+  const message=['Hi Luke and Siena,',body,'Thanks!'].join('\n\n');
+  const to=encodeURIComponent(recipient);
+  const title=encodeURIComponent(subject);
+  const text=encodeURIComponent(message);
+  one('.gmail',emailOptions).href=`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${title}&body=${text}`;
+  one('.outlook',emailOptions).href=`https://outlook.office.com/mail/deeplink/compose?to=${to}&subject=${title}&body=${text}`;
+  const nativeText=encodeURIComponent(message.replaceAll('\n','\r\n'));
+  emailApp.href=`mailto:${recipient}?subject=${title}&body=${nativeText}`;
+  openDialog(emailOptions);
+}
+one('.sponsor-contact').addEventListener('click',()=>openEmailOptions('sponsor'));
+for(const contact of all('a[href^="mailto:runninghackathon@gmail.com"]')){
+  if(contact===emailApp)continue;
+  contact.setAttribute('aria-haspopup','dialog');
+  contact.setAttribute('aria-controls',emailOptions.id);
+  contact.addEventListener('click',event=>{
+    if(event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)return;
+    event.preventDefault();
+    openEmailOptions(contact.dataset.contact || 'general');
+  });
+}
+emailOptions.addEventListener('close',()=>{
+  emailOptions.scrollTop=0;
+  const address=one('.email-address',emailOptions);
+  address.classList.remove('done');
+  one('.copied',address).textContent='';
+});
+
+// A shared link can open the same dialog as the cover and footer.
+const invite=byId('waitlist');
+function checkInvite(){
+  if(location.hash==='#waitlist' && !invite.open)openDialog(invite);
+}
+invite.addEventListener('close',()=>{
+  if(location.hash==='#waitlist') history.replaceState(null,'',location.pathname+location.search);
+});
+window.addEventListener('hashchange',checkInvite);
+checkInvite();
+
+// Reserve the rail's height in CSS, then populate it near the viewport.
+for(const reel of all('.photo-reel'))whenNear(reel,()=>initialiseReel(reel));
+function initialiseReel(reel){
+  const rail=one('.frames',reel);
+  const source=one('template',rail);
+  if(source)rail.replaceChildren(source.content);
+  const originals=all('[data-frame]',rail);
+  const photos=originals.map(el=>one('img',el));
+  const size=photos.length;
+  const counter=one('.frame-number',reel);
+  const status=document.createElement('span');
+  status.className='sr';
+  status.setAttribute('role','status');
+  status.setAttribute('aria-live','polite');
+  status.setAttribute('aria-atomic','true');
+  status.id=reel.id+'-current';
+  rail.setAttribute('aria-describedby',status.id);
+  let cursor=0, target=null, timer, drag, touched=false, moving=false;
+  const describe=()=>`Photo ${cursor+1} of ${size}. ${photos[cursor].alt}`;
+  status.textContent=describe();
+  reel.append(status);
+  const copies=items=>items.map(el=>{
+    const copy=document.createElement('span');
+    copy.dataset.frame=el.dataset.frame;
+    copy.setAttribute('aria-hidden','true');
+    const image=one('img',el).cloneNode();
+    image.alt='';
+    copy.append(image);
+    return copy;
+  });
+  let frames=[],padding=0;
+  const offsets=[];
+  let width,height;
+  let navigating=false;
+  function positionCurrent(){
+    rail.scrollTo({left:offsets[padding+cursor],behavior:'instant'});
+    if(status.textContent!==describe())status.textContent=describe();
+  }
+  const resized=()=>width!==rail.clientWidth || height!==rail.clientHeight;
+  function align(){
+    clearTimeout(timer);
+    width=rail.clientWidth;
+    height=rail.clientHeight;
+    // Only mirror enough frames to fill the viewport and a little extra
+    // for a swipe. Widths vary, especially for the Barcelona portraits.
+    const desired=Math.min(size,Math.ceil(width/Math.max(1,height*.8))+2);
+    if(desired!==padding){
+      padding=desired;
+      frames=[...copies(originals.slice(-padding)),...originals,...copies(originals.slice(0,padding))];
+      rail.replaceChildren(...frames);
+    }
+    const inset=parseFloat(getComputedStyle(rail).scrollPaddingLeft);
+    offsets.length=frames.length;
+    frames.forEach((el,i)=>offsets[i]=el.offsetLeft-inset);
+    navigating=false;
+    positionCurrent();
+    target=null;
+  }
+  align();
+  new ResizeObserver(()=>{if(resized())align()}).observe(rail);
+  function nearest(){
+    const x=rail.scrollLeft;
+    return offsets.reduce((best,position,i)=>Math.abs(position-x)<Math.abs(offsets[best]-x)?i:best,0);
+  }
+  function update(n){
+    if(n===cursor)return;
+    cursor=n;
+    counter.textContent=count(n,size);
+  }
+  function settle(){
+    if(touched || drag || resized())return;
+    const i=nearest();
+    update(Number(frames[i].dataset.frame));
+    target=null;
+    navigating=false;
+    positionCurrent();
+  }
+  function afterMovement(){
+    clearTimeout(timer);
+    timer=setTimeout(settle,180);
+  }
+  rail.addEventListener('scroll',()=>{
+    // A browser can snap during layout, before ResizeObserver has remeasured.
+    // Ignore that movement until the current picture has been repositioned.
+    if(resized())return;
+    // Page jumps can re-snap a newly mounted rail to a mirrored frame.
+    // Keep the selected image until the visitor actually moves this reel.
+    if(!navigating){
+      if(Math.abs(rail.scrollLeft-offsets[padding+cursor])>2)positionCurrent();
+      return;
+    }
+    update(Number(frames[nearest()].dataset.frame));
+    afterMovement();
+  },{passive:true});
+  rail.addEventListener('touchstart',()=>{touched=true;navigating=true;target=null;moving=false},{passive:true});
+  for(const event of ['touchend','touchcancel'])rail.addEventListener(event,()=>{
+    touched=false;afterMovement();
+  },{passive:true});
+  rail.addEventListener('wheel',e=>{
+    if(e.deltaX || e.shiftKey){navigating=true;target=null;afterMovement()}
+  },{passive:true});
+  function move(step){
+    navigating=true;
+    let from=target??nearest();
+    // A second click can arrive before the last wrap has settled.
+    if(from<padding || from>=padding+size){
+      from=padding+Number(frames[from].dataset.frame);
+      rail.scrollLeft=offsets[from];
+    }
+    const dest=from+step;
+    target=dest;
+    rail.scrollTo({left:offsets[dest],behavior:reduced.matches?'instant':'smooth'});
+    afterMovement();
+  }
+  for(const b of all('[data-shift]',reel))b.onclick=()=>move(Number(b.dataset.shift));
+  function expand(i){
+    images=photos;
+    showPhoto(i);
+    // Keep the visible frame aligned when returning from the fullscreen viewer.
+    rail.focus({preventScroll:true});
+    picture.addEventListener('close',()=>{
+      update(index);
+      navigating=false;
+      positionCurrent();
+    },{once:true});
+    openDialog(picture);
+  }
+  reel.addEventListener('keydown',e=>{
+    if(e.altKey || e.metaKey || e.ctrlKey)return;
+    if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
+      e.preventDefault();move(e.key==='ArrowRight'?1:-1);
+    } else if((e.key==='Enter'||e.key===' ') && (e.target===rail||e.target===reel)){
+      e.preventDefault();expand(cursor);
+    }
+  });
+  rail.addEventListener('pointerdown',e=>{
+    moving=false;
+    if(e.pointerType!=='mouse'||e.button!==0)return;
+    target=null;
+    drag={x:e.clientX,left:rail.scrollLeft};
+  });
+  rail.addEventListener('pointermove',e=>{
+    if(!drag||!e.buttons)return;
+    const dx=e.clientX-drag.x;
+    if(!moving && Math.abs(dx)<6)return;
+    if(!moving){
+      moving=true;
+      navigating=true;
+      rail.setPointerCapture(e.pointerId);
+      rail.classList.add('dragging');
+    }
+    rail.scrollLeft=drag.left-dx;
+  });
+  function drop(){
+    if(!drag)return;
+    drag=null;
+    if(moving){
+      const i=nearest();
+      rail.classList.remove('dragging');
+      rail.scrollTo({left:offsets[i],behavior:reduced.matches?'instant':'smooth'});
+    }
+    afterMovement();
+  }
+  window.addEventListener('pointerup',drop);
+  rail.addEventListener('pointercancel',drop);
+  window.addEventListener('blur',drop);
+  rail.addEventListener('click',e=>{
+    const frame=e.target.closest('[data-frame]');
+    if(frame && !moving)expand(Number(frame.dataset.frame));
+  });
+}
+
+// Map the cursor across the whole control, keeping its hit area and text still.
+const rimControls='.mast [data-open="directory"], .menu-top [data-close], .finish-bar .up';
+for(const button of all(rimControls+', :is(a,button):has(> svg.arr)')){
+  const rim=button.matches(rimControls);
+  const arrow=button.querySelector('svg.arr');
+  const down=button.matches('.down'),up=button.matches('.up');
+  const left=button.matches('.prev,[data-shift="-1"]');
+  const diagonal=button.matches('.mast [data-open="waitlist"]');
+  const follow=event=>{
+    if(reduced.matches || event.pointerType!=='mouse')return;
+    const box=button.getBoundingClientRect();
+    const x=Math.max(-1,Math.min(1,2*(event.clientX-box.left)/box.width-1));
+    if(rim)button.style.setProperty('--pointer-x',((x+1)*50).toFixed(1)+'%');
+    if(!arrow)return;
+    const y=Math.max(-1,Math.min(1,2*(event.clientY-box.top)/box.height-1));
+    // The left arrow is mirrored, while the vertical ones are rotated.
+    const [along,across]=down?[y,-x]:up?[-y,x]:left?[-x,y]:
+      diagonal?[(x-y)/2,(x+y)/2]:[x,y];
+    arrow.style.setProperty('--aim',(across*7).toFixed(1)+'deg');
+    arrow.style.setProperty('--reach',(4.5+along*2.5).toFixed(1));
+  };
+  const reset=()=>{
+    if(rim)button.style.removeProperty('--pointer-x');
+    arrow?.style.removeProperty('--aim');
+    arrow?.style.removeProperty('--reach');
+  };
+  button.addEventListener('pointerenter',follow);
+  button.addEventListener('pointermove',follow);
+  button.addEventListener('pointerleave',reset);
+  button.addEventListener('pointercancel',reset);
+}
