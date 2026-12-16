@@ -1,0 +1,28 @@
+/* The drawings share the coordinate system of each uncropped photograph.
+   Keep both layers registered at the same focal point, including on mirrored
+   carousel frames. The fullscreen viewer continues to use the plain image. */
+:is(.frames [data-frame],.rules .feature):has(> img[data-study="angles"]){
+  --drawing:url(../../assets/journey/relay-angles.svg);
+  --crop:50% 60%;
+  --tone:grayscale(1) contrast(1.12) brightness(1.07);
+}
+.frames [data-frame]:has(> img[data-study="code"]){
+  --drawing:url(../../assets/journey/seafront-code.svg);
+  --crop:50% 63%;
+  --tone:saturate(.57) sepia(.19) brightness(.74) contrast(1.06);
+}
+:is(.frames [data-frame],.rules .feature):has(> img[data-study]){
+  position:relative;
+  isolation:isolate;
+}
+:is(.frames [data-frame],.rules .feature) > img[data-study]{
+  filter:var(--tone);
+  object-position:var(--crop);
+}
+:is(.frames [data-frame],.rules .feature):has(> img[data-study])::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--drawing) var(--crop) / cover no-repeat;
+}
+/* Preserve both ends of the vertical axis on narrow and very wide screens. */
+.rules .feature:has(> img[data-study]){width:min(100%,608px);justify-self:center}
+.rules .feature > img[data-study]{aspect-ratio:4/5}

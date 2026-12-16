@@ -18,7 +18,7 @@ const canonical = name => SITE + '/' + (name === 'index.html' ? '' : name);
 const FILES = [
   ...PUBLIC_PAGES, 'privacy.html', 'sign-up.html', 'type/lettering.css', 'site.css',
   'blend.css', 'blend-cover.css', 'leaderboard.css', 'finish.css', 'globe.css',
-  'invitation.css', 'relay.css', 'story.css', 'directory.css', 'chapter.css', 'edition.css',
+  'invitation.css', 'relay.css', 'story.css', 'directory.css', 'chapter.css', 'edition.css', 'studies.css',
   'site.js', 'dialogs.js', 'directory.js', 'chapters.js', 'globe.js', 'globe-land.js', 'mechanics.js',
 ];
 const STATIC_FILES = ['atlas.svg', 'type/run-hack-display.woff2', 'type/run-hack-display-italic.woff2', 'favicon.ico', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png'];

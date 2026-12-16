@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1440" viewBox="0 0 960 1440" fill="none" stroke="#ff4615" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <title>Stride and voice</title>
+  <defs>
+    <path id="infinity" stroke-width="5" d="M0 0C-5-6-8-9-13-9a9 9 0 0 0 0 18C-4 9 4-9 13-9a9 9 0 0 1 0 18C8 9 5 6 0 0Z"/>
+    <path id="tip" d="M-15-10 0 0l-15 10"/>
+    <circle id="joint" r="6" fill="#ff4615" stroke="none"/>
+  </defs>
+  <!-- The phone and toe share an axis. -->
+  <g stroke-width="2.8">
+    <path d="M94 1154H866M578 248V1241M552 1154v-26h26"/>
+    <use href="#tip" transform="translate(94 1154) rotate(180)"/>
+    <use href="#tip" x="866" y="1154"/>
+    <use href="#tip" transform="translate(578 248) rotate(-90)"/>
+    <use href="#tip" transform="translate(578 1241) rotate(90)"/>
+    <path d="M66 829A512 512 0 0 1 578 317"/>
+    <path d="M66 829H434" stroke-dasharray="3 12"/>
+    <path d="M50 829H82M66 813V845M562 317H594"/>
+  </g>
+  <use href="#infinity" x="578" y="207"/>
+  <use href="#infinity" x="578" y="1281"/>
+  <use href="#infinity" x="52" y="1154"/>
+  <use href="#infinity" x="908" y="1154"/>
+  <!-- Angles are drawn from the projected pose in the photograph. -->
+  <path d="M438 607 485 714 554 619 578 566M459 655A64 64 0 0 1 523 662"/>
+  <path d="M265 997 441 984 434 829 527 946 485 1106M438 920A64 64 0 0 0 377 989"/>
+  <circle cx="441" cy="984" r="176.5" stroke-width="2.7"/>
+  <path d="M265 997 485 1106" stroke-width="2.4"/>
+  <circle cx="578" cy="566" r="35" stroke-width="2.7"/>
+  <g font-family="Arial, sans-serif" font-weight="bold" font-size="32" stroke="none" fill="#ff4615" text-anchor="middle">
+    <text x="495" y="628">60°</text>
+    <text x="364" y="922">92°</text>
+  </g>
+  <use href="#joint" x="438" y="607"/>
+  <use href="#joint" x="485" y="714"/>
+  <use href="#joint" x="554" y="619"/>
+  <use href="#joint" x="578" y="566"/>
+  <use href="#joint" x="434" y="829"/>
+  <use href="#joint" x="441" y="984"/>
+  <use href="#joint" x="265" y="997"/>
+  <use href="#joint" x="527" y="946"/>
+  <use href="#joint" x="485" y="1106"/>
+  <!-- Sound leaves the handset in the open part of the frame. -->
+  <path d="M613 566h41m9-6v12m10-19v26m10-20v14m10-29v44m10-63v82m10-57v32m10-41v50m10-31v12m10-22v32m10-43v54m10-67v80m10-66v52m10-37v22m10-16v10m10-21v32m10-24v16m10-12v8m9-4h44"/>
+  <use href="#tip" x="876" y="566"/>
+</svg>
