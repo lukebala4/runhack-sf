@@ -96,8 +96,8 @@
   html:not(.returning) #race-title span{animation:race-split .46s var(--motion) backwards}
   html:not(.returning) #race-title span+span{animation-delay:65ms}
   @keyframes race-split{
-    from{opacity:0;transform:translateX(-6%) skewX(-8deg)}
-    to{opacity:1;transform:none}
+    from{transform:translateX(-3%) skewX(-5deg)}
+    to{transform:none}
   }
   .poster-actions a svg,.film-next svg,.film-still-preview svg{transition:translate .25s var(--motion),scale .35s var(--motion)}
   .poster-actions a:hover svg{translate:2px -2px}

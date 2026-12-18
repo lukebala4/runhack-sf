@@ -13,7 +13,8 @@ const SRC = 'creative/28 Journey Website II';
 const OUT = 'dist';
 const SITE = 'https://www.runninghackathon.com';
 const PAGES_HOST = 'https://lukebala4.github.io/runhack-sf/';
-const ARTICLE_PAGES = ['mechanics.html', 'blog.html'];
+const ARTICLE_LABELS = { 'mechanics.html': 'Rules & judging', 'blog.html': 'Race stories' };
+const ARTICLE_PAGES = Object.keys(ARTICLE_LABELS);
 const PUBLIC_PAGES = ['index.html', ...ARTICLE_PAGES];
 const canonical = name => SITE + '/' + (name === 'index.html' ? '' : name);
 const FILES = [
@@ -47,6 +48,18 @@ for (const name of FILES) {
   }
   if (name.endsWith('.html')) {
     text = text.replace(/(<link\s+rel="(?:icon|apple-touch-icon)"\s+href=")(?!\/|https?:)/g, '$1/');
+  }
+  if (name === 'sign-up.html') text = text.replaceAll('./#waitlist', '/#waitlist');
+  if (ARTICLE_PAGES.includes(name)) {
+    const trail = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Running Hackathon', item: canonical('index.html') },
+        { '@type': 'ListItem', position: 2, name: ARTICLE_LABELS[name], item: canonical(name) },
+      ],
+    };
+    text = text.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(trail)}</script>\n</head>`);
   }
   if (name === 'index.html') {
     const at = '  <meta property="og:type" content="website">';
