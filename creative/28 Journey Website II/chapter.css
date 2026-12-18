@@ -8,6 +8,12 @@
 }
 .recap-line a:hover,.barcelona-caption a:hover {text-decoration:underline;text-underline-offset:.26em}
 .barcelona .photo-reel {padding-bottom:0}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .reach-words strong:has([data-count]){position:relative;color:transparent}
+  .reach-words strong:has([data-count]) [data-count]::before{
+    content:attr(data-count);position:absolute;inset-inline:0;text-align:right;color:var(--ink);
+  }
+}
 #san-francisco .sf-heading {border:0;padding-bottom:var(--heading-gap)}
 .entry-pair {
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.1vw,20px);
@@ -107,6 +113,22 @@ main #race-day{scroll-margin-top:var(--nav-height)}
 .celebrations button:is(:hover,:focus-visible){z-index:3}
 @media(prefers-reduced-motion:no-preference){
   .celebrations button:is(:hover,:focus-visible){transform:rotate(0) scale(1.07)}
+  .bounce-cards button{animation:award-pop .58s ease-out backwards}
+  .bounce-cards button:nth-child(3){animation-delay:75ms}
+  .bounce-cards button:nth-child(2){animation-delay:150ms}
+  @keyframes award-pop{
+    from{scale:.68}
+    50%{scale:1.055}
+    78%{scale:.985}
+    to{scale:1}
+  }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .bounce-cards button{transition-property:transform,translate}
+  .bounce-cards button:nth-child(1){--spread:-4% -4%}
+  .bounce-cards button:nth-child(2){--spread:0 5%}
+  .bounce-cards button:nth-child(3){--spread:4% -2%}
+  .bounce-cards:has(button:is(:hover,:focus-visible)) button:not(:hover,:focus-visible){translate:var(--spread)}
 }
 @media(max-width:800px){
   .race-path{grid-template-columns:1fr;gap:28px}

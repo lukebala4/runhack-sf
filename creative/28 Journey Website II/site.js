@@ -3,36 +3,7 @@ const one = (sel,root=document) => root.querySelector(sel);
 const all = (sel,root=document) => Array.from(root.querySelectorAll(sel));
 const byId = id => document.getElementById(id);
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-const hero = byId('film'), cover = one('.opening'), menu=byId('directory'), picture=byId('picture');
-const where = one('.where');
-
-// Touch navigation goes straight to the race. Only load alternate photos for previews.
-function loadPreview(img) {
-  if (!img.hasAttribute('src')) img.src=img.dataset.src;
-}
-if (matchMedia('(any-hover:hover)').matches) all('.sky .peek').forEach(loadPreview);
-function preview(link){
-  const city=link?.hash.slice(1);
-  if (city===cover.dataset.peek) return;
-  if (city) cover.dataset.peek=city;
-  else delete cover.dataset.peek;
-  all('.peek').forEach(img=>{
-    if(img.dataset.for===city) loadPreview(img);
-    img.classList.toggle('on',img.dataset.for===city);
-  });
-  all('.names a').forEach(a=>a.classList.toggle('selected',a===link));
-}
-// A mouse can hover even when the page is in a narrow side panel.
-for (const link of all('.names a')) {
-  link.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'touch') preview(link);
-  });
-  link.addEventListener('pointerleave', () => preview());
-  link.addEventListener('focus', () => {
-    if (link.matches(':focus-visible')) preview(link);
-  });
-  link.addEventListener('blur', () => preview());
-}
+const hero = byId('film'), menu=byId('directory'), picture=byId('picture');
 
 function whenNear(element,load){
   if(!('IntersectionObserver' in window)){load();return}
@@ -52,6 +23,9 @@ function whenNear(element,load){
 }
 const finishPhoto=one('.finish');
 if(finishPhoto)whenNear(finishPhoto,()=>finishPhoto.classList.add('photo-ready'));
+// Only the press clipping uses Archivo and Martel.
+const clipping=one('.clip');
+if(clipping)whenNear(clipping,()=>clipping.classList.add('type-ready'));
 
 let images=[],index=0;
 const count=(i,total)=>String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
@@ -107,21 +81,10 @@ function followOldLocation(){
 followOldLocation();
 window.addEventListener('hashchange',followOldLocation);
 
-const sections={london:'London',impact:'Impact',barcelona:'Barcelona','san-francisco':'San Francisco'};
-function displaySection(id){
-  where.hidden=!id;
-  where.textContent=sections[id] || '';
-}
-displaySection('');
-
-function closeNavigation(){
-  if(menu.open)menu.close();
-  preview();
-}
 all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   if(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || a.dataset.open)return;
-  closeNavigation();
-  if(!a.closest('.film-next,.names,.menu-main,.finish,.partnership,.intro,.brand,.photo-link,.closing-actions,.race-answers'))return;
+  if(menu.open)menu.close();
+  if(!a.closest('.film-next,.names,.menu-main,.finish,.mast,.photo-link,.closing-actions,.race-answers'))return;
   const dest=byId(a.hash.slice(1));
   if(!dest)return;
   e.preventDefault();
@@ -132,15 +95,18 @@ all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
     dest.tabIndex=-1;
     dest.focus({preventScroll:true});
   }
-  const jump=a.closest('.names,.menu-main,.finish-bar') || dest===hero || dest.id==='sponsor';
+  const jump=a.closest('.mast,.names,.menu-main,.finish-bar') || dest===hero || dest.id==='sponsor';
   dest.scrollIntoView({behavior:reduced.matches||jump?'instant':'auto'});
 }));
-window.addEventListener('popstate',()=>{trackingScroll=false;closeDialogs();preview()});
+window.addEventListener('popstate',()=>{trackingScroll=false;closeDialogs()});
 
 // Keep explicit links and browser history intact. Update a copied link only after
 // the visitor has moved into a different part of the story and stopped scrolling.
-let trackingScroll=false, scrollIdle, navFrame, activeSection;
+let trackingScroll=false, scrollIdle, navFrame;
 let activeMenuId;
+const mast=one('.mast');
+const invitation=one('.cover-join',hero);
+let reveal;
 const menuLinks=all('.menu-main a');
 const anchors=all('section[data-nav],.photo-reel,#race-day,#faq');
 function noteScroll(event){
@@ -159,12 +125,16 @@ function currentAnchor(items){
 }
 function markChapter(){
   navFrame=0;
+  // Fade over one bar height, before the photograph reaches the navigation.
+  const opacity=Math.min(1, Math.max(0,scrollY / 60));
+  const showJoin=invitation.getBoundingClientRect().bottom <= 60;
   const anchor=currentAnchor(anchors);
-  const section=anchor.closest('section[data-nav]') || hero;
-  if(activeSection!==section){
-    activeSection=section;
-    displaySection(section.dataset.nav);
+  if(opacity!==reveal){
+    reveal=opacity;
+    mast.style.setProperty('--reveal',reveal);
   }
+  mast.classList.toggle('show-join',showJoin);
+  const section=anchor.closest('section[data-nav]') || hero;
   const id=['race-day','faq','sponsor'].includes(anchor.id)?anchor.id:section.dataset.nav;
   if(activeMenuId===id)return;
   activeMenuId=id;

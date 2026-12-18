@@ -62,15 +62,13 @@ for(const arrow of all(':is(a,button) > svg.arr')){
   const button=arrow.parentElement;
   const down=button.matches('.down'),up=button.matches('.up');
   const left=button.matches('.prev,[data-shift="-1"]');
-  const diagonal=button.matches('.mast [data-open="waitlist"]');
   const follow=event=>{
     if(reduced.matches || event.pointerType!=='mouse')return;
     const box=button.getBoundingClientRect();
     const x=Math.max(-1,Math.min(1,2*(event.clientX-box.left)/box.width-1));
     const y=Math.max(-1,Math.min(1,2*(event.clientY-box.top)/box.height-1));
     // The left arrow is mirrored, while the vertical ones are rotated.
-    const [along,across]=down?[y,-x]:up?[-y,x]:left?[-x,y]:
-      diagonal?[(x-y)/2,(x+y)/2]:[x,y];
+    const [along,across]=down?[y,-x]:up?[-y,x]:left?[-x,y]:[x,y];
     arrow.style.setProperty('--aim',(across*7).toFixed(1)+'deg');
     arrow.style.setProperty('--reach',(4.5+along*2.5).toFixed(1));
   };

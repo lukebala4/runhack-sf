@@ -49,18 +49,17 @@ sup{display:inline-block;vertical-align:top;font:750 .196em/1 var(--text-face);l
   .quiet:hover,.resources>*:hover,footer a:hover{text-decoration-color:currentColor}
   .text-link:has(.play):hover .play{transform:scale(1.18)}
 }
-.mast,.menu-top,.actions,.intro,.bottom,.rail,footer{display:flex;align-items:center;justify-content:space-between}
+.mast,.menu-top,.actions,.bottom,.rail,footer{display:flex;align-items:center;justify-content:space-between}
 /* Menu and Close share a baseline, including on phones with a notch. */
-.mast,.menu-top{padding:var(--nav-inset);height:var(--nav-height);flex:none;font-weight:660}
+.mast,.menu-top{padding:var(--nav-inset);height:var(--nav-height);flex:none;font-weight:620}
 .mast,#directory{position:fixed;inset:0 0 auto;width:100%;margin:0;background:var(--blue);border-radius:0}
 .mast{z-index:10}
 .brand{display:flex;align-items:center;min-height:44px;flex:none}
-.brand img{filter:brightness(0) invert(1);width:73px;height:auto}
-.actions{gap:clamp(16px,2vw,32px)}
-.actions button,.menu-top button{letter-spacing:.005em;text-transform:inherit}
-.actions button:first-child{gap:.42em}
-.actions .arr{width:1em;rotate:-39deg}
-.mast [data-open="directory"],.menu-top [data-close]{gap:.75em;justify-content:flex-end;min-width:5em}
+:is(.menu-next,.destination)>p time{margin-inline-start:.4em;white-space:nowrap}
+.brand img{filter:brightness(0) invert(1);width:90px;height:auto}
+.actions{gap:clamp(18px,2.6vw,36px)}
+.actions button,.menu-top button{font-weight:inherit;letter-spacing:inherit;text-transform:inherit}
+.mast [data-open="directory"],.menu-top [data-close]{gap:.75em;justify-content:flex-end;min-width:44px}
 .mast .actions>:is(a,button):is(:hover,:focus-visible),.menu-top button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.26em}
 :is(.mast,.menu-top) :focus-visible{outline-offset:-2px}
 :is(.mast,.menu-top) .brand:focus-visible{outline:none}
@@ -74,7 +73,6 @@ sup{display:inline-block;vertical-align:top;font:750 .196em/1 var(--text-face);l
 .burger::after{transform:translateY(4px)}
 .cross::before{transform:rotate(45deg)}
 .cross::after{transform:rotate(-45deg)}
-.where{display:flex;align-items:center;min-height:44px;font-weight:600;white-space:nowrap;text-transform:none;font-size:13px}
 @media(max-width:740px){
   .brand img{width:61px}
   .actions{gap:clamp(10px,3.5vw,18px)}
@@ -83,33 +81,13 @@ sup{display:inline-block;vertical-align:top;font:750 .196em/1 var(--text-face);l
   .actions,.menu-top{font-size:11px}
   .brand img{width:54px}
 }
-/* The city links are the cover. */
-.opening,.edition{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;overflow:clip;padding:var(--bar) var(--edge) clamp(26px,3.1vw,62px)}
-.sky,.sky img,.backdrop,.opening::after,.edition::after{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
-.sky,.backdrop{z-index:-2}
-.sky{background:var(--blue);isolation:isolate;overflow:hidden}
-.sky img{width:82%;left:auto;object-position:49% 47%;mask-image:linear-gradient(to right,transparent,#000 49%)}
-.sky .home-photo{transition:opacity .28s var(--motion)}
-.opening::after,.edition::after{content:"";z-index:-1}
-.peek{opacity:0;transition:opacity .3s}
-.sky .peek[data-for=london]{width:68%;object-position:50% 34%}
-.sky .peek[data-for=barcelona]{width:95%;object-position:50% 19%}
-.sky .peek[data-for=san-francisco]{width:66%;object-position:50% 38%}
+/* Edition backdrops and headings. */
+.edition{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;overflow:clip;padding:var(--bar) var(--edge) clamp(26px,3.1vw,62px)}
+.backdrop,.edition::after{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
+.backdrop{z-index:-2}
+.edition::after{content:"";z-index:-1}
 .future::before{content:"";position:absolute;inset:0;background:var(--blue);mix-blend-mode:color;opacity:0;transition:opacity .36s}
-.opening[data-peek] .home-photo{opacity:0}
-.peek.on{opacity:1}
-.names{font-size:min(12.85vw,21svh);align-self:center;display:grid;justify-items:start;padding-bottom:.2em}
-.names a{position:relative}
 .name{line-height:.842;display:block;width:max-content;white-space:nowrap;margin-left:-.025em;transition:transform .49s var(--motion),opacity .3s}
-.stamp{position:absolute;left:0;top:50%;transform:translate(-.45em,-40%);opacity:0;transition:opacity .23s,transform .42s var(--motion);font-size:clamp(15px,1.42vw,28px);font-weight:700;line-height:1.1;letter-spacing:-.025em;white-space:nowrap}
-.opening[data-peek] a:not(.selected) .name{opacity:.5}
-@media(min-width:741px) and (min-height:561px) and (orientation:landscape){
- .names .selected .name{transform:translateX(max(128px,10.8vw))}
- .names .selected .stamp{opacity:1;transform:translate(0,-40%)}
-}
-.intro{align-items:end;gap:1em}
-.intro p{font-weight:600;line-height:1.18;font-size:clamp(18px,1.77vw,40px);letter-spacing:-.025em}
-.intro .text-link{font-size:clamp(17px,1.5vw,32px);min-height:1.5em}
 .edition::after{background:linear-gradient(180deg,#03040aa8,transparent 35%,#04041020 46%,#03030dbb 100%),linear-gradient(58deg,#03041096,transparent 75%)}
 .heading{align-self:end;padding-bottom:clamp(50px,10svh,170px)}
 .heading .name{font-size:min(16.2vw,31svh)}
@@ -251,28 +229,16 @@ dialog::backdrop{background:#000c}
 @media(max-width:1050px){
  .menu-main{grid-template-columns:1.65fr 1fr}
  .menu-cities span,.resources{font-size:14px}
- .names{font-size:min(12vw,19svh)}
- .where{display:none}
  .walk{gap:4vw}
  .step-pics{aspect-ratio:.78}
 }
 @media(orientation:portrait),(max-width:740px){
  :scope{--edge:5vw;--bar:76px;--space:76px}
- .opening{padding-bottom:max(24px,4svh);grid-template-rows:1fr auto;gap:4svh}
- .sky img{width:100%;height:60%;object-position:50% 44%;mask-image:linear-gradient(#000 55%,transparent 100%)}
- .names{align-self:end;font-size:min(16.35vw,10.5svh);gap:.21em;padding-bottom:0}
- .names a{padding:0;width:100%}
- .names .stamp{opacity:1;position:static;display:block;font-size:clamp(13px,1.72svh,18px);font-weight:620;transform:none;margin-top:.5em}
- .stamp::after{content:"→";margin-left:.6em}
- .intro{display:block}
- .intro p{font-size:clamp(17px,2.2svh,26px)}
- .intro .text-link{margin-top:.62em;min-height:40px}
  .heading{padding-bottom:5svh}
  #london .name{font-size:30vw}
  #barcelona .name{font-size:22.2vw}
  .heading p{font-size:clamp(21px,4.6vw,40px)}
  .heading .name{font-size:15.85vw}
- .names{font-size:min(15.95vw,10.5svh)}
  .step-pics{aspect-ratio:1.46}
  .walk{gap:20px}
  .walk,.spread,.questions,.result,.circuit{grid-template-columns:1fr;gap:36px}
@@ -325,13 +291,7 @@ dialog::backdrop{background:#000c}
 }
 @media(max-height:560px) and (orientation:landscape){
  :scope{--bar:60px}
- .opening,.edition{padding-bottom:16px}
- .names{font-size:16svh;gap:0;align-self:center;justify-items:start}
- .names a{padding:0;width:max-content}
- .names .stamp{display:none}
- .intro{display:flex}
- .intro p,.intro .text-link{font-size:15px}
- .sky img{width:75%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 55%)}
+ .edition{padding-bottom:16px}
  .heading{padding-bottom:6svh}
  #london .name,#barcelona .name{font-size:30svh}
  .menu-art{display:none}

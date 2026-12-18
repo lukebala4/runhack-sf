@@ -8,9 +8,6 @@ main{
 /* Include the existing section padding when landing below the fixed masthead. */
 main > :is(#london,#barcelona,#san-francisco,#impact){scroll-margin-top:max(0px, var(--anchor-clearance) - var(--chapter-top))}
 main .london,main .barcelona-intro,main .sf-heading{padding-top:var(--chapter-top)}
-.tour-ui .sky .peek[data-for=london]{object-position:14% 38%;mask-image:linear-gradient(to right,transparent,#000 36%)}
-/* Keep the runner's face in view in both Barcelona previews. */
-.tour-ui .sky .peek[data-for=barcelona]{object-position:50% 19%}
 main .barcelona{background:var(--panel);color:var(--ink)}
 main .barcelona :is(.photo,.film-b){background-color:var(--panel)}
 /* In Barcelona the film itself is the play/pause target. */
@@ -33,28 +30,64 @@ main .barcelona .gitlog{color:#4a4947}
 main :is(.section-heading,.barcelona-intro) h2{font-size:min(var(--section-title),10.5vw)}
 :is(#london-heading,#barcelona-heading)>span{display:inline-block}
 main .barcelona-quote{margin-top:.5em}
-main [tabindex="-1"]:focus,.opening:focus{outline:0}
-.tour-ui .opening{background:var(--blue);padding:clamp(82px,11svh,150px) var(--m) 3vw;min-height:100svh}
-.tour-ui .sky .home-photo{width:72%;object-position:46% center;mask-image:linear-gradient(to right,transparent 7%,#000 46%)}
-.tour-ui .opening::after{background:linear-gradient(0deg,var(--blue),transparent 23%)}
-.title-group{align-self:center}
-.home-mark{width:clamp(160px,21vw,36svh);margin-bottom:clamp(14px,2.8svh,48px)}
-.home-mark img{width:100%;height:auto;filter:brightness(0) invert(1)}
-.tour-ui .names{font-size:min(8.75vw,15.3svh);padding-bottom:.3em}
-.tour-ui .names a:last-child .stamp{
-  opacity:1;top:calc(100% + .65em);transform:none;
+main [tabindex="-1"]:focus,#cities:focus{outline:0}
+
+/* React Bits Accordion Gallery. Native links keep every race one tap away. */
+#cities{scroll-margin-top:var(--nav-height);background:var(--blue-deep)}
+#cities .names{
+  display:flex;gap:0;padding:0;min-height:clamp(335px,60svh,min(53vw,820px));
+  font-size:clamp(14px,1.18vw,22px);color:#fff;
 }
-.tour-ui .opening[data-peek] .names a:last-child:not(.selected) .stamp{opacity:.5}
-@media(min-width:741px) and (min-height:561px) and (orientation:landscape){
- .tour-ui .names a:last-child.selected .stamp{top:50%;transform:translateY(-40%)}
- .tour-ui .names a:last-child.selected time{display:block}
+#cities a{
+  position:relative;flex:1 1 0;min-width:0;width:auto;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;align-items:flex-start;padding:clamp(18px,2.4vw,56px);
+  container-type:inline-size;
 }
-.tour-ui .intro{padding-top:2.5rem;align-items:center}
-.tour-ui .intro .text-link{font:800 clamp(24px,2.3vw,42px)/1 var(--display-face);letter-spacing:0;gap:.36em}
-.tour-ui .intro .text-link .arr{width:1em}
-.tour-ui .cover-join{display:flex;align-items:center;gap:.35em;font:italic 800 min(7.6vw,11.8svh)/1 var(--display-face);letter-spacing:-.012em}
-.cover-join span{text-decoration:underline .055em;text-underline-offset:.13em}
-.tour-ui .cover-join .arr{width:1.03em}
+#cities picture{display:contents}
+#cities img,#cities a::before{
+  position:absolute;inset:0;height:100%;width:100%;z-index:-2;pointer-events:none;
+}
+#cities img{object-position:35% 32%;filter:saturate(.8)}
+#cities [href="#barcelona"] img{object-position:75% 19%}
+#cities [href="#san-francisco"] img{object-position:49% 45%}
+#cities a::before{
+  content:"";z-index:-1;
+  background:linear-gradient(#060d25a8,transparent 35%,#060d2510 48%,#030922eb);
+}
+#cities .edition-no{
+  width:100%;display:flex;align-items:center;gap:.75em;margin-bottom:auto;
+  font-variant-numeric:tabular-nums;font-weight:680;
+}
+#cities .edition-no::after{
+  content:"";width:1.12em;aspect-ratio:1;margin-left:auto;
+  border:solid currentColor;border-width:0 2px 2px 0;
+  background:linear-gradient(45deg,transparent calc(50% - 1px),currentColor 0 calc(50% + 1px),transparent 0);
+}
+#cities .up-next{
+  background:var(--blue);color:white;
+  font-size:.88em;font-weight:660;padding:.25em .6em;
+}
+#cities .name{font-size:4vw;font-size:min(5.35vw,17.5cqi);line-height:1}
+#cities time{margin-top:.52em;line-height:1.25}
+#cities a:focus-visible{outline:3px solid white;outline-offset:-5px}
+#cities a:is(:focus-visible,:hover) img{filter:none}
+#cities a:is(:focus-visible,:hover) .edition-no::after{color:var(--paper);filter:drop-shadow(0 2px 2px var(--blue))}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+  #cities a{transition:flex-grow .6s var(--motion)}
+  #cities img{transition:filter .38s,scale .65s var(--motion)}
+  #cities a:focus-visible{flex-grow:2}
+  #cities a:focus-visible img{scale:1.045}
+}
+@media(min-width:761px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+  #cities a:hover{flex-grow:2}
+  #cities a:hover img{scale:1.045}
+}
+@media(max-width:760px){
+  #cities .names{flex-direction:column;min-height:0}
+  #cities a{flex:auto;min-height:clamp(166px,26svh,286px);padding:var(--m)}
+  #cities .name{font-size:clamp(40px,11.8vw,74px)}
+  #cities a::before{background:linear-gradient(90deg,#030922ae,transparent 78%),linear-gradient(#060d256b,transparent 40%,#03092299)}
+}
 .london .section-heading,.barcelona-intro{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding-bottom:var(--heading-gap)}
 .barcelona-quote{flex-basis:100%}
 main h2 sup{display:inline-block;vertical-align:top;margin:.5em 0 0 .34em;font:750 .31em/1 var(--text-face);letter-spacing:-.04em}
@@ -103,31 +136,4 @@ main .photo-reel header{display:flex;align-items:center;gap:clamp(12px,1.75vw,36
  .photo-reel .h{font-size:min(6.4vw,25px)}
  .frame-number{font-size:12px;margin-right:0}
  main .photo-reel header{gap:2px}
-}
-@media (orientation:portrait),(max-width:740px) and (min-height:561px){
- .tour-ui .sky .peek[data-for]{width:100%;height:61%;mask-image:linear-gradient(#000 58%,transparent)}
- .tour-ui .sky .peek[data-for=london]{object-position:38% 38%}
-}
-@media (orientation:portrait),(max-width:740px){
- .tour-ui .opening{padding:var(--nav-height) var(--m) max(25px,4svh);gap:1.6svh}
- .title-group{align-self:end}
- .tour-ui .sky .home-photo{width:100%;height:61%;object-position:50% 42%;mask-image:linear-gradient(#000 58%,transparent)}
- .tour-ui .opening::after{background:none}
- .home-mark{width:min(42vw,22svh);margin-bottom:2.55svh}
- .tour-ui .names{font-size:min(14.9vw,8.65svh);padding:0;gap:1.4svh}
- .tour-ui .names a:last-child .stamp{position:static}
- .tour-ui .intro{display:flex;padding:0}
- .tour-ui .intro .text-link{margin-top:0;font-size:21px}
- .tour-ui .cover-join{font-size:min(12.5vw,82px)}
-}
-@media(max-height:560px) and (orientation:landscape){
- .tour-ui .cover-join{font-size:min(7.6vw,11.8svh)}
- .tour-ui .opening{padding-top:66px;padding-bottom:14px;gap:5px}
- .tour-ui .title-group{align-self:center}
- .home-mark{width:30svh;margin-bottom:2svh}
- .tour-ui .names{font-size:14svh;gap:0;padding:0}
- .tour-ui .names a:last-child .stamp{display:none}
- .tour-ui .intro{padding:0}
- .tour-ui .sky .home-photo{width:83%;height:100%;mask-image:linear-gradient(to right,transparent,#000 44%)}
- .tour-ui .opening::after{background:linear-gradient(0deg,var(--blue),transparent 26%)}
 }

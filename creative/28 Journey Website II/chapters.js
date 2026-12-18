@@ -36,12 +36,67 @@
   } else arrived();
 
   const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
-  // The full film has native playback controls. Respect a manual pause when returning to it.
-  const hero = document.querySelector('#film video');
+  // React Bits Chapter Rail. Keep the media unloaded while someone browses the stills.
+  const cinema = document.getElementById('london-film');
+  const movie = cinema.querySelector('video');
+  const watch = document.querySelector('.film-watch');
+  const slider = document.querySelector('.chapter-rail input');
+  const peek = document.querySelector('.film-still-preview');
+  const clock = s => Math.floor(s/60) + ':' + String(s%60).padStart(2, '0');
+
+  // Each tick is a whole second. The still, hover preview and player share this marker.
+  function selectTime() {
+    const seconds = slider.valueAsNumber;
+    slider.setAttribute('aria-valuetext',clock(seconds));
+    peek.dataset.time = clock(seconds);
+    peek.toggleAttribute('data-seek', seconds !== 0);
+    peek.style.setProperty('--column',seconds % 10);
+    peek.style.setProperty('--row',Math.floor(seconds / 10));
+  }
+  slider.addEventListener('input',selectTime);
+  slider.addEventListener('keydown',event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      watch.click();
+    }
+  });
+  selectTime();
+
+  // The small silent encode has the same timeline and a keyframe at each second.
+  if (!quiet && matchMedia('(hover:hover)').matches) {
+    const preview = peek.querySelector('video');
+    let timer;
+    function stopPreview() {
+      clearTimeout(timer);
+      peek.classList.remove('playing');
+      preview.pause();
+    }
+    watch.addEventListener('pointerenter',event => {
+      if (event.pointerType === 'touch') return;
+      timer = setTimeout(() => {
+        if (!preview.src) preview.src = preview.dataset.src;
+        preview.currentTime = slider.valueAsNumber;
+        preview.play().catch(stopPreview);
+      },130);
+    });
+    preview.addEventListener('playing',() => {
+      if (preview.paused) return;
+      peek.classList.add('playing');
+    });
+    preview.addEventListener('timeupdate',() => {
+      if (preview.currentTime >= slider.valueAsNumber + 2.5 && !preview.paused) stopPreview();
+    });
+    preview.addEventListener('ended',stopPreview);
+    slider.addEventListener('input',stopPreview);
+    watch.addEventListener('pointerleave',stopPreview);
+    watch.addEventListener('click',stopPreview);
+    document.addEventListener('visibilitychange',stopPreview);
+  }
+
   // The two encodes share a timeline. Follow off-centre runners in portrait,
   // and fit the entire frame for the partner titles and group photographs.
   if (window.VTTCue) {
-    const framing = hero.addTextTrack('metadata');
+    const framing = movie.addTextTrack('metadata');
     framing.mode = 'hidden';
     const shots = [
       [1.6,3.04,40], [4.2,4.6,61], [9.84,11.16,'wide'], [11.92,12.64,43],
@@ -53,31 +108,23 @@
     for (const [start,end,focus] of shots) framing.addCue(new VTTCue(start,end,String(focus)));
     framing.addEventListener('cuechange', () => {
       const focus = framing.activeCues[0]?.text;
-      hero.classList.toggle('show-frame', focus === 'wide');
-      hero.style.setProperty('--focus', focus && focus !== 'wide' ? focus + '%' : '50%');
+      movie.classList.toggle('show-frame', focus === 'wide');
+      movie.style.setProperty('--focus', focus && focus !== 'wide' ? focus + '%' : '50%');
     });
   }
-  let visible = !io, active = false, resume = !quiet;
-  function syncHero() {
-    const showing = visible && !document.hidden && !document.querySelector('dialog[open]');
-    if (active === showing) return;
-    active = showing;
-    if (active) {
-      if (resume) hero.play().catch(() => {}); // The browser may require a tap.
-    } else {
-      resume = !hero.paused;
-      hero.pause();
-    }
-  }
-  if (io) {
-    new IntersectionObserver(entries => {
-      visible = entries[entries.length - 1].intersectionRatio >= .35;
-      syncHero();
-    }, { threshold: .35 }).observe(hero);
-  }
-  document.addEventListener('visibilitychange', syncHero);
-  document.addEventListener('dialog-change', syncHero);
-  syncHero();
+
+  watch.addEventListener('click',() => {
+    movie.currentTime = slider.valueAsNumber;
+    movie.play().catch(() => {}); // Native controls remain available if playback needs a tap.
+  });
+  cinema.addEventListener('close',() => {
+    movie.pause();
+    slider.value = movie.ended ? 0 : Math.floor(movie.currentTime);
+    selectTime();
+  });
+  document.addEventListener('visibilitychange',() => {
+    if (document.hidden) movie.pause();
+  });
 
   // The Barcelona preview uses a short loop with a separate pause button.
   const tall = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
@@ -107,4 +154,33 @@
   const clip = document.querySelector('.clip');
   if (clip && io) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { clip.classList.add('seen'); o.disconnect(); } }, { threshold: 0.6 }).observe(clip);
   else if (clip) clip.classList.add('seen');
+
+  // React Bits Count Up and Bounce Cards, adapted for the static race chapters.
+  if (!io || quiet) return;
+  const format = new Intl.NumberFormat('en-GB');
+  function countUp(figure) {
+    const total = Number(figure.textContent.replaceAll(',', ''));
+    if (!Number.isFinite(total)) return;
+    // Keep the final figure in the text flow and accessibility tree throughout.
+    const counter = document.createElement('span');
+    counter.setAttribute('aria-hidden', 'true');
+    figure.prepend(counter);
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.max(0, now - start) / 950;
+      if (progress >= 1) return counter.remove();
+      counter.dataset.count = format.format(Math.floor(total * (1 - (1 - progress) ** 3)));
+      requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
+  const firstView = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      firstView.unobserve(target);
+      if (target.matches('strong')) countUp(target);
+      else target.classList.add('bounce-cards');
+    }
+  });
+  for (const target of document.querySelectorAll('.reach-words strong, .celebrations')) firstView.observe(target);
 })();

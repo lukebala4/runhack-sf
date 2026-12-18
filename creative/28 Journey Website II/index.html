@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f3ef">
+<meta name="theme-color" content="#1311d1">
 <meta name="color-scheme" content="only light">
 <title>Running Hackathon San Francisco, April 2027</title>
 <meta name="description" content="At the Running Hackathon in San Francisco, teams of three run a relay and build software by voice with AI. Join the waitlist for April 2027.">
@@ -23,43 +23,103 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/inter-tight-latin.woff2">
 <link rel="preload" href="type/run-hack-display.woff2?v=house-type-6" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="type/run-hack-display-italic.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  document.documentElement.classList.add("js");
+  if(document.referrer.startsWith(location.origin + "/")) document.documentElement.classList.add("returning");
+</script>
 <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="type/lettering.css"><link rel="stylesheet" href="blend.css"><link rel="stylesheet" href="blend-cover.css"><link rel="stylesheet" href="chapter.css"><link rel="stylesheet" href="finish.css"><link rel="stylesheet" href="invitation.css"><link rel="stylesheet" href="relay.css"><link rel="stylesheet" href="story.css"><link rel="stylesheet" href="directory.css"><link rel="stylesheet" href="studies.css">
-<script>document.documentElement.classList.add("js")</script><script defer src="dialogs.js"></script><script defer src="directory.js"></script><script defer src="site.js"></script><script defer src="chapters.js"></script></head><body id="top">
+<script defer src="dialogs.js"></script><script defer src="directory.js"></script><script defer src="site.js"></script><script defer src="chapters.js"></script></head><body id="top">
 <a href="#content" class="skip">Skip to content</a>
-<div class="tour-ui"><header class="mast">
+<div class="tour-ui home-tour"><header class="mast">
   <a class="brand" href="#film" aria-label="Running Hackathon home"><img width="125" height="46" alt="Running Hackathon" src="../../assets/catalogue/running-hackathon-wordmark-float-t.svg"></a>
-  <span class="where" hidden></span>
+  <button class="bar-join" type="button" data-open="waitlist" aria-haspopup="dialog" aria-controls="waitlist">Join the waitlist <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button>
   <div class="actions">
-    <button type="button" data-open="waitlist" aria-haspopup="dialog" aria-controls="waitlist"><span>Join the <span class="city-full">San Francisco</span><span class="city-short">SF</span> waitlist</span> <svg class="arr" viewBox="0 0 48 28" aria-hidden="true"><g class="pointer-arrow" fill="none" stroke="currentColor" stroke-width="3.4"><path class="shaft" d="M1 14H45"/><path class="tip" d="M33 2l12 12-12 12"/></g></svg></button>
-    <a class="partnership" href="#sponsor">Sponsor</a>
+    <a href="#cities">The races</a>
+    <a href="blog.html">Race stories</a>
+    <a href="#sponsor">Sponsor</a>
     <button type="button" data-open="directory" aria-controls="directory" aria-haspopup="dialog"><span>Menu</span> <i class="burger" aria-hidden="true"></i></button>
   </div>
 </header>
-<section class="hero-film" id="film" data-nav="" aria-label="London event film">
-  <video controls muted loop playsinline preload="none" poster="../../assets/film/runs-1600.jpg" aria-label="Running Hackathon London, August 2026">
+<section class="race-poster" id="film" data-nav="" aria-labelledby="race-title">
+  <picture class="race-scene">
+    <source media="(orientation:portrait)" srcset="../../assets/journey/evening-lap-tall-750.webp">
+    <source media="(max-width: 660px)" srcset="../../assets/journey/evening-lap-768.webp 1x, ../../assets/journey/evening-lap-1920.webp 2x">
+    <source media="(max-width: 1150px)" srcset="../../assets/journey/evening-lap-1280.webp">
+    <img src="../../assets/journey/evening-lap-1920.webp" fetchpriority="high" alt="Runners on the London track under floodlights." width="1920" height="1080">
+  </picture>
+  <div class="race-invite">
+    <h1 id="race-title">
+      <span><img src="../../assets/catalogue/running-hackathon-wordmark-float-t.svg" alt="Running Hackathon" width="648" height="238"></span>
+      <span aria-hidden="true"><img src="../../assets/catalogue/running-hackathon-wordmark-float-t.svg" alt="" width="648" height="238"></span>
+    </h1>
+    <div class="race-details">
+      <p class="start-line">San Francisco, <time datetime="2027-04">April 2027</time></p>
+      <p class="race-pitch">Teams of three run a relay and build software by voice with AI.</p>
+    </div>
+    <div class="poster-actions">
+      <button class="cover-join" type="button" data-open="waitlist" aria-haspopup="dialog" aria-controls="waitlist"><span>Join the waitlist</span> <svg class="arr" viewBox="0 0 48 28" aria-hidden="true"><g class="pointer-arrow" fill="none" stroke="currentColor" stroke-width="3.4"><path class="shaft" d="M1 14H45"/><path class="tip" d="M33 2l12 12-12 12"/></g></svg></button>
+      <a href="mechanics.html">How the race works <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
+    </div>
+  </div>
+  <div class="poster-floor">
+    <a class="film-next" aria-label="Explore the races" href="#cities"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 2v19m-8-8 8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Explore the races</a>
+    <div class="film-control">
+      <a class="film-watch" href="../../assets/journey/london-overview.mp4" data-open="london-film" aria-haspopup="dialog" aria-controls="london-film">
+        <span class="film-still-preview" aria-hidden="true">
+          <video muted playsinline preload="none" data-src="../../assets/journey/london-film-preview.mp4"></video>
+          <svg viewBox="0 0 64 64" width="60" height="60" fill="white">
+            <circle cx="32" cy="32" r="25"/>
+            <path fill="var(--blue)" d="M26 22v20l17-10Z"/>
+          </svg>
+        </span>
+        Watch the London film
+      </a>
+      <time class="film-time" datetime="PT1M31S">1:31</time>
+      <div class="chapter-rail">
+        <input type="range" min="0" max="90" value="0" aria-label="London film start time" aria-valuetext="0:00">
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="cinema" id="london-film" aria-label="London event film">
+  <button type="button" data-close autofocus>Close <i class="cross" aria-hidden="true"></i></button>
+  <video controls playsinline preload="none" aria-label="Running Hackathon London, August 2026">
     <source media="(max-width: 740px), (max-height: 540px) and (pointer: coarse)" src="../../assets/journey/london-overview-mobile.mp4" type="video/mp4">
     <source src="../../assets/journey/london-overview.mp4" type="video/mp4">
     <a href="../../assets/journey/london-overview.mp4">Watch the London film</a>
   </video>
-  <a class="film-next" href="#cities">Explore the races <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+</dialog>
+<section id="cities" data-nav="">
+  <nav class="names" aria-label="Choose an edition">
+    <a href="#london">
+      <picture>
+        <source media="(max-width: 480px)" srcset="../../assets/journey/mic-on-the-run-768.webp">
+        <img src="../../assets/journey/mic-on-the-run-1280.webp" loading="lazy" fetchpriority="low" alt="">
+      </picture>
+      <span class="edition-no" aria-hidden="true">01</span>
+      <span class="name">London</span>
+      <time datetime="2026-08-29">29 Aug 2026</time>
+    </a>
+    <a href="#barcelona">
+      <picture>
+        <source media="(max-width: 480px)" srcset="../../assets/catalogue/barcelona/runner-640.webp">
+        <img src="../../assets/catalogue/barcelona/runner-1200.webp" loading="lazy" fetchpriority="low" alt="">
+      </picture>
+      <span class="edition-no" aria-hidden="true">02</span>
+      <span class="name">Barcelona</span>
+      <time datetime="2026-09-24">24 Sep 2026</time>
+    </a>
+    <a href="#san-francisco">
+      <img src="../../assets/journey/golden-gate-fog-960.webp" loading="lazy" fetchpriority="low" alt="">
+      <span class="edition-no"><span aria-hidden="true">03</span> <span class="up-next">Up next</span></span>
+      <span class="name">San Francisco</span>
+      <time datetime="2027-04">April 2027</time>
+    </a>
+  </nav>
 </section>
-<section class="opening" id="cities" data-nav="">
-      <div class="sky" aria-hidden="true">
-        <picture><source media="(orientation:portrait)" srcset="../../assets/journey/evening-lap-tall-750.webp"><img class="home-photo" src="../../assets/journey/evening-lap-1920.webp" loading="lazy" alt=""></picture>
-        <img class="peek" data-for="london" loading="lazy" data-src="../../assets/journey/mic-on-the-run-1920.webp" alt="">
-        <img class="peek" data-for="barcelona" loading="lazy" data-src="../../assets/catalogue/barcelona/runner-1200.webp" alt="">
-        <img class="peek" data-for="san-francisco" loading="lazy" data-src="../../assets/journey/golden-gate-fog-1920.webp" alt="">
-      </div>
-      <div class="title-group"><h1 class="home-mark"><img src="../../assets/catalogue/running-hackathon-wordmark-float-t.svg" alt="Running Hackathon" width="125" height="46"></h1>
-      <nav class="names" aria-label="Choose an edition">
-        <a href="#london"><span class="name">London</span> <span class="stamp"><span>29 Aug 2026</span></span></a>
-        <a href="#barcelona"><span class="name">Barcelona</span> <span class="stamp"><span>24 Sep 2026</span></span></a>
-        <a href="#san-francisco"><span class="name">San Francisco</span> <span class="stamp">Up next <time datetime="2027-04">April 2027</time></span></a>
-      </nav></div>
-      <div class="intro">
-      <button class="cover-join" type="button" data-open="waitlist" aria-haspopup="dialog" aria-controls="waitlist"><span>Join the waitlist</span> <svg class="arr" viewBox="0 0 48 28" aria-hidden="true"><g class="pointer-arrow" fill="none" stroke="currentColor" stroke-width="3.4"><path class="shaft" d="M1 14H45"/><path class="tip" d="M33 2l12 12-12 12"/></g></svg></button></div>
-    </section>
-    <dialog id="directory" aria-label="Menu">
+<dialog id="directory" aria-label="Menu">
   <div class="menu-top"><a class="brand" href="#film" aria-label="Running Hackathon home"><img width="125" height="46" alt="Running Hackathon" src="../../assets/catalogue/running-hackathon-wordmark-float-t.svg"></a>
   <button type="button" data-close autofocus><span>Close</span> <i class="cross" aria-hidden="true"></i></button></div>
   <div class="menu-main">
@@ -68,7 +128,7 @@
     <h2 id="menu-race"><a href="#san-francisco" data-menu-src="../../assets/journey/golden-gate-fog-960.webp">San Francisco<sup aria-hidden="true"> 03</sup></a></h2>
     <div class="menu-actions">
       <button type="button" data-open="waitlist" aria-haspopup="dialog" aria-controls="waitlist">Join the waitlist <svg class="arr" viewBox="0 0 48 28" aria-hidden="true"><g class="pointer-arrow" fill="none" stroke="currentColor" stroke-width="3.4"><path class="shaft" d="M1 14H45"/><path class="tip" d="M33 2l12 12-12 12"/></g></svg></button>
-      <a href="#sponsor">Sponsorship</a>
+      <a href="#sponsor">Sponsor</a>
     </div>
   </section>
   <div class="menu-groups">
@@ -318,10 +378,15 @@
       <p>Up next <time datetime="2027-04">April 2027</time></p>
       <h2><a href="#san-francisco">San Francisco<sup aria-hidden="true"> 03</sup></a></h2>
       <div class="race-actions">
-        <button type="button" data-open="waitlist" class="text-link" aria-haspopup="dialog" aria-controls="waitlist">Join the waitlist <svg class="arr" viewBox="0 0 48 28" aria-hidden="true"><g class="pointer-arrow" fill="none" stroke="currentColor" stroke-width="3.4"><path class="shaft" d="M1 14H45"/><path class="tip" d="M33 2l12 12-12 12"/></g></svg></button>
-        <button class="sponsor-contact" type="button" data-contact="sponsor" aria-haspopup="dialog" aria-controls="email-options">Sponsor the event <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></button>
+        <div>
+          <button type="button" class="cover-join" data-open="waitlist" aria-haspopup="dialog" aria-controls="waitlist" aria-describedby="race-invite-note">Join the waitlist <svg class="arr" viewBox="0 0 48 28" aria-hidden="true"><g class="pointer-arrow" fill="none" stroke="currentColor" stroke-width="3.4"><path class="shaft" d="M1 14H45"/><path class="tip" d="M33 2l12 12-12 12"/></g></svg></button>
+          <p id="race-invite-note">We’ll email you when entries open. You can apply solo or as a team of three.</p>
+        </div>
+        <div>
+          <button class="sponsor-contact" type="button" data-contact="sponsor" aria-haspopup="dialog" aria-controls="email-options" aria-describedby="sponsor-note">Sponsor the event <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <p id="sponsor-note">Enter a company team, contribute in kind, sponsor part of race day or become a lead partner.</p>
+        </div>
       </div>
-      <aside class="partner-idea">Enter a company team, contribute in kind, own a race-day moment, or come on as a lead partner.</aside>
     </div>
   </section>
   <div class="finish-bar">

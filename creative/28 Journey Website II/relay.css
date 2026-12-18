@@ -1,5 +1,3 @@
-.tour-ui .opening .cover-join{min-height:44px}
-
 /* The outer SVG keeps its compass direction. Only the drawing inside it moves. */
 svg.arr{overflow:visible;pointer-events:none}
 .tour-ui :is(a,button):is(:hover,:focus-visible,:active) > .arr,
