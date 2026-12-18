@@ -62,6 +62,16 @@ for (const name of FILES) {
     text = text.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(trail)}</script>\n</head>`);
   }
   if (name === 'index.html') {
+    // A homepage photo swap must also update the link previews.
+    const hero = text.match(/<picture class="race-scene">\s*<source\b[^>]*srcset="([^"]+)"[^>]*>\s*<img\b[^>]*alt="([^"]+)"/);
+    if (!hero) fail('index.html: missing hero photo or description');
+    const [, photo, description] = hero;
+    for (const [attribute, key] of [['property', 'og:image'], ['name', 'twitter:image']]) {
+      if (!text.includes(`<meta ${attribute}="${key}" content="${SITE}/${photo}">`) ||
+          !text.includes(`<meta ${attribute}="${key}:alt" content="${description}">`)) {
+        fail('index.html: link preview image and description must match the hero');
+      }
+    }
     const at = '  <meta property="og:type" content="website">';
     if (text.split(at).length !== 2) fail('index.html: the og:type line this script anchors on has changed');
     const jsonLd = JSON.stringify({
