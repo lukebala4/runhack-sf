@@ -1,24 +1,33 @@
 :root{
   --panel-shadow:0 14px 44px #0004;
 }
-.tour-ui .partnership{min-height:44px;display:flex;align-items:center}
-.tour-ui .mast .where{
-  margin:0 auto 0 18px;padding-left:18px;border-left:1px solid #ffffff66;
-  min-height:0;font:800 18px/1.15 var(--display-face);
-}
-.tour-ui :is(.mast,.menu-top){text-transform:none;font-size:clamp(14px,1.02vw,18px)}
+.tour-ui .actions a{min-height:44px;display:flex;align-items:center}
+.tour-ui :is(.mast,.menu-top){text-transform:none;font-size:clamp(15px,1.18vw,18px)}
 .tour-ui .actions{font-size:inherit;white-space:nowrap}
-.mast .city-short{display:none}
-@media(max-width:550px){
- .mast .city-full{display:none}
- .mast .city-short{display:inline}
+.home-tour .mast{
+  --reveal:0;
+  background-color:rgb(var(--blue-rgb) / var(--reveal));
+  height:calc(var(--nav-height) + (1 - var(--reveal)) * clamp(0px,10svh - 60px,30px));
+}
+.mast .bar-join{
+  display:inline-flex;align-items:center;min-height:44px;gap:.65em;position:relative;isolation:isolate;
+  margin:0 clamp(22px,2.6vw,36px) 0 auto;padding:0 1em;color:var(--blue);font-weight:680;
+}
+.mast .bar-join::before{content:"";position:absolute;inset:4px 0;z-index:-1;background:var(--paper);transform:skew(-7deg)}
+.mast .bar-join:focus-visible{outline-color:white}
+.home-tour .mast:not(.show-join) .bar-join:not(:focus){visibility:hidden;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .mast .bar-join,.mast .bar-join svg{transition:opacity .18s,translate .18s var(--motion)}
+  .mast .bar-join:is(:hover,:focus-visible) svg{translate:3px}
+  .home-tour .mast:not(.show-join) .bar-join:not(:focus){translate:0 -4px}
+}
+@media(max-width:735px){
+  .mast .bar-join{display:none}
 }
 .tour-ui .menu-art img[data-city="barcelona"]{object-position:50% 19%}
 @media(max-width:550px){
  .tour-ui :is(.mast,.menu-top){padding-inline:max(4vw,env(safe-area-inset-left)) max(4vw - 10px,env(safe-area-inset-right))}
- .tour-ui .actions{gap:clamp(9px,3.5vw,18px);font-size:clamp(13px,3.75vw,16px)}
- .tour-ui .mast [data-open="waitlist"]{background:var(--paper);color:var(--blue);border-radius:8px;padding-inline:clamp(9px,3vw,16px);letter-spacing:-.02em}
- .tour-ui .actions .arr{display:none}
+ .tour-ui .actions{gap:clamp(9px,3.5vw,18px);font-size:clamp(12px,3.6vw,16px)}
  .tour-ui :is(.mast [data-open="directory"],.menu-top [data-close]){justify-content:center;min-width:44px}
  .tour-ui :is(.mast [data-open="directory"],.menu-top [data-close]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .tour-ui :is(.burger,.menu-top .cross){width:22px;height:2px}
@@ -28,7 +37,7 @@
  .tour-ui .mast :is(a,button):active{opacity:.78}
 }
 @media(max-width:359px){
- .tour-ui .brand img{width:52px}
+ .tour-ui .mast .brand img,.tour-ui .menu-top .brand img{width:52px}
  .tour-ui .actions{gap:9px}
 }
 /* Open in place, keeping Close under the same pointer as Menu. */
@@ -38,7 +47,14 @@
 }
 .tour-ui #directory::backdrop{background:#060a1caf}
 .tour-ui #directory[open]{animation-duration:.26s}
-.tour-ui #directory[open] .menu-main{animation:reveal-menu .18s .04s both}
+/* React Bits Staggered Menu, using the same dialog on every page. */
+@media(prefers-reduced-motion:no-preference){
+  #directory[open] :is(.menu-next,.menu-groups nav,.menu-art){animation:reveal-menu .34s var(--motion) backwards}
+  #directory[open] .menu-art{animation-delay:50ms}
+  #directory[open] .menu-groups nav{animation-delay:80ms}
+  #directory[open] .menu-groups nav:nth-child(2){animation-delay:125ms}
+  #directory[open] .menu-groups nav:nth-child(3){animation-delay:170ms}
+}
 #directory .menu-main{
   --pad:clamp(22px,5vw,96px);
   grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);

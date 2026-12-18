@@ -18,6 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon-192x192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="../../assets/catalogue/running-hackathon-logo-float-t.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="type/run-hack-display.woff2?v=house-type-6" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -65,9 +66,10 @@
           <p>We’ll confirm the San Francisco pace rule when entries open. In London, a 400 m lap had to take 2 minutes 48 seconds or less, a pace of 7:00/km. Walking paused the build.</p>
         </details>
       </div>
-      <figure class="feature">
-        <img src="../../assets/journey/strip/london-building-by-voice-1440.webp" data-study="angles" width="960" height="1440" alt="A London runner speaks into the phone on a lap." loading="lazy">
-      </figure>
+      <picture class="feature">
+        <source media="(max-width: 480px)" srcset="../../assets/journey/strip/london-building-by-voice-960.webp">
+        <img src="../../assets/journey/strip/london-building-by-voice-1440.webp" data-study="angles" width="960" height="1440" alt="A London runner speaks into the phone on a lap." loading="lazy" fetchpriority="low">
+      </picture>
     </section>
     <section class="board-scene" id="leaderboard" tabindex="-1" aria-labelledby="board-heading">
       <div>

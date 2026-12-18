@@ -1,37 +1,218 @@
-/* Tour cover */
-.tour-ui .opening .intro{justify-content:flex-end}
-@media(min-width:741px) and (orientation:landscape){
- .tour-ui .opening .intro{padding-top:clamp(24px,4svh,44px)}
- .tour-ui .opening .home-mark{width:min(19.5vw,30svh);margin-bottom:clamp(18px,3.3svh,40px)}
+/* The race cover uses the original wordmark and London blue. */
+.race-poster{
+  position:relative;isolation:isolate;overflow:clip;min-height:100vh;min-height:100svh;
+  padding:calc(var(--nav-height) + 4svh) var(--m) max(4.6svh,22px,env(safe-area-inset-bottom));
+  display:grid;grid-template-rows:1fr auto;gap:3svh;background:var(--blue);color:var(--paper);
 }
-@media(max-width:740px),(orientation:portrait),(max-height:560px) and (orientation:landscape){
- .tour-ui .opening .home-mark{width:min(32vw,16svh);margin-bottom:2svh}
+.race-scene,.race-scene::after,.race-scene img{position:absolute;inset:0;width:100%;height:100%}
+/* Fade the photograph into the house blue. All shadows stay inside the mask. */
+.race-scene{z-index:-1;left:auto;width:95%;mask-image:linear-gradient(90deg,transparent,#0008 13%,#000e 33%,black 46%)}
+.race-scene img{object-position:0 center}
+.race-scene::after{
+  content:"";background:
+    linear-gradient(0deg,rgb(var(--blue-rgb) / 64%),rgb(var(--blue-rgb) / 32%) 9%,transparent 20%),
+    linear-gradient(180deg,#0008,transparent 20%),
+    linear-gradient(90deg,#0007 21%,transparent 48%);
+}
+@media(min-aspect-ratio:3/2){.race-scene img{transform:scale(1.08);transform-origin:left 38%}}
+@media(max-aspect-ratio:3/2){.race-scene img{object-position:21% center}}
+.race-invite{display:grid;justify-items:start;align-self:center;gap:clamp(16px,3.15svh,42px)}
+#race-title{width:min(48vw,79svh,990px);position:relative;margin-left:-.2vw}
+#race-title span{display:block;clip-path:inset(0 0 50%);filter:brightness(0) invert(1)}
+#race-title span + span{position:absolute;inset:0;clip-path:inset(50% 0 0)}
+#race-title img{height:auto}
+.start-line{font:800 clamp(32px,3.15vw,68px)/1 var(--display-face);letter-spacing:-.012em}
+.race-pitch{margin-top:.58em;width:min(39vw,20em);font-size:clamp(17px,1.42vw,26px);font-weight:530;line-height:1.32;letter-spacing:-.01em;text-wrap:balance}
+.poster-actions{display:grid;justify-items:start;gap:clamp(10px,1.55svh,20px)}
+.poster-actions>*{display:flex;align-items:center;min-height:44px;white-space:nowrap}
+.poster-actions .cover-join{
+  gap:.48em;font:italic 800 min(3.7vw,7svh)/1 var(--display-face);letter-spacing:-.012em;
+  background:var(--paper);color:var(--blue);padding:.24em .59em .3em .46em;transform:skewX(-7deg);margin-left:.1em;
+}
+.poster-actions .cover-join>*{transform:skewX(7deg)}
+.poster-actions .cover-join:focus-visible{outline-color:white}
+.poster-actions .arr{width:1.03em}
+.poster-actions a{gap:.44em;font:640 clamp(16px,1.28vw,23px)/1.1 var(--text-face);letter-spacing:-.012em;text-decoration:underline;text-underline-offset:.24em}
+.film-next:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.23em}
+.poster-floor{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.poster-floor .film-next{display:flex;align-items:center;gap:.66em;min-width:44px;min-height:44px;font-weight:640;font-size:clamp(15px,1.22vw,22px)}
+.film-control{
+  --still:clamp(146px,12vw,235px);
+  position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;align-content:center;
+  column-gap:1em;min-height:calc(var(--still) * 9 / 16);padding-left:calc(var(--still) + 1.15em);
+  text-shadow:0 1px 5px #0006;
+}
+/* Keep the label legible over the floodlight reflection without tinting the whole track. */
+@media(orientation:landscape){
+  .film-control::after{
+    content:"";position:absolute;z-index:-1;inset:-55% -18% -45% 6%;pointer-events:none;
+    background:radial-gradient(ellipse at 60% 50%,#0007 4%,transparent 67%);
+  }
+}
+.film-control::before{
+  content:"";pointer-events:none;position:absolute;inset:-12px -14px;border:1px solid #fff5;
+  border-radius:16px;background:#ffffff12;opacity:0;z-index:-1;
+}
+.film-control:is(:hover,:focus-within)::before{opacity:1}
+.film-watch{font:800 clamp(26px,2.2vw,42px)/1 var(--display-face);letter-spacing:-.006em;white-space:nowrap}
+.film-still-preview{
+  display:grid;place-items:center;position:absolute;inset:50% auto auto 0;translate:0 -50%;
+  width:var(--still);aspect-ratio:16/9;isolation:isolate;rotate:-3deg;
+  border-radius:.36em;box-shadow:0 5px 18px #0004;
+}
+.film-still-preview::before,.film-still-preview video{
+  position:absolute;inset:0;height:100%;width:100%;border-radius:inherit;z-index:-1;
+}
+.film-still-preview::before{
+  content:"";background:var(--blue) url('../../assets/journey/london-film-start.webp') center / cover no-repeat;
+  box-shadow:inset 0 0 0 1px #fff9;
+}
+.film-still-preview[data-seek]::before{
+  background-image:url('../../assets/journey/london-film-strip.webp');
+  background-size:1000% 1000%;background-position:calc(100% / 9 * var(--column)) calc(100% / 9 * var(--row));
+}
+.film-still-preview video{opacity:0;pointer-events:none}
+.film-still-preview.playing video{opacity:1}
+.film-still-preview svg{width:min(1.9em,41%);height:auto;filter:drop-shadow(0 2px 6px #0006)}
+.film-watch:focus-visible .film-still-preview{outline:2px solid white;outline-offset:3px}
+.film-control .film-time,.film-still-preview::after{font:620 clamp(13px,1vw,18px)/1 var(--text-face);font-variant-numeric:tabular-nums}
+.film-still-preview::after{content:attr(data-time);position:absolute;bottom:5px;right:5px;background:#000c;padding:3px 5px;border-radius:3px;opacity:0}
+.film-control:has(input:is(:active,:focus-visible)) .film-still-preview::after{opacity:1}
+.film-control:has(input:is(:active,:focus-visible)) .film-still-preview svg{opacity:0}
+@media(hover:hover){
+  .film-control:has(input:hover) .film-still-preview::after{opacity:1}
+  .film-control:has(input:hover) .film-still-preview svg{opacity:0}
+}
+.chapter-rail{grid-column:1/-1;position:relative;height:30px;margin-top:.42em}
+.chapter-rail input{
+  cursor:ew-resize;appearance:none;position:absolute;inset:-5px 0;margin:0;width:100%;height:44px;
+  background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 30px) left center / 100% 18px no-repeat,
+    repeating-linear-gradient(90deg,#fffd 0 2px,transparent 2px 6px) left center / 100% 10px no-repeat;
+}
+.chapter-rail input::-webkit-slider-thumb{appearance:none;background:white;height:26px;width:5px;box-shadow:0 0 0 2px var(--blue)}
+.chapter-rail input::-moz-range-thumb{background:white;height:26px;width:5px;box-shadow:0 0 0 2px var(--blue);border:0;border-radius:0}
+@media(prefers-reduced-motion:no-preference){
+  /* Reveal the two lines of the original artwork using the React Bits Split Text timing. */
+  html:not(.returning) #race-title span{animation:race-split .46s var(--motion) backwards}
+  html:not(.returning) #race-title span+span{animation-delay:65ms}
+  @keyframes race-split{
+    from{opacity:0;transform:translateX(-6%) skewX(-8deg)}
+    to{opacity:1;transform:none}
+  }
+  .poster-actions a svg,.film-next svg,.film-still-preview svg{transition:translate .25s var(--motion),scale .35s var(--motion)}
+  .poster-actions a:hover svg{translate:2px -2px}
+  .film-next:hover svg{translate:0 4px}
+  .film-control::before{transition:opacity .2s,scale .28s var(--motion);scale:.96}
+  .film-control:is(:hover,:focus-within)::before{scale:1}
+  .film-still-preview{transition:rotate .32s var(--motion),scale .32s var(--motion)}
+  .film-control:is(:hover,:focus-within) .film-still-preview{rotate:0deg;scale:1.045}
+  .film-watch:is(:hover,:focus-visible) svg{scale:1.05}
+  .film-watch:active .film-still-preview{scale:.97}
+}
+@media(min-aspect-ratio:5/3) and (min-height:561px){
+  .race-poster{padding-top:calc(var(--nav-height) + 3svh);gap:1svh}
+  .race-invite{gap:2.35svh}
+  .poster-actions{gap:1svh}
+}
+@media (max-width:1020px){
+  .poster-actions .cover-join{font-size:clamp(36px,4.6vw,46px)}
+}
+@media(max-aspect-ratio:1/1){
+  .race-poster{padding-top:35svh;gap:2svh;padding-bottom:max(3.5svh,env(safe-area-inset-bottom))}
+  .race-scene{width:100%;mask-image:linear-gradient(black 35%,#000b 52%,#0007 76%,#0002 100%)}
+  .race-scene img{object-position:center 38%}
+  .race-scene::after{background:linear-gradient(#000a,transparent 18% 31%,#0008 65%,#0005)}
+  .race-invite{gap:clamp(14px,2.4svh,26px)}
+  .start-line{font-size:clamp(28px,5vw,45px)}
+  .race-pitch{width:min(100%,24em);margin-top:.35em;font-size:clamp(16px,3.72vw,19px)}
+  #race-title{width:min(89vw,58svh)}
+  .poster-actions{gap:.6svh}
+  .poster-actions .cover-join{font-size:min(9.7vw,5.4svh)}
+  .poster-floor{gap:2px}
+  .poster-floor .film-next{order:2;justify-content:flex-end;font-size:0}
+  .poster-floor .film-next svg{width:24px;height:24px}
+  .film-watch{font-size:clamp(16px,5.25vw,26px)}
+  .film-control{--still:clamp(76px,24vw,120px);column-gap:12px}
+}
+@media(max-width:700px){
+  .film-control{padding-left:calc(var(--still) + 12px)}
+  .film-control .film-time{font-size:12px}
+  .chapter-rail{height:30px;margin-top:3px}
+  .chapter-rail input{top:-3px}
+  .poster-actions a{gap:.26em}
+  .poster-actions a svg{width:1em;height:1em}
+}
+@media(orientation:portrait) and (max-width:550px){
+  .race-poster{padding-bottom:max(26px,env(safe-area-inset-bottom))}
+  .poster-floor{gap:10px}
+  .film-control{--still:23vw;column-gap:2vw;padding-left:calc(var(--still) + 2.8vw)}
+  .film-watch{font-size:min(5.1vw,26px)}
+  .film-control::before{inset:-8px}
+  .chapter-rail input{touch-action:pan-y}
+}
+@media(orientation:portrait) and (max-width:384px){
+  .poster-floor{gap:7px}
+  .film-control{--still:21.5vw;column-gap:5px;padding-left:calc(var(--still) + 7px)}
+  .film-control .film-time{font-size:11px}
+  .film-watch{font-size:4.78vw}
+}
+@media(max-height:800px) and (orientation:portrait){
+  .race-poster{padding-top:33svh;gap:1svh}
+  .race-invite{gap:1.8svh}
+  #race-title{width:min(88vw,53svh)}
+}
+@media(max-height:670px) and (orientation:portrait){
+  #race-title{width:min(87vw,44svh)}
+  .start-line{font-size:25px}
+  .poster-actions{gap:0}
+  .poster-actions a{font-size:15px}
 }
 @media(max-height:560px) and (orientation:landscape){
- .tour-ui .opening .home-mark{width:26svh;margin-bottom:2.2svh}
- .tour-ui .opening .names{font-size:min(8.4vw,12.5svh);padding-bottom:19px}
- .tour-ui .opening .names a:last-child .stamp{display:block;position:absolute;top:100%;margin-top:4px;font-size:13px;transform:none}
- .tour-ui .opening .names a:last-child .stamp::after{display:none}
- .tour-ui .opening .intro{padding-top:0}
+  .race-poster{padding-top:65px;gap:14px;padding-bottom:14px}
+  .race-invite{gap:12px}
+  .start-line{font-size:25px}
+  .race-pitch{font-size:15px;width:min(57vw,24em)}
+  #race-title{width:min(45vw,65svh)}
+  .poster-actions{gap:0}
+  .poster-actions .cover-join{font-size:clamp(26px,4vw,36px)}
+  .poster-actions a{font-size:14px}
+  .poster-floor .film-next{font-size:14px}
+  .film-control{--still:108px}
+  .film-watch{font-size:21px}
+  .chapter-rail{height:24px;margin-top:0}
+}
+/* On a phone held sideways, keep the film beside the two actions. */
+@media(max-width:559px) and (orientation:landscape){
+  .race-poster{padding-top:calc(var(--nav-height) + 7px);gap:10px}
+  .poster-floor .film-next{font-size:0}
+}
+@media(min-width:560px) and (max-height:460px) and (orientation:landscape){
+  .race-poster{grid-template:1fr / 1fr auto;column-gap:6px;padding-block:calc(var(--nav-height) + 1.5svh) max(16px,env(safe-area-inset-bottom))}
+  .race-invite{gap:2.4svh}
+  #race-title{width:min(40vw,60svh)}
+  .race-pitch{width:min(41vw,24em)}
+  .poster-floor{align-self:end;gap:1vw}
+  .poster-floor .film-next{order:2;min-width:30px;font-size:0;justify-content:flex-end}
+  .film-control{--still:min(12vw,108px);column-gap:1vw;padding-left:calc(var(--still) + 1.6vw)}
+  .film-watch{font-size:min(2.8vw,21px)}
+}
+@media(forced-colors:active){
+  #race-title{background:black;forced-color-adjust:none}
+  .poster-actions button{border:2px solid ButtonText}
+  .chapter-rail input{appearance:auto}
 }
 
-/* A full-width target and a common arrow position make the city list usable without hover. */
-@media(max-width:740px) and (orientation:portrait){
- .tour-ui .opening{gap:clamp(18px,3.2svh,36px);padding-bottom:max(28px,4svh,env(safe-area-inset-bottom))}
- .tour-ui .opening .home-mark{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
- .tour-ui .opening .names{gap:0;font-size:min(13.2vw,7.45svh)}
- .tour-ui .opening .names a{padding:clamp(9px,1.55svh,17px) 0}
- .tour-ui .opening .names a+a{border-top:1px solid #ffffff48}
- .tour-ui .opening .names a:active{color:#c9dcff}
- .tour-ui .opening .names a::after{
-   content:"";position:absolute;right:4px;top:50%;width:clamp(10px,3vw,14px);aspect-ratio:1;
-   border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-50%) rotate(45deg);
- }
- .tour-ui .opening .stamp{margin-top:6px;font-size:clamp(14px,3.8vw,17px);font-weight:540;letter-spacing:0}
- .tour-ui .opening .stamp::after{content:none}
- .tour-ui .opening .cover-join{width:100%;justify-content:space-between;font-size:min(12vw,70px)}
- .tour-ui .sky .home-photo,.tour-ui .sky .peek[data-for]{height:57%;mask-image:linear-gradient(#000 55%,transparent)}
+#london-film[open]{grid-template-rows:auto minmax(0,1fr);gap:10px}
+#london-film video{background:#030307}
+@media (orientation:portrait) and (max-width:740px){
+  #london-film[open]{padding-inline:0}
+  #london-film [data-close]{margin-right:var(--m)}
+  #london-film video:not(.show-frame):not(:fullscreen){object-fit:cover;object-position:var(--focus,50%) center}
 }
+#london-film video:focus-visible{outline-offset:-3px}
+#london-film [data-close]{padding:0 6px}
+#film:focus{outline:none}
+
 .race-faq{display:grid;grid-template-columns:5fr 7fr;align-items:start;border-top:1px solid #c2beb7;gap:var(--gap);padding-block:clamp(42px,5.6vw,100px)}
 .race-faq .h{font-size:var(--story-title);margin:0}
 .race-faq p{font-size:var(--story-copy);line-height:1.42;max-width:54ch;text-wrap:pretty}
@@ -46,9 +227,7 @@
 .race-answers button{font:inherit;border:0;padding:0;background:none;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
 .race-answers p+p{margin-top:.75em}
 .race-answers p:last-child{padding-bottom:1.2em}
-.finish .partner-idea{margin:1em 0 0;color:#edf1ff;max-width:45ch;line-height:1.36;font-size:clamp(16px,1.3vw,24px);text-wrap:pretty;pointer-events:auto}
 @media(max-width:900px){
  .race-faq{grid-template-columns:1fr;gap:20px}
  .race-faq>div:first-child p{margin-top:.65em;font-size:16px}
- .finish .partner-idea{margin:1em auto 0;max-width:34ch}
 }

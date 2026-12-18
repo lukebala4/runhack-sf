@@ -13,7 +13,8 @@ const SRC = 'creative/28 Journey Website II';
 const OUT = 'dist';
 const SITE = 'https://www.runninghackathon.com';
 const PAGES_HOST = 'https://lukebala4.github.io/runhack-sf/';
-const PUBLIC_PAGES = ['index.html', 'mechanics.html', 'blog.html'];
+const ARTICLE_PAGES = ['mechanics.html', 'blog.html'];
+const PUBLIC_PAGES = ['index.html', ...ARTICLE_PAGES];
 const canonical = name => SITE + '/' + (name === 'index.html' ? '' : name);
 const FILES = [
   ...PUBLIC_PAGES, 'privacy.html', 'sign-up.html', 'type/lettering.css', 'site.css',
@@ -29,7 +30,8 @@ if (!fs.existsSync(path.join(SRC, 'index.html'))) fail(`run me from the reposito
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
-const used = new Set();
+// Keep the React Bits notice with the homepage adaptations.
+const used = new Set(['assets/licenses/react-bits-LICENSE.txt']);
 const asset = (p) => { const clean = decodeURIComponent(p); used.add(clean); return p; };
 
 for (const name of FILES) {
@@ -110,27 +112,43 @@ function withNavigation(name) {
   const article = built(name);
   const fallback = /<header class="sitebar">[\s\S]*?<\/header>/;
   if (!mast || !dialog || !waitlist || !fallback.test(article)) fail(`${name}: missing navigation markup`);
-  const label = name === 'mechanics.html' ? 'Rules &amp; judging' : 'Race stories';
   const nav = [mast, dialog, waitlist].join('\n')
-    .replace('<span class="where" hidden></span>', `<span class="where">${label}</span>`)
     .replaceAll('href="#film"', 'href="./"')
     .replaceAll('href="#', 'href="./#')
     .replaceAll(`href="${name}#`, 'href="#')
+    .replaceAll('href="blog.html"', name === 'blog.html' ? 'href="#top"' : 'href="blog.html"')
     .replaceAll('href="mechanics.html"', name === 'mechanics.html' ? 'href="#relay"' : 'href="mechanics.html"');
   return article.replace(fallback, `<div class="tour-ui">${nav}</div>`);
 }
-const links = [...home.matchAll(styles)];
-if (!links.length) fail('no homepage stylesheets found');
-// Keep the existing cascade, including the scoped cover and footer styles.
-fs.writeFileSync(output('home.css'), links.map(m => bundleStyles(m[1])).join('\n'));
-const bundledHome = home.replace(styles, (tag, name, offset) => offset === links[0].index
-  ? '<link rel="stylesheet" href="home.css">' : '');
+// The guide and stories share their layout. Keep the guide's cascade, including
+// its scoped leaderboard and photo rules, so the second visit reuses the sheet.
+function writeStyles(sheet, pages) {
+  const files = new Set();
+  for (const page of pages) {
+    for (const [, file] of built(page).matchAll(styles)) files.add(file);
+  }
+  fs.writeFileSync(output(sheet), Array.from(files, bundleStyles).join('\n'));
+}
+writeStyles('home.css', ['index.html']);
+writeStyles('articles.css', ARTICLE_PAGES);
+
+function withStyles(name, page) {
+  const first = page.search(styles);
+  if (first === -1) fail(`${name}: no stylesheets found`);
+  const sheet = name === 'index.html' ? 'home.css' : 'articles.css';
+  return page.replace(styles, (tag, file, offset) => offset === first
+    ? `<link rel="stylesheet" href="${sheet}">` : '');
+}
 // Version the final CSS and JS after rewriting source paths and bundling styles.
 const localResource = /(<(?:link|script)\b[^>]*?\s(?:href|src)="\/?)([\w./-]+\.(?:css|js))(?:\?[^"]*)?"/g;
+// Warm only the other static pages on link intent. Never speculate on forms or media.
+const pageLinks = "a[href='blog.html'], a[href='mechanics.html'], .mast a[href='./']";
+const rules = JSON.stringify({ prerender: [{ where: { selector_matches: pageLinks }, eagerness: 'moderate' }] });
+const homeWithPrefetch = home.replace('</head>', '<link rel="prefetch" as="style" href="articles.css">\n</head>');
 for (const name of PUBLIC_PAGES) {
-  const page = name === 'index.html' ? bundledHome : withNavigation(name);
+  const page = withStyles(name, name === 'index.html' ? homeWithPrefetch : withNavigation(name));
   const html = page.replace(localResource, (_, prefix, file) => prefix + versioned(file) + '"');
-  fs.writeFileSync(output(name), html);
+  fs.writeFileSync(output(name), html.replace('</head>', `<script type="speculationrules">${rules}</script>\n</head>`));
 }
 
 for (const name of STATIC_FILES) fs.copyFileSync(path.join(SRC, name), path.join(OUT, name));

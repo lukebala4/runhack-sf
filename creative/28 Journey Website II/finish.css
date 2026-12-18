@@ -8,7 +8,8 @@
 }
 .finish .world{
   position:relative;flex:1;overflow-anchor:none;
-  padding:max(86px,41svh - 11.5vw) var(--edge) clamp(24px,4svh,85px);
+  display:grid;align-items:center;
+  padding:calc(var(--nav-height) + clamp(24px,5svh,70px)) var(--edge) clamp(32px,6svh,100px);
 }
 html.js .finish:not(.photo-ready){--finish-photo:none}
 /* Contrast belongs to the photograph alone, beneath the blue gradients. */
@@ -23,25 +24,39 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
 }
 .finish-art::after{
   background:linear-gradient(0deg,var(--blue),transparent 54%),
-    linear-gradient(90deg,var(--blue),rgb(var(--blue-rgb) / 62%) 43%,rgb(var(--blue-rgb) / 14.5%) 88%);
+    linear-gradient(90deg,var(--blue),rgb(var(--blue-rgb) / 72%) 44%,rgb(var(--blue-rgb) / 16%) 88%);
 }
-.finish .destination{position:relative;max-width:55vw;pointer-events:none}
-.finish .destination :is(a,button){pointer-events:auto}
-.finish .race-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px clamp(20px,2.4vw,50px)}
-.finish .sponsor-contact{
-  display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:.65em 1.1em;
-  color:#fff;background:transparent;border:1px solid #c4d4f5b3;border-radius:40px;
-  font-size:clamp(16px,1.37vw,24px);font-weight:650;text-decoration:none;white-space:nowrap;
-}
-.finish .sponsor-contact svg{width:1em;height:1em}
-.finish .sponsor-contact:is(:hover,:focus-visible,:active){background:#ffffff20;border-color:#fff}
-@media(prefers-reduced-motion:no-preference){
-  .finish .sponsor-contact{transition:background-color .18s,border-color .18s}
-}
-.finish .destination>p{font-size:clamp(16px,1.5vw,26px)}
-.finish .destination h2{font-size:8.3vw;line-height:.93;letter-spacing:-.018em;white-space:nowrap;margin:.16em 0 .33em}
+.finish .destination{position:relative}
+.finish .destination>p{font-size:clamp(16px,1.4vw,26px)}
+.finish .destination h2{font-size:min(8.3vw,14svh);line-height:.93;letter-spacing:-.018em;white-space:nowrap;margin:.16em 0 .36em}
 .finish .destination h2 a,.finish .destination h2 a:hover{text-decoration:none}
-.finish .destination .text-link{font-size:clamp(30px,3.4vw,66px);gap:.4em}
+.finish .race-actions{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3vw,62px);
+  width:min(100%,clamp(610px,61vw,1120px));
+}
+.finish .race-actions button{
+  display:flex;align-items:center;justify-content:space-between;position:relative;isolation:isolate;
+  width:100%;padding:.27em .64em .33em .56em;white-space:nowrap;min-height:48px;
+  font:italic 800 clamp(30px,3.14vw,57px)/1 var(--display-face);letter-spacing:-.012em;
+}
+.finish .race-actions button::before{
+  content:"";position:absolute;inset:0 .1em;border:2px solid var(--paper);transform:skewX(-7deg);z-index:-1;
+}
+.finish .cover-join{color:var(--blue)}
+.finish .cover-join::before{background:var(--paper)}
+.finish .race-actions button:focus-visible{outline-color:white}
+.finish .race-actions .arr{width:1.03em}
+.finish .sponsor-contact svg{width:.76em;height:.76em}
+.finish .sponsor-contact:is(:hover,:focus-visible)::before{background:var(--paper)}
+.finish .sponsor-contact:is(:hover,:focus-visible){color:var(--blue)}
+.finish .race-actions p{
+  margin:.9em 0 0;max-width:43ch;font:530 clamp(16px,1.25vw,22px)/1.4 var(--text-face);text-wrap:pretty;
+}
+@media(prefers-reduced-motion:no-preference){
+  .finish .sponsor-contact,.finish .sponsor-contact::before{transition:color .18s,background-color .18s}
+  .finish .sponsor-contact svg{transition:translate .22s var(--motion)}
+  .finish .sponsor-contact:is(:hover,:focus-visible) svg{translate:3px -3px}
+}
 /* The same links stay visible at every size. */
 .tour-ui .finish .finish-bar{
   display:grid;grid-template-columns:1.1fr .95fr 1fr max-content;align-items:start;gap:2vw;
@@ -104,16 +119,15 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
  .finish-art::after{
    background:linear-gradient(0deg,var(--blue),rgb(var(--blue-rgb) / 62%) 54%,rgb(var(--blue-rgb) / 90.2%));
  }
- .finish .destination{text-align:center;min-width:0;max-width:none}
- .finish .race-actions{justify-content:center;gap:10px 20px}
- .finish .sponsor-contact{font-size:15px;padding-inline:.9em}
- .finish .destination>p{font-size:16px}
- .finish .destination h2{font-size:min(15.9vw,84px);margin:.2em 0 .28em}
- .finish .destination .text-link{font-size:clamp(28px,8.2vw,38px)}
- .finish .destination .text-link .arr{width:1.25em}
- @media(max-width:570px){
-  .finish .race-actions{flex-direction:column;gap:6px}
- }
+ .finish .destination{min-width:0}
+ .finish .destination h2{font-size:min(15.9vw,84px);margin:.2em 0 .4em}
+ .finish .race-actions{width:100%}
+}
+@media(max-width:660px){
+ .finish .world{padding:calc(var(--nav-height) + 4svh) var(--m) 40px}
+ .finish .race-actions{grid-template-columns:min(100%,385px);gap:24px}
+ .finish .race-actions button{font-size:clamp(29px,9.35vw,41px)}
+ .finish .race-actions p{margin:.65em 0 0;font-size:clamp(15px,3.9vw,17px)}
 }
 @media(min-width:681px) and (max-width:1000px) and (orientation:portrait){
  .finish-art{height:78svh}
