@@ -14,7 +14,7 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
 .finish::before{
   content:"";position:absolute;inset:0 0 105px;z-index:-1;
   background:linear-gradient(0deg,var(--blue),transparent 54%),
-    linear-gradient(90deg,var(--blue),#1311d19e 43%,#1311d125 88%),
+    linear-gradient(90deg,var(--blue),rgb(var(--blue-rgb) / 62%) 43%,rgb(var(--blue-rgb) / 14.5%) 88%),
     var(--finish-photo,url(../../assets/journey/golden-gate-fog-1920.webp)) 0% 49% / max(126%,180svh) auto no-repeat;
   mask-image:linear-gradient(0deg,transparent 1%,#000 34%);
 }
@@ -89,7 +89,7 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
  .finish .world{padding:clamp(80px,14svh,130px) var(--edge) 34px}
  .finish::before{
    inset:0 0 auto;height:max(270px,65svh - 110px);
-   background:linear-gradient(0deg,var(--blue),#1311d19e 54%,#1311d1e6),
+   background:linear-gradient(0deg,var(--blue),rgb(var(--blue-rgb) / 62%) 54%,rgb(var(--blue-rgb) / 90.2%)),
      var(--finish-photo,url(../../assets/journey/golden-gate-fog-960.webp)) 15% 56% / cover no-repeat;
     mask-image:linear-gradient(0deg,transparent 1%,#000 48%);
  }
@@ -150,7 +150,7 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
 #email-options [data-close]:is(:hover,:focus-visible){background:#ffffff24;border-color:white}
 #email-options .contact-shot{
   display:flex;align-items:flex-end;padding:24px;
-  background:linear-gradient(0deg,#1311d1bf,transparent 36%),
+  background:linear-gradient(0deg,rgb(var(--blue-rgb) / 74.9%),transparent 36%),
     url("../../assets/journey/mic-on-the-run-1280.webp") 27% 50% / cover no-repeat;
 }
 #email-options .contact-shot img{width:114px;height:auto;filter:brightness(0) invert(1)}

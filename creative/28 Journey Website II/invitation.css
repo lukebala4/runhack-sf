@@ -16,7 +16,7 @@
 .tour-ui #waitlist>[data-close]:hover{background:#ffffff24}
 #waitlist .jump{position:relative;isolation:isolate;overflow:hidden;min-height:100%;display:flex;align-items:end}
 #waitlist .jump>img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:49% 47%;z-index:-1}
-#waitlist .jump figcaption{display:flex;align-items:end;justify-content:space-between;width:100%;padding:18% 6% 6%;background:linear-gradient(transparent,#1311d1d1)}
+#waitlist .jump figcaption{display:flex;align-items:end;justify-content:space-between;width:100%;padding:18% 6% 6%;background:linear-gradient(transparent,rgb(var(--blue-rgb) / 82%))}
 #waitlist .jump figcaption>img{width:26%;height:auto;filter:brightness(0) invert(1)}
 #waitlist .jump figcaption span{text-align:right;font:650 14px/1.22 var(--text-face);letter-spacing:-.01em}
 #waitlist .jump sup{font-size:.65em}
@@ -33,7 +33,7 @@
 .tour-ui #waitlist form button{border-radius:29px;min-height:44px;display:flex;background:var(--blue);color:white;gap:.65em;padding:0 1em;font:670 16px/1.15 var(--text-face)}
 #waitlist form button .arr{width:1.3em}
 .tour-ui #waitlist form button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.18em}
-.tour-ui #waitlist form button:focus-visible{outline:2px solid #1311d1;outline-offset:2px}
+.tour-ui #waitlist form button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 #waitlist .invite .invite-note,#waitlist .invite [role=status]{font-size:13px;line-height:1.28;color:#dae1ff}
 #waitlist .invite-note{margin-top:13px}
 #waitlist .invite-note a{color:white;text-decoration:underline}

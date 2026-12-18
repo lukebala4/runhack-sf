@@ -115,7 +115,7 @@
   #directory .menu-next{
     grid-area:1/1;margin:0 calc(5px - var(--pad));
     padding:clamp(42px,9svh,86px) calc(var(--pad) - 5px) 22px;
-    background:linear-gradient(90deg,#1311d190,transparent 90%),linear-gradient(0deg,var(--blue),#1311d180 52%,transparent 97%);
+    background:linear-gradient(90deg,rgb(var(--blue-rgb) / 56.5%),transparent 90%),linear-gradient(0deg,var(--blue),rgb(var(--blue-rgb) / 50.2%) 52%,transparent 97%);
   }
   #directory .menu-next h2{font-size:clamp(40px,12.8vw,64px);margin:.21em 0 .42em}
   .menu-actions{gap:15px;font-size:clamp(14px,4vw,17px)}

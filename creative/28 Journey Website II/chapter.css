@@ -1,6 +1,5 @@
 /* Short routes into the two longer race stories. */
-.recap-line{display:flex;justify-content:flex-end}
-.barcelona-caption a{align-self:flex-end}
+.recap-line{display:flex}
 .recap-line,.barcelona-caption a{margin-top:clamp(10px,1.25vw,20px)}
 .barcelona .barcelona-caption .sub {font-size:var(--story-copy);line-height:1.32}
 .recap-line a,.barcelona-caption a {
@@ -28,7 +27,7 @@
 .entry-photo[data-entry=company] img {object-position:64% 68%}
 .entry-photo::after {
   content:"";z-index:-1;
-  background:linear-gradient(0deg,var(--blue),#1311d1cb 22%,#1311d122 48%,transparent 70%);
+  background:linear-gradient(0deg,var(--blue),rgb(var(--blue-rgb) / 79.6%) 22%,rgb(var(--blue-rgb) / 13.3%) 48%,transparent 70%);
 }
 .entry-label {display:grid;gap:.45em;font-size:clamp(.9rem,1.45vw,1.4rem)}
 .entry-label strong {font:800 clamp(2rem,4.6vw,5rem)/1 var(--display-face);letter-spacing:-.018em}

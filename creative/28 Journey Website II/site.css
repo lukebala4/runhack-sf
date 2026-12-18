@@ -6,7 +6,7 @@
 @font-face{font-family:Martel;src:url('../../assets/fonts/martel-latin-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Martel;src:url('../../assets/fonts/martel-latin-700.woff2') format('woff2');font-weight:700;font-display:swap}
 
-:root{--ink:#15171C;--blue:#1311D1;--blue-deep:#08182F;--white:#fff;--panel:#F4F3EF;--track:#DBA2A8;--hl:rgba(245,216,36,.55);--r:0px}   /* --r: photographs and the film are square, like the track */
+:root{--ink:#15171C;--blue-deep:#08182F;--white:#fff;--panel:#F4F3EF;--track:#DBA2A8;--hl:rgba(245,216,36,.55);--r:0px}   /* --r: photographs and the film are square, like the track */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--panel);color:var(--ink);font:500 1.125rem/1.3 var(--text-face);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -116,7 +116,6 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
 /* --svh is a hundredth of the screen's height with the browser's bars showing; an iPhone too old to know that unit
    (before iOS 15.4) gets the plain height, so no section built on it loses its height there */
 @supports (height:100svh){:root{--svh:1svh}}
-html{background:var(--blue)}
 main [id]{scroll-margin-top:var(--bar)}
 /* links within the page glide, but the arrival itself does not (site.js adds .arrived once the visitor is where the
    address said; without script there is nothing to collide with, so it glides from the start) */
@@ -564,7 +563,7 @@ html:not(.js) .film-pause{display:none}
   position:absolute;
   inset:0;
   pointer-events:none;
-  background:linear-gradient(90deg,transparent 52%,rgb(19 17 209 / 45%) 72%,rgb(19 17 209 / 90%) 86%,var(--blue) 100%);
+  background:linear-gradient(90deg,transparent 52%,rgb(var(--blue-rgb) / 45%) 72%,rgb(var(--blue-rgb) / 90%) 86%,var(--blue) 100%);
 }
 .closing-body {
   position:relative;
@@ -675,7 +674,7 @@ html:not(.js) .film-pause{display:none}
     object-position:34% 28%;
   }
   .closing-photo::after {
-    background:linear-gradient(180deg,transparent 56%,rgb(19 17 209 / 55%) 80%,var(--blue) 100%);
+    background:linear-gradient(180deg,transparent 56%,rgb(var(--blue-rgb) / 55%) 80%,var(--blue) 100%);
   }
   .closing-body {
     justify-self:stretch;
