@@ -46,7 +46,7 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
 }
 .finish .finish-bar a{margin-left:0}
 .finish .finish-identity .site-privacy{
-  display:inline-flex;align-items:center;min-height:44px;color:#c8d3ed;
+  min-width:44px;display:inline-flex;align-items:center;min-height:44px;color:#c8d3ed;
   font-size:clamp(14px,1.1vw,19px);font-weight:500;text-underline-offset:.21em;
 }
 .finish .site-privacy:is(:hover,:focus-visible){color:white;text-decoration:underline}
@@ -62,7 +62,7 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
 .finish .finish-bar h3{font:800 clamp(24px,2.2vw,42px)/1.1 var(--display-face);letter-spacing:-.015em;margin:0 0 .3em}
 .finish .finish-bar nav{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .finish .finish-bar nav a{
-  display:inline-flex;align-items:center;gap:.36em;min-height:44px;max-width:100%;color:#e7edff;
+  min-width:44px;display:inline-flex;align-items:center;gap:.36em;min-height:44px;max-width:100%;color:#e7edff;
   letter-spacing:-.015em;text-underline-offset:.22em;
 }
 .finish .finish-bar nav a:is(:hover,:focus-visible){text-decoration:underline}
@@ -89,7 +89,7 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
  .finish .world{padding:clamp(80px,14svh,130px) var(--edge) 34px}
  .finish::before{
    inset:0 0 auto;height:max(270px,65svh - 110px);
-   background:linear-gradient(0deg,var(--blue),#1311d18a 52%,#1311d133),
+   background:linear-gradient(0deg,var(--blue),#1311d19e 54%,#1311d1e6),
      var(--finish-photo,url(../../assets/journey/golden-gate-fog-960.webp)) 15% 56% / cover no-repeat;
     mask-image:linear-gradient(0deg,transparent 1%,#000 48%);
  }
@@ -206,7 +206,7 @@ html.js .finish:not(.photo-ready){--finish-photo:none}
  .tour-ui #email-options[open]{grid-template-columns:1fr;width:min(460px,94vw)}
  #email-options .contact-shot{display:none}
  .contact-body{padding-block:20px 10px}
- #email-options h2{font-size:34px}
+ #email-options h2{padding-right:46px;font-size:clamp(29px,8vw,34px)}
  #email-prompt{margin:.55em 0 1em}
  .email-options a{min-height:49px}
  .email-address{padding-top:4px}

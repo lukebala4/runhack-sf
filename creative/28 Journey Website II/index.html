@@ -31,20 +31,23 @@
   <div class="actions">
     <button type="button" data-open="waitlist" aria-haspopup="dialog" aria-controls="waitlist"><span>Join the <span class="city-full">San Francisco</span><span class="city-short">SF</span> waitlist</span> <svg class="arr" viewBox="0 0 48 28" aria-hidden="true"><g class="pointer-arrow" fill="none" stroke="currentColor" stroke-width="3.4"><path class="shaft" d="M1 14H45"/><path class="tip" d="M33 2l12 12-12 12"/></g></svg></button>
     <a class="partnership" href="#sponsor">Sponsor</a>
-    <button type="button" data-open="directory" aria-controls="directory" aria-haspopup="dialog">Menu <i class="burger"></i></button>
+    <button type="button" data-open="directory" aria-controls="directory" aria-haspopup="dialog"><span>Menu</span> <i class="burger" aria-hidden="true"></i></button>
   </div>
 </header>
 <section class="hero-film" id="film" data-nav="" aria-label="London event film">
-  <video controls muted loop playsinline preload="metadata" poster="../../assets/film/runs-1600.jpg" aria-label="Running Hackathon London, August 2026" src="../../assets/journey/london-overview.mp4">
+  <video controls muted loop playsinline preload="none" poster="../../assets/film/runs-1600.jpg" aria-label="Running Hackathon London, August 2026">
+    <source media="(max-width: 740px), (max-height: 540px) and (pointer: coarse)" src="../../assets/journey/london-overview-mobile.mp4" type="video/mp4">
+    <source src="../../assets/journey/london-overview.mp4" type="video/mp4">
     <a href="../../assets/journey/london-overview.mp4">Watch the London film</a>
   </video>
+  <a class="film-next" href="#cities">Explore the races <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
 </section>
 <section class="opening" id="cities" data-nav="">
       <div class="sky" aria-hidden="true">
         <picture><source media="(orientation:portrait)" srcset="../../assets/journey/evening-lap-tall-750.webp"><img class="home-photo" src="../../assets/journey/evening-lap-1920.webp" loading="lazy" alt=""></picture>
-        <img class="peek" data-for="london" loading="lazy" src="../../assets/journey/mic-on-the-run-1920.webp" alt="">
-        <img class="peek" data-for="barcelona" loading="lazy" src="../../assets/catalogue/barcelona/runner-1200.webp" alt="">
-        <img class="peek" data-for="san-francisco" loading="lazy" src="../../assets/journey/golden-gate-fog-1920.webp" alt="">
+        <img class="peek" data-for="london" loading="lazy" data-src="../../assets/journey/mic-on-the-run-1920.webp" alt="">
+        <img class="peek" data-for="barcelona" loading="lazy" data-src="../../assets/catalogue/barcelona/runner-1200.webp" alt="">
+        <img class="peek" data-for="san-francisco" loading="lazy" data-src="../../assets/journey/golden-gate-fog-1920.webp" alt="">
       </div>
       <div class="title-group"><h1 class="home-mark"><img src="../../assets/catalogue/running-hackathon-wordmark-float-t.svg" alt="Running Hackathon" width="125" height="46"></h1>
       <nav class="names" aria-label="Choose an edition">
@@ -57,7 +60,7 @@
     </section>
     <dialog id="directory" aria-label="Menu">
   <div class="menu-top"><a class="brand" href="#film" aria-label="Running Hackathon home"><img width="125" height="46" alt="Running Hackathon" src="../../assets/catalogue/running-hackathon-wordmark-float-t.svg"></a>
-  <button type="button" data-close autofocus>Close <i class="cross"></i></button></div>
+  <button type="button" data-close autofocus><span>Close</span> <i class="cross" aria-hidden="true"></i></button></div>
   <div class="menu-main">
   <section class="menu-next" aria-labelledby="menu-race">
     <p>Up next <time datetime="2027-04">April 2027</time></p>
@@ -106,7 +109,7 @@
     <p class="invite-summary" id="invite-summary">We’ll email you when entries open. You can apply solo or as a team of three.</p>
     <form method="dialog">
       <label class="sr" for="address">Email address</label>
-      <div class="enter-email"><input id="address" name="email" type="email" required placeholder="Your email address" autocomplete="email" inputmode="email" aria-describedby="invite-notice invite-status"><button type="submit">Notify me <svg class="arr" viewBox="0 0 48 28" aria-hidden="true"><g class="pointer-arrow" fill="none" stroke="currentColor" stroke-width="3.4"><path class="shaft" d="M1 14H45"/><path class="tip" d="M33 2l12 12-12 12"/></g></svg></button></div>
+      <div class="enter-email"><input id="address" name="email" type="email" required placeholder="Your email address" autocomplete="email" inputmode="email" enterkeyhint="send" autocapitalize="none" spellcheck="false" aria-describedby="invite-notice invite-status"><button type="submit">Notify me <svg class="arr" viewBox="0 0 48 28" aria-hidden="true"><g class="pointer-arrow" fill="none" stroke="currentColor" stroke-width="3.4"><path class="shaft" d="M1 14H45"/><path class="tip" d="M33 2l12 12-12 12"/></g></svg></button></div>
       <label class="sr" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
       <p class="invite-note" id="invite-notice"><span>By joining, you agree to email updates about entries. You can unsubscribe anytime.</span> <a href="privacy.html" target="_blank" rel="noopener">Privacy<span class="sr"> (opens in a new tab)</span></a></p>
     </form>

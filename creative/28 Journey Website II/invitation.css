@@ -3,6 +3,10 @@
   width:min(1030px,94vw);padding:0;max-height:94dvh;border-radius:18px;color:#fff;overflow:auto;
   background:var(--blue);box-shadow:var(--panel-shadow);
 }
+/* Explicit centring keeps WebKit from stretching short dialogs to the viewport. */
+.tour-ui :is(#waitlist,#email-options):not([data-keyboard])[open]{
+ position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;height:auto;
+}
 .tour-ui #waitlist::backdrop{background:#01031bd1;backdrop-filter:blur(12px)}
 .tour-ui #waitlist[open]{display:grid;grid-template-columns:49% 51%}
 .tour-ui #waitlist>[data-close]{
@@ -23,8 +27,8 @@
 #waitlist .invite-summary{text-wrap:balance;max-width:30ch;font-weight:510;line-height:1.25}
 .tour-ui #waitlist form{margin:1.38em 0 0}
 .tour-ui #waitlist .enter-email{padding:5px 5px 5px 18px;background:#fff;color:#15171c;display:flex;align-items:center;gap:4px;border:0;border-radius:42px}
-#waitlist .enter-email:focus-within{outline:2px solid white;outline-offset:4px}
-.tour-ui #waitlist #address{flex:1;min-width:0;font:540 clamp(16px,1.27vw,18px)/1.25 var(--text-face);padding:0;outline:0}
+@media(min-width:481px){#waitlist .enter-email:focus-within{outline:2px solid white;outline-offset:4px}}
+.tour-ui #waitlist #address{flex:1;min-width:0;min-height:44px;font:540 clamp(16px,1.27vw,18px)/1.25 var(--text-face);padding:0;outline:0}
 .tour-ui #waitlist #address::placeholder{color:#565965;opacity:1}
 .tour-ui #waitlist form button{border-radius:29px;min-height:44px;display:flex;background:var(--blue);color:white;gap:.65em;padding:0 1em;font:670 16px/1.15 var(--text-face)}
 #waitlist form button .arr{width:1.3em}
@@ -53,6 +57,7 @@
 @media(max-width:740px){
  .tour-ui #waitlist{width:min(94vw,500px);max-height:94dvh}
  .tour-ui #waitlist[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:min(29dvh,58vw) auto}
+ #waitlist .jump{min-height:0}
  #waitlist .jump>img{object-position:50% 39%}
  #waitlist .jump figcaption{padding:12% 5% 4%}
  #waitlist .jump figcaption span{font-size:12px}
@@ -71,12 +76,36 @@
  .tour-ui #waitlist form button{padding:0 .9em;font-size:15px}
  .tour-ui #waitlist>[data-close]{top:8px;right:8px}
 }
-@media(max-width:369px){
- .tour-ui #waitlist form button .arr{display:none}
- .tour-ui #waitlist .follow a{gap:.12em}
+@media(max-width:480px){
+ .tour-ui #waitlist .enter-email{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;background:none;padding:0;border-radius:0}
+ .tour-ui #waitlist #address,.tour-ui #waitlist form button{min-height:48px;width:100%;padding:0 16px;border-radius:10px;font-size:16px}
+ .tour-ui #waitlist #address{background:white}
+ .tour-ui #waitlist #address:focus{outline:2px solid white;outline-offset:3px}
+ .tour-ui #waitlist form button{justify-content:center;background:var(--paper);color:var(--blue);font-weight:740}
+ .tour-ui #waitlist form button:focus-visible{outline-color:white}
+ .tour-ui #waitlist .follow a{gap:.18em}
+ .tour-ui #waitlist[open]{grid-template-rows:min(23dvh,52vw) auto}
+ #waitlist .invite .invite-note,#waitlist .invite [role=status]{font-size:13px}
 }
-@media(max-width:740px) and (max-height:620px){
- .tour-ui #waitlist[open]{grid-template-rows:min(24dvh,51vw) auto}
- #waitlist .invite{padding-top:16px}
+@media(max-width:740px) and (max-height:680px){
+ .tour-ui #waitlist[open]{grid-template-rows:min(19dvh,44vw) auto}
+ #waitlist .invite{padding-block:15px 8px}
  #waitlist .follow{margin-top:14px;padding-top:10px}
 }
+@media(max-height:535px){
+ .tour-ui #waitlist[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;width:min(500px,94vw)}
+ #waitlist .jump,.tour-ui #waitlist h2 br{display:none}
+ #waitlist .invite{padding:20px 5.5% 10px;font-size:16px}
+ #waitlist .invite-date{font-size:13px}
+ .tour-ui #waitlist h2{font-size:clamp(34px,11.5vw,48px);line-height:1;margin:20px 0 8px}
+ .tour-ui #waitlist form{margin:12px 0 0}
+ .tour-ui #waitlist>[data-close]{top:8px;right:8px}
+}
+/* Mobile keyboards can cover a centred dialog without resizing the layout viewport. */
+.tour-ui #waitlist[data-keyboard]{
+ inset:var(--visible-top) 0 auto;margin:0 auto;max-height:var(--visible-height);
+ grid-template-columns:minmax(0,1fr);grid-template-rows:auto;width:min(500px,94vw);
+}
+#waitlist[data-keyboard] .jump,.tour-ui #waitlist[data-keyboard] h2 br{display:none}
+#waitlist[data-keyboard] .invite{padding-top:20px}
+.tour-ui #waitlist[data-keyboard] h2{font-size:clamp(34px,11.5vw,48px);line-height:1;margin:20px 0 8px}
