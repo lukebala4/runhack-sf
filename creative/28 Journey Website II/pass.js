@@ -346,7 +346,8 @@ function drawRibbon() {
     const len=Math.hypot(dx,dy);
     if(len<.1)continue;
     const nx=dx/len, ny=dy/len;
-    const strips=Math.max(1,Math.ceil(len/4));
+    // Keep flat sections cheap. Only the edge of a twist needs fine strips.
+    const strips=Math.max(1,Math.ceil(len/(Math.abs(sim.twist)<.18?10:1.25)));
     const size=len/strips;
     for(let j=0;j<strips;j++) {
       const t=(i-(j+.5)/strips)/JOINTS;
@@ -399,7 +400,7 @@ function tick(now) {
     placeHanging(sim,layout,false);
   }
   render();
-  if(sim.grab || sim.calm<.24)frame=requestAnimationFrame(tick);
+  if(sim.calm<.24)frame=requestAnimationFrame(tick);
   else stage.classList.remove('moving');
 }
 function wake() {

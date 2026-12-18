@@ -32,8 +32,20 @@ const count=(i,total)=>String(i+1).padStart(2,'0')+' / '+String(total).padStart(
 function showPhoto(i){
   index=(i+images.length)%images.length;
   const src=images[index];
-  const img=one('img',picture);
-  img.src=src.currentSrc || src.src; img.alt=src.alt;
+  // The selected tile is already decoded. Show it at once while the full
+  // image loads, even when swiping quickly on a slow connection.
+  const img=new Image();
+  img.alt=src.alt;
+  if(src.thumb){
+    img.style.background='center / contain no-repeat url("'+src.thumb+'")';
+    img.onload=()=>{img.style.background=''};
+    img.onerror=()=>{
+      img.onerror=null;
+      img.src=src.thumb;
+    };
+  }
+  img.src=src.currentSrc || src.src;
+  one('img',picture).replaceWith(img);
   one('.rail span',picture).textContent=count(index,images.length);
 }
 one('.next',picture).onclick=()=>showPhoto(index+1);
@@ -401,7 +413,8 @@ function initialiseDome(reel,photos){
   function move(e){
     if(!drag || e.pointerId!==drag.id)return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-    if(!drag.moved){
+    const first=!drag.moved;
+    if(first){
       if(Math.hypot(dx,dy)<=5)return;
       drag.moved=true;
       tap=null;
@@ -417,6 +430,9 @@ function initialiseDome(reel,photos){
     const deg=61.5/radius;
     drag.tilt=clamp(drag.fromX-(drag.touch?0:dy)*deg,16);
     drag.rotation=drag.fromY+dx*deg;
+    // Respond immediately at the drag threshold, then combine extra samples
+    // from high-frequency mice and touch screens into one paint per frame.
+    if(first){paint(drag.tilt,drag.rotation);return}
     if(!raf)raf=requestAnimationFrame(()=>{
       raf=0;
       paint(drag.tilt,drag.rotation);

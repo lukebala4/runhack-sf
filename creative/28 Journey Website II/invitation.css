@@ -27,7 +27,7 @@
   transform:skewY(-22deg);
 }
 .pass-stage,.lanyard-canvas{position:absolute;inset:0;width:100%;height:100%}
-.lanyard-canvas{pointer-events:none;filter:drop-shadow(7px 9px 6px #02072f38)}
+.lanyard-canvas{pointer-events:none}
 .pass-stage .strap-texture{display:none}
 .pass-card{
   position:absolute;left:50%;top:50%;translate:-50% -50%;
