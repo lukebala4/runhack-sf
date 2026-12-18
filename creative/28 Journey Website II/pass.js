@@ -9,7 +9,7 @@ const stage = dialog?.querySelector('.pass-stage');
 if (!stage) return;
 const card = stage.querySelector('.pass-card');
 const canvas = stage.querySelector('canvas');
-const ribbon = canvas.getContext('2d');
+let ribbon;
 const texture = stage.querySelector('.strap-texture');
 const hint = dialog.querySelector('.pass-hint');
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
@@ -412,6 +412,9 @@ function wake() {
 }
 
 function sync() {
+  // Other dialogs (including every photo) share this event. Avoid forcing
+  // a layout of the page or starting the canvas for an inactive pass.
+  if(!dialog.open && !active)return;
   const w=stage.clientWidth, h=stage.clientHeight;
   if(!dialog.open || !w || !h || document.hidden) {
     if(frame)cancelAnimationFrame(frame);
@@ -504,8 +507,9 @@ texture.addEventListener('load',()=>{if(active)drawRibbon()});
 // without a framework import, shader compilation or a second rendering phase.
 let primed=false;
 function prime() {
-  if(primed)return;
+  if(primed || matchMedia('(max-height:535px)').matches)return;
   primed=true;
+  ribbon=canvas.getContext('2d');
   for(const img of stage.querySelectorAll('img'))img.loading='eager';
 }
 for(const button of document.querySelectorAll('[data-open="waitlist"]')){
@@ -515,8 +519,9 @@ function update(){
   if(dialog.open)prime();
   sync();
 }
+dialog.addEventListener('beforetoggle',e=>{if(e.newState==='open')prime()});
 document.addEventListener('dialog-change',update);
-document.addEventListener('visibilitychange',sync);
-new ResizeObserver(sync).observe(stage);
+document.addEventListener('visibilitychange',update);
+new ResizeObserver(update).observe(stage);
 update();
 })();
