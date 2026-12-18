@@ -367,7 +367,7 @@ function drawRibbon() {
     }
     along+=len;
   }
-  ctx.setTransform(scale,0,0,scale,endX,endY);
+  ctx.setTransform(scale,0,0,scale,endX*scale,endY*scale);
   ctx.rotate(tilt-Math.PI/2);
   const w=Math.max(3,widthAtCard*1.12*Math.abs(Math.cos(sim.twist)));
   const h=.144*unit;
@@ -376,7 +376,8 @@ function drawRibbon() {
   metal.addColorStop(.18,'#81818d');metal.addColorStop(.86,'#737483');metal.addColorStop(1,'#414351');
   ctx.fillStyle=metal;
   ctx.beginPath();
-  ctx.roundRect(-w/2,-jaw,w,h,Math.min(w*.14,h*.21));
+  if(ctx.roundRect)ctx.roundRect(-w/2,-jaw,w,h,Math.min(w*.14,h*.21));
+  else ctx.rect(-w/2,-jaw,w,h);
   ctx.fill();
 }
 
