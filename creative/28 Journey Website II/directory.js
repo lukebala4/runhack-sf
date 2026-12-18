@@ -21,7 +21,7 @@ function menuArt(link){
 }
 // On compact screens the bridge sits behind the SF title and stays there.
 const sidePreview=matchMedia('(min-width:661px) and (min-height:531px)');
-for(const link of all('.menu-past a')){
+for(const link of all('.menu-groups a[data-menu-src]')){
   link.addEventListener('pointerenter',e=>{
     if(sidePreview.matches && e.pointerType!=='touch')menuArt(link);
   });

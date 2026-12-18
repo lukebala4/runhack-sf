@@ -1,4 +1,4 @@
-/* Tour cover. Leave the globe, city names and live photographs as the main graphic. */
+/* Tour cover */
 .tour-ui .opening .intro{justify-content:flex-end}
 @media(min-width:741px) and (orientation:landscape){
  .tour-ui .opening .intro{padding-top:clamp(24px,4svh,44px)}
@@ -10,7 +10,7 @@
 @media(max-height:560px) and (orientation:landscape){
  .tour-ui .opening .home-mark{width:26svh;margin-bottom:2.2svh}
  .tour-ui .opening .names{font-size:min(8.4vw,12.5svh);padding-bottom:19px}
- .tour-ui .opening .names a:last-child .stamp{display:flex;position:absolute;top:100%;margin-top:4px;font-size:13px;transform:none}
+ .tour-ui .opening .names a:last-child .stamp{display:block;position:absolute;top:100%;margin-top:4px;font-size:13px;transform:none}
  .tour-ui .opening .names a:last-child .stamp::after{display:none}
  .tour-ui .opening .intro{padding-top:0}
 }
@@ -27,7 +27,8 @@
 .race-answers details[open] summary::after{content:"−"}
 .race-answers details[open] summary,.race-answers summary:hover,.race-faq a,.race-answers button{color:var(--blue)}
 .race-answers button{font:inherit;border:0;padding:0;background:none;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
-.race-answers p{padding-bottom:1.2em}
+.race-answers p+p{margin-top:.75em}
+.race-answers p:last-child{padding-bottom:1.2em}
 .finish .partner-idea{margin:1em 0 0;color:#edf1ff;max-width:45ch;line-height:1.36;font-size:clamp(16px,1.3vw,24px);text-wrap:pretty;pointer-events:auto}
 @media(max-width:900px){
  .race-faq{grid-template-columns:1fr;gap:20px}

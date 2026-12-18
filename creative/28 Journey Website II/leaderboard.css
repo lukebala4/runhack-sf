@@ -1,7 +1,7 @@
 .standings {
   font-family: var(--text-face);
   font-weight: 500;
-  padding-block: 4.1cqi 5.45cqi;
+  padding-block: 4.1cqi 2cqi;
 }
 .standings-label {
   display: flex;
@@ -19,11 +19,13 @@
   margin-top: 3cqi;
   line-height: 1.2;
 }
-.standings .position{width:9%}
-.standings .team{width:24%}
-.standings .project{width:28%}
-.standings .distance-run{width:20%}
-.standings .state{width:19%}
+.standings .position{width:8%}
+.standings .team{width:20%}
+.standings .project{width:22%}
+.standings .distance-run{width:15%}
+.standings .tokens{width:20%}
+.standings .state{width:15%}
+.standings td:is(.distance-run,.tokens){font-variant-numeric:tabular-nums}
 .standings :is(td,th){padding:0;text-align:left;vertical-align:middle}
 .standings thead tr,.standings tbody tr:not(:last-child){border-bottom:1px solid var(--line)}
 .standings thead th,.standings tbody th span{
@@ -36,13 +38,14 @@
 .standings tbody tr:first-child td:first-child{color:var(--accent);font-weight:700}
 .standings tbody td:last-child{font-size:clamp(14px,2.59cqi,28px);font-weight:500}
 @container (max-width:540px){
- .standings{padding-block:27px 32px}
+ .standings{padding-block:27px 14px}
  .standings .project{display:none}
- .standings .position{width:14%}
- .standings .team{width:37%}
- .standings .distance-run{width:24%}
- .standings .state{width:25%}
- .standings tbody :is(td,th){font-size:clamp(14px,4.45cqi,18px);height:55px}
- .standings tbody td:last-child{font-size:clamp(13px,4cqi,16px)}
- .standings thead th,.standings tbody th span{font-size:clamp(12px,3.65cqi,14px)}
+ .standings .position{width:11%}
+ .standings .team{width:28%}
+ .standings .distance-run{width:20%}
+ .standings .tokens{width:21%}
+ .standings .state{width:20%}
+ .standings tbody :is(td,th){font-size:clamp(12.5px,4.45cqi,18px);height:55px}
+ .standings tbody td:last-child{font-size:clamp(12px,4cqi,16px)}
+ .standings thead th,.standings tbody th span{font-size:clamp(11px,3.65cqi,14px)}
 }

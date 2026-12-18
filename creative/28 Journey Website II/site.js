@@ -3,9 +3,8 @@ const one = (sel,root=document) => root.querySelector(sel);
 const all = (sel,root=document) => Array.from(root.querySelectorAll(sel));
 const byId = id => document.getElementById(id);
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-const portrait = matchMedia('(orientation:portrait)');
-const cover = one('.opening'), menu=byId('directory'), picture=byId('picture');
-const where = one('.where'), mast=one('.mast');
+const hero = byId('film'), cover = one('.opening'), menu=byId('directory'), picture=byId('picture');
+const where = one('.where');
 
 function preview(link){
   const city=link?.hash.slice(1);
@@ -15,25 +14,17 @@ function preview(link){
   all('.peek').forEach(img=>img.classList.toggle('on',img.dataset.for===city));
   all('.names a').forEach(a=>a.classList.toggle('selected',a===link));
 }
-function listenForChoice(nav,show){
-  nav.addEventListener('pointermove',e=>{
-    if(e.pointerType==='mouse' && !portrait.matches && innerWidth>740 && innerHeight>560) show(e.target.closest('a'));
+// A mouse can hover even when the page is in a narrow side panel.
+for (const link of all('.names a')) {
+  link.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch') preview(link);
   });
-  nav.addEventListener('pointerleave',()=>show());
-  nav.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible') && !portrait.matches) show(e.target.closest('a'))});
-  nav.addEventListener('focusout',()=>show());
+  link.addEventListener('pointerleave', () => preview());
+  link.addEventListener('focus', () => {
+    if (link.matches(':focus-visible')) preview(link);
+  });
+  link.addEventListener('blur', () => preview());
 }
-listenForChoice(one('.names'),preview);
-
-// Load each city photo on hover or keyboard focus.
-function preparePreview(event){
-  const link=event.target.closest('a');
-  if(!link || portrait.matches || (event.type==='pointerover' && event.pointerType!=='mouse'))return;
-  const image=one('.peek[data-for="'+link.hash.slice(1)+'"]');
-  if(image && !image.hasAttribute('src'))image.src=image.dataset.src;
-}
-one('.names').addEventListener('pointerover',preparePreview);
-one('.names').addEventListener('focusin',preparePreview);
 
 function whenNear(element,load){
   if(!('IntersectionObserver' in window)){load();return}
@@ -89,7 +80,7 @@ awards.forEach((button,i)=>button.addEventListener('click',()=>{
 const oldLocations=new Map([
   ['#rule','mechanics.html#relay'],['#rule-heading','mechanics.html#relay'],
   ['#timeline','#san-francisco'],['#timeline-heading','#san-francisco'],
-  ['#questions','#race-day'],['#numbers','#impact'],['#distance','#impact'],
+  ['#questions','#race-day'],['#numbers','#impact'],
   ['#sauna','blog.html#london'],['#leaderboard','mechanics.html#leaderboard'],
   ['#judging','mechanics.html#judging'],['#relay','mechanics.html#relay']
 ]);
@@ -100,23 +91,12 @@ function followOldLocation(){
 followOldLocation();
 window.addEventListener('hashchange',followOldLocation);
 
-const sections={london:'London',barcelona:'Barcelona','san-francisco':'San Francisco'};
+const sections={london:'London',impact:'Impact',barcelona:'Barcelona','san-francisco':'San Francisco'};
 function displaySection(id){
   where.hidden=!id;
   where.textContent=sections[id] || '';
-  mast.classList.toggle('solid',Boolean(id));
 }
 displaySection('');
-
-// The same city can be chosen by name or by its pin on the map.
-const mapNav=one('.opening .earth');
-const cityLinks=all('.names a');
-function highlightCity(pin){
-  const city=pin && !mapNav.classList.contains('dragging') ? pin.hash : '';
-  cityLinks.forEach(link=>link.classList.toggle('from-map',link.hash===city));
-}
-listenForChoice(mapNav,highlightCity);
-mapNav.addEventListener('pointerdown',()=>highlightCity());
 
 function closeNavigation(){
   if(menu.open)menu.close();
@@ -125,7 +105,7 @@ function closeNavigation(){
 all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   if(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || a.dataset.open)return;
   closeNavigation();
-  if(!a.closest('.names,.earth,.menu-main,.finish,.partnership,.intro,.brand,.photo-link,.closing-actions,.race-answers'))return;
+  if(!a.closest('.names,.menu-main,.finish,.partnership,.intro,.brand,.photo-link,.closing-actions,.race-answers'))return;
   const dest=byId(a.hash.slice(1));
   if(!dest)return;
   e.preventDefault();
@@ -136,10 +116,9 @@ all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
     dest.tabIndex=-1;
     dest.focus({preventScroll:true});
   }
-  const jump=a.closest('.names,.earth,.menu-main,.finish-bar') || dest===cover || dest.id==='sponsor';
+  const jump=a.closest('.names,.menu-main,.finish-bar') || dest===hero || dest.id==='sponsor';
   dest.scrollIntoView({behavior:reduced.matches||jump?'instant':'auto'});
 }));
-matchMedia('(orientation:portrait)').addEventListener('change',()=>preview());
 window.addEventListener('popstate',()=>{trackingScroll=false;closeDialogs();preview()});
 
 // Keep explicit links and browser history intact. Update a copied link only after
@@ -147,7 +126,7 @@ window.addEventListener('popstate',()=>{trackingScroll=false;closeDialogs();prev
 let trackingScroll=false, scrollIdle, navFrame, activeSection;
 let activeMenuId;
 const menuLinks=all('.menu-main a');
-const anchors=all('section[data-nav],.photo-reel,#film,#race-day,#faq');
+const anchors=all('section[data-nav],.photo-reel,#race-day,#faq');
 function noteScroll(event){
   if(event.type==='keydown' && !['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))return;
   if(!one('dialog[open]'))trackingScroll=true;
@@ -160,12 +139,12 @@ function currentAnchor(items){
     const rect=items[i].getBoundingClientRect();
     if(rect.top<=line && rect.bottom>line)return items[i];
   }
-  return cover;
+  return hero;
 }
 function markChapter(){
   navFrame=0;
   const anchor=currentAnchor(anchors);
-  const section=anchor.closest('section[data-nav]') || cover;
+  const section=anchor.closest('section[data-nav]') || hero;
   if(activeSection!==section){
     activeSection=section;
     displaySection(section.dataset.nav);
@@ -186,7 +165,7 @@ function recordPosition(){
     const r=target.getBoundingClientRect();
     if(r.top<innerHeight*.3 && r.bottom>70)return;
   }
-  const hash=anchor===cover?'':'#'+anchor.id;
+  const hash=anchor===hero?'':'#'+anchor.id;
   if(location.hash!==hash)history.replaceState(history.state,'',location.pathname+location.search+hash);
 }
 window.addEventListener('scroll',()=>{

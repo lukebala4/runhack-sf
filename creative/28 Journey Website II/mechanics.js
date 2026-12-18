@@ -1,6 +1,7 @@
 // Visitor-controlled snapshots. The first one also works without JavaScript.
 const controls = document.querySelector('.snapshots');
-const rows = Array.from(document.querySelectorAll('#example tbody tr'));
+const board = document.querySelector('#example tbody');
+const teams = new Map(Array.from(board.rows, row => [row.dataset.team, row]));
 const clock = document.getElementById('clock');
 const explanation = document.getElementById('explain');
 const announcement = document.getElementById('announcement');
@@ -13,24 +14,37 @@ function openScoringExample(){
 }
 openScoringExample();
 window.addEventListener('hashchange', openScoringExample);
+// Keep each team's name, category and project together when their rank changes.
 const phases = {
   run: {
     time: clock.textContent,
     text: explanation.textContent,
-    distances: rows.map(row => row.cells[3].textContent),
-    statuses: rows.map(row => row.cells[4].textContent),
+    results: Array.from(teams, ([team, row]) => ({
+      team,
+      km: parseFloat(row.querySelector('.distance-run').textContent),
+      tokens: row.querySelector('.tokens').textContent,
+      status: row.querySelector('.state').textContent,
+    })),
   },
   swap: {
-    time: '1 hr 3 min in',
-    text: 'Last Lap pauses their build to change runners. Outpost closes the gap to one lap.',
-    distances: ['10.4 km', '10.0 km', '9.2 km', '8.8 km'],
-    statuses: ['Handover', 'Running', 'Running', 'Running'],
+    time: '2 hr 45 min in',
+    text: 'False Start climbs from fourth to first. Their build pauses while they change runners.',
+    results: [
+      { team: 'last-lap', km: 26.0, tokens: '318,600', status: 'Running' },
+      { team: 'outpost', km: 25.6, tokens: '272,400', status: 'Running' },
+      { team: 'switchyard', km: 24.4, tokens: '391,800', status: 'Running' },
+      { team: 'false-start', km: 26.4, tokens: '237,200', status: 'Handover' },
+    ],
   },
   finish: {
     time: '5½ hours',
-    text: 'Time’s up. Last Lap ran furthest. All four projects are frozen and ready for judging.',
-    distances: ['52.8 km', '49.6 km', '46.4 km', '43.2 km'],
-    statuses: rows.map(() => 'Finished'),
+    text: 'Outpost finishes one lap ahead of False Start. All four builds are frozen and ready for judging.',
+    results: [
+      { team: 'last-lap', km: 47.6, tokens: '678,300', status: 'Finished' },
+      { team: 'outpost', km: 49.6, tokens: '539,700', status: 'Finished' },
+      { team: 'switchyard', km: 46.4, tokens: '784,200', status: 'Finished' },
+      { team: 'false-start', km: 49.2, tokens: '468,500', status: 'Finished' },
+    ],
   },
 };
 controls.hidden = false;
@@ -42,12 +56,16 @@ for (const button of controls.querySelectorAll('button')) {
       option.setAttribute('aria-pressed',String(button === option));
     }
     clock.textContent = phase.time;
-    rows.forEach((row, index) => {
-      row.cells[3].textContent = phase.distances[index];
-      row.cells[4].textContent = phase.statuses[index];
-      row.cells[4].classList.toggle('running', phase.statuses[index] === 'Running');
+    const standings = [...phase.results].sort((a, b) => b.km - a.km);
+    standings.forEach(({ team, km, tokens, status }, index) => {
+      const row = teams.get(team);
+      row.cells[0].textContent = index + 1;
+      row.querySelector('.distance-run').textContent = km.toFixed(1) + ' km';
+      row.querySelector('.tokens').textContent = tokens;
+      row.querySelector('.state').textContent = status;
+      board.append(row);
     });
     explanation.textContent = phase.text;
-    announcement.textContent = `${button.textContent}, ${phase.time}. Last Lap leads with ${phase.distances[0]}. `;
+    announcement.textContent = `${button.textContent}, ${phase.time}. `;
   });
 }

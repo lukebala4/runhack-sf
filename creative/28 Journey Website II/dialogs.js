@@ -9,15 +9,9 @@ function openDialog(dialog){
   closeDialogs();
   dialog.showModal();
   syncClip();
-  if (dialog.id==='player'){
-    const film=dialog.querySelector('video');
-    film.muted=true;
-    film.play().catch(()=>{});
-  }
 }
 for(const dialog of document.querySelectorAll('dialog')){
   dialog.addEventListener('close',()=>{
-    if(dialog.id==='player')dialog.querySelector('video').pause();
     syncClip();
   });
   dialog.querySelector('[data-close]').onclick=()=>dialog.close();
