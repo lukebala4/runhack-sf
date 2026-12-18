@@ -35,6 +35,13 @@ fs.mkdirSync(OUT, { recursive: true });
 const used = new Set(['assets/licenses/react-bits-LICENSE.txt']);
 const asset = (p) => { const clean = decodeURIComponent(p); used.add(clean); return p; };
 
+function versioned(name, root = OUT) {
+  const bytes = fs.readFileSync(path.join(root, name));
+  return name + '?v=' + createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+}
+// Icons are copied unchanged after the HTML is built. Hash their source bytes.
+const iconUrl = file => '/' + versioned(file, file.startsWith('assets/') ? '.' : SRC);
+
 for (const name of FILES) {
   let text = fs.readFileSync(path.join(SRC, name), 'utf8');
   // Assets move to the root in dist. Nested stylesheets need one more directory step than the pages.
@@ -47,7 +54,8 @@ for (const name of FILES) {
     if (m) asset('assets/' + m[0]);
   }
   if (name.endsWith('.html')) {
-    text = text.replace(/(<link\s+rel="(?:icon|apple-touch-icon)"\s+href=")(?!\/|https?:)/g, '$1/');
+    text = text.replace(/(<link\s+rel="(?:icon|apple-touch-icon)"\s+href=")\/?([\w./-]+)(?:\?[^"]*)?"/g,
+      (_, prefix, file) => prefix + iconUrl(file) + '"');
   }
   if (name === 'sign-up.html') text = text.replaceAll('./#waitlist', '/#waitlist');
   if (ARTICLE_PAGES.includes(name)) {
@@ -92,7 +100,7 @@ for (const name of FILES) {
           name: 'The Running Hackathon',
           alternateName: 'Running Hackathon',
           url: `${SITE}/`,
-          logo: `${SITE}/favicon-192x192.png`,
+          logo: SITE + iconUrl('favicon-192x192.png'),
           email: 'runninghackathon@gmail.com',
         },
       ],
@@ -123,7 +131,6 @@ function bundleStyles(name) {
     return 'url(' + quote + path.posix.join(dir, url) + quote + ')';
   });
 }
-const versioned = name => name + '?v=' + createHash('sha256').update(built(name)).digest('hex').slice(0, 12);
 const styles = /<link rel="stylesheet" href="([^"]+\.css)">/g;
 const home = built('index.html');
 // Keep one menu across the three pages. The standalone article sources retain
