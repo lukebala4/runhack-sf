@@ -1,8 +1,4 @@
 .tour-ui .opening .cover-join{min-height:44px}
-@media(max-width:369px){
- .tour-ui #waitlist .enter-email button{gap:5px;padding-inline:10px;font-size:14px}
- .tour-ui #waitlist .enter-email button .arr{display:block;width:1.12em}
-}
 
 /* The outer SVG keeps its compass direction. Only the drawing inside it moves. */
 svg.arr{overflow:visible;pointer-events:none}
@@ -29,9 +25,11 @@ svg.arr{overflow:visible;pointer-events:none}
   :is(a,button):active > .arr .pointer-arrow path{transition-duration:.08s}
 }
 
+@media(min-width:481px){
 .tour-ui #waitlist .enter-email:focus-within{
   box-shadow:0 0 12px #93cfffad,0 0 26px #478aff8c;
 }
 @media(prefers-reduced-motion:no-preference){
   .tour-ui #waitlist .enter-email{transition:box-shadow .2s}
+}
 }

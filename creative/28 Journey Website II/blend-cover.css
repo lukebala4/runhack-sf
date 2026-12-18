@@ -1,4 +1,4 @@
-main [id]{scroll-margin-top:calc(68px + env(safe-area-inset-top))}
+main [id]{scroll-margin-top:calc(var(--nav-height) + 16px)}
 main{
   --chapter-top:clamp(52px,7vw,112px);
   --gallery-gap:clamp(32px,4vw,72px);
@@ -91,18 +91,18 @@ main .photo-reel header{display:flex;align-items:center;gap:clamp(12px,1.75vw,36
 @media(max-width:760px){
  main .photo-reel{--frame-height:min(85vw,57svh)}
  main .photo-reel header{gap:4px}
- .photo-reel header button{width:38px}
+ .photo-reel header svg{width:76%}
  .photo-reel .h{font-size:clamp(27px,7.6vw,44px)}
  .frame-number{font-size:13px;margin-right:6px}
 }
 @media(max-width:435px){
  .photo-reel .h{font-size:clamp(25px,6.8vw,30px);text-wrap:balance}
- .photo-reel header button{width:40px}
- .photo-reel header svg{width:77%}
+ .photo-reel header svg{width:70%}
 }
 @media(max-width:370px){
  .photo-reel .h{font-size:min(6.4vw,25px)}
  .frame-number{font-size:12px;margin-right:0}
+ main .photo-reel header{gap:2px}
 }
 @media (orientation:portrait),(max-width:740px) and (min-height:561px){
  .tour-ui .sky .peek[data-for]{width:100%;height:61%;mask-image:linear-gradient(#000 58%,transparent)}

@@ -6,12 +6,20 @@ const reduced = matchMedia('(prefers-reduced-motion:reduce)');
 const hero = byId('film'), cover = one('.opening'), menu=byId('directory'), picture=byId('picture');
 const where = one('.where');
 
+// Touch navigation goes straight to the race. Only load alternate photos for previews.
+function loadPreview(img) {
+  if (!img.hasAttribute('src')) img.src=img.dataset.src;
+}
+if (matchMedia('(any-hover:hover)').matches) all('.sky .peek').forEach(loadPreview);
 function preview(link){
   const city=link?.hash.slice(1);
   if (city===cover.dataset.peek) return;
   if (city) cover.dataset.peek=city;
   else delete cover.dataset.peek;
-  all('.peek').forEach(img=>img.classList.toggle('on',img.dataset.for===city));
+  all('.peek').forEach(img=>{
+    if(img.dataset.for===city) loadPreview(img);
+    img.classList.toggle('on',img.dataset.for===city);
+  });
   all('.names a').forEach(a=>a.classList.toggle('selected',a===link));
 }
 // A mouse can hover even when the page is in a narrow side panel.
@@ -61,11 +69,19 @@ picture.addEventListener('keydown',e=>{
     e.preventDefault();showPhoto(index+(e.key==='ArrowRight'?1:-1));
   }
 });
+// Only a deliberate, one-finger horizontal swipe changes the photograph.
 let start;
-picture.addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true});
+picture.addEventListener('touchstart',e=>{
+  start=e.touches.length===1 && !e.target.closest('button') ? e.touches[0] : null;
+},{passive:true});
+picture.addEventListener('touchcancel',()=>{start=null},{passive:true});
 picture.addEventListener('touchend',e=>{
-  const dx=e.changedTouches[0].clientX-start;
-  if(Math.abs(dx)>50)showPhoto(index+(dx<0?1:-1));
+  if(!start)return;
+  const touch=e.changedTouches[0],dx=touch.clientX-start.clientX,dy=touch.clientY-start.clientY;
+  start=null;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy) && !(window.visualViewport?.scale>1)){
+    showPhoto(index+(dx<0?1:-1));
+  }
 },{passive:true});
 
 // The awards photos use the same swipe and keyboard controls as both city reels.
@@ -105,7 +121,7 @@ function closeNavigation(){
 all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   if(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || a.dataset.open)return;
   closeNavigation();
-  if(!a.closest('.names,.menu-main,.finish,.partnership,.intro,.brand,.photo-link,.closing-actions,.race-answers'))return;
+  if(!a.closest('.film-next,.names,.menu-main,.finish,.partnership,.intro,.brand,.photo-link,.closing-actions,.race-answers'))return;
   const dest=byId(a.hash.slice(1));
   if(!dest)return;
   e.preventDefault();

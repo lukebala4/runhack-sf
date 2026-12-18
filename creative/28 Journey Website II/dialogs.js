@@ -52,6 +52,29 @@ document.querySelectorAll('[data-open]:not([data-open=directory])').forEach(btn=
   };
   let pending;
 
+  // iOS can resize and pan the visible area independently of the page.
+  const viewport = window.visualViewport;
+  function fitKeyboard() {
+    if (!dialog.open || viewport?.scale > 1) return;
+    const typing = document.activeElement === email;
+    const covered = typing && viewport && viewport.height < innerHeight - 100;
+    dialog.toggleAttribute('data-keyboard', !!covered);
+    if (covered) {
+      dialog.style.setProperty('--visible-top', (viewport.offsetTop + 6) + 'px');
+      dialog.style.setProperty('--visible-height', (viewport.height - 12) + 'px');
+    }
+    if (!typing) return;
+    const box = dialog.getBoundingClientRect();
+    const row = email.parentElement.getBoundingClientRect();
+    if (row.bottom > box.bottom - 10) dialog.scrollTop += row.bottom - box.bottom + 10;
+    else if (row.top < box.top + 10) dialog.scrollTop += row.top - box.top - 10;
+  }
+  email.addEventListener('focus', fitKeyboard);
+  viewport?.addEventListener('resize', fitKeyboard);
+  viewport?.addEventListener('scroll', () => {
+    if (dialog.hasAttribute('data-keyboard')) fitKeyboard();
+  });
+
   if (navigator.share) invite.querySelector('#invite-hint').textContent = 'Choose how to share the race link.';
 
   function busy(value) {
@@ -136,6 +159,7 @@ document.querySelectorAll('[data-open]:not([data-open=directory])').forEach(btn=
     form.reset();
     form.hidden = false;
     invite.hidden = fallback.hidden = true;
+    dialog.removeAttribute('data-keyboard');
     delete dialog.dataset.entry;
     [first.textContent, second.textContent, summary.textContent] = intro;
     dialog.scrollTop = 0;

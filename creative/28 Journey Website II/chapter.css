@@ -28,7 +28,7 @@
 .entry-photo[data-entry=company] img {object-position:64% 68%}
 .entry-photo::after {
   content:"";z-index:-1;
-  background:linear-gradient(0deg,var(--blue),#1311d1bc 18%,#1311d122 48%,transparent 70%);
+  background:linear-gradient(0deg,var(--blue),#1311d1cb 22%,#1311d122 48%,transparent 70%);
 }
 .entry-label {display:grid;gap:.45em;font-size:clamp(.9rem,1.45vw,1.4rem)}
 .entry-label strong {font:800 clamp(2rem,4.6vw,5rem)/1 var(--display-face);letter-spacing:-.018em}
@@ -48,12 +48,11 @@
 @media(max-width:760px){
   .entry-photo{padding:clamp(10px,3vw,18px);min-height:clamp(213px,60vw,320px)}
   .entry-photo[data-entry=company] img{object-position:70% center}
-  .entry-photo::after{background:linear-gradient(0deg,var(--blue),#1311d1cb 23%,transparent 56%)}
   .entry-icon{position:absolute;top:10px;right:10px}
-  .entry-label{font-size:clamp(12px,3.45vw,17px);gap:7px}
+  .entry-label{font-size:clamp(14px,3.6vw,17px);gap:5px}
   .entry-label strong{font-size:clamp(23px,6.7vw,40px)}
 }
-@media(max-width:355px){
+@media(max-width:368px){
   .entry-label{min-height:59px;align-content:start;text-wrap:balance}
   .entry-label>span{max-width:15ch}
   .entry-label strong{font-size:6.8vw}

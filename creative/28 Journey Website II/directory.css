@@ -14,18 +14,22 @@
  .mast .city-short{display:inline}
 }
 .tour-ui .menu-art img[data-city="barcelona"]{object-position:50% 19%}
-@media (max-width:450px){
- .tour-ui .actions,.tour-ui .menu-top{font-size:13px}
- .tour-ui .actions{gap:clamp(9px,3.3vw,15px)}
- .tour-ui .actions button[data-open="waitlist"]{gap:4px}
-}
-@media(max-width:389px){
+@media(max-width:550px){
+ .tour-ui :is(.mast,.menu-top){padding-inline:max(4vw,env(safe-area-inset-left)) max(4vw - 10px,env(safe-area-inset-right))}
+ .tour-ui .actions{gap:clamp(9px,3.5vw,18px);font-size:clamp(13px,3.75vw,16px)}
+ .tour-ui .mast [data-open="waitlist"]{background:var(--paper);color:var(--blue);border-radius:8px;padding-inline:clamp(9px,3vw,16px);letter-spacing:-.02em}
  .tour-ui .actions .arr{display:none}
- .tour-ui .mast [data-open="directory"],.tour-ui .menu-top [data-close]{min-width:0;gap:.48em}
+ .tour-ui :is(.mast [data-open="directory"],.menu-top [data-close]){justify-content:center;min-width:44px}
+ .tour-ui :is(.mast [data-open="directory"],.menu-top [data-close]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .tour-ui :is(.burger,.menu-top .cross){width:22px;height:2px}
+ .tour-ui :is(.burger,.menu-top .cross)::before,.tour-ui :is(.burger,.menu-top .cross)::after{height:2px}
+ .tour-ui .burger::before{transform:translateY(-7px)}
+ .tour-ui .burger::after{transform:translateY(7px)}
+ .tour-ui .mast :is(a,button):active{opacity:.78}
 }
 @media(max-width:359px){
  .tour-ui .brand img{width:52px}
- .tour-ui .actions{font-size:12px;gap:9px}
+ .tour-ui .actions{gap:9px}
 }
 /* Open in place, keeping Close under the same pointer as Menu. */
 .tour-ui #directory{
@@ -43,8 +47,7 @@
   font:530 clamp(16px,1.24vw,21px)/1.2 var(--text-face);letter-spacing:-.016em;
 }
 .menu-next{padding:9px 0 clamp(20px,1.7vw,30px)}
-.menu-next p{font-size:.94em;color:#c2cce6}
-.menu-next time{color:#fff}
+.menu-next p{font-size:.94em;color:#fff}
 #directory .menu-next h2{
   font:800 clamp(54px,5.05vw,90px)/1 var(--display-face);
   letter-spacing:-.02em;margin:.12em 0 .32em;
@@ -97,6 +100,7 @@
  .menu-actions button{padding-inline:.76em;gap:.45em}
 }
 @media(max-width:660px){
+  .tour-ui #directory{height:100dvh}
   #directory .menu-main{
     --pad:clamp(16px,5vw,27px);grid-template-columns:minmax(0,1fr);
     padding:6px var(--pad) 13px;isolation:isolate;
@@ -114,7 +118,6 @@
     background:linear-gradient(90deg,#1311d190,transparent 90%),linear-gradient(0deg,var(--blue),#1311d180 52%,transparent 97%);
   }
   #directory .menu-next h2{font-size:clamp(40px,12.8vw,64px);margin:.21em 0 .42em}
-  .menu-next p{color:white}
   .menu-actions{gap:15px;font-size:clamp(14px,4vw,17px)}
   .menu-actions button{padding-inline:.8em;gap:.5em}
   .menu-groups{column-gap:10px}
@@ -127,7 +130,7 @@
  .menu-groups h3{font-size:clamp(19px,6.2vw,21px)}
 }
 @media(max-height:530px) and (orientation:landscape) and (min-width:568px){
-  #directory .menu-main{padding:10px 20px 12px;grid-template-columns:1fr 1.05fr;gap:16px;align-items:center}
+  #directory .menu-main{padding:10px max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left));grid-template-columns:1fr 1.05fr;gap:16px;align-items:center}
   #directory .menu-art{display:none}
   #directory .menu-next{grid-area:1/1;margin:0;padding:10px 0;background:none}
   #directory .menu-next h2{font-size:clamp(36px,5vw,50px)}

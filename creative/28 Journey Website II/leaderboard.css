@@ -19,12 +19,12 @@
   margin-top: 3cqi;
   line-height: 1.2;
 }
-.standings .position{width:8%}
-.standings .team{width:20%}
-.standings .project{width:22%}
-.standings .distance-run{width:15%}
-.standings .tokens{width:20%}
-.standings .state{width:15%}
+.standings col.position{width:8%}
+.standings col.team{width:20%}
+.standings col.project{width:22%}
+.standings col.distance-run{width:15%}
+.standings col.tokens{width:20%}
+.standings col.state{width:15%}
 .standings td:is(.distance-run,.tokens){font-variant-numeric:tabular-nums}
 .standings :is(td,th){padding:0;text-align:left;vertical-align:middle}
 .standings thead tr,.standings tbody tr:not(:last-child){border-bottom:1px solid var(--line)}
@@ -37,15 +37,29 @@
 .standings tbody td.project{font-size:clamp(14px,2.5cqi,25px);font-weight:500;white-space:normal;padding-right:5px}
 .standings tbody tr:first-child td:first-child{color:var(--accent);font-weight:700}
 .standings tbody td:last-child{font-size:clamp(14px,2.59cqi,28px);font-weight:500}
+/* Keep every result in the same row and preserve the table's column headers. */
 @container (max-width:540px){
- .standings{padding-block:27px 14px}
- .standings .project{display:none}
- .standings .position{width:11%}
- .standings .team{width:28%}
- .standings .distance-run{width:20%}
- .standings .tokens{width:21%}
- .standings .state{width:20%}
- .standings tbody :is(td,th){font-size:clamp(12.5px,4.45cqi,18px);height:55px}
- .standings tbody td:last-child{font-size:clamp(12px,4cqi,16px)}
- .standings thead th,.standings tbody th span{font-size:clamp(11px,3.65cqi,14px)}
+ .standings{padding-block:20px 8px}
+ .standings table,.standings tbody{display:block}
+ .standings colgroup{display:none}
+ .standings thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .standings tbody tr{
+   display:grid;grid-template-columns:clamp(22px,8cqi,36px) minmax(0,1fr) auto;
+   grid-template-areas:"rank team distance" "rank team status" "rank build tokens";
+   gap:3px 5px;padding:12px 0;border-top:1px solid var(--line);border-bottom:0;
+ }
+ .standings tbody tr:not(:last-child){border-bottom:0}
+ .standings tbody :is(th,td){width:auto;height:auto;font-size:clamp(17px,4.8cqi,21px);line-height:1.18}
+ .standings tbody td:first-child{grid-area:rank;color:var(--subtle)}
+ .standings tbody th{grid-area:team}
+ .standings tbody th span{margin-top:3px}
+ .standings tbody td.distance-run{grid-area:distance;text-align:right}
+ .standings tbody td.state{grid-area:status;text-align:right}
+ .standings tbody td.project{grid-area:build;padding:0}
+ .standings tbody td.tokens{grid-area:tokens;text-align:right}
+ .standings tbody td.tokens::after{content:" tokens burned"}
+ .standings tbody th span,.standings tbody td:is(.state,.project,.tokens){
+   font-size:clamp(13px,4cqi,16px);font-weight:500;line-height:1.25;color:var(--subtle);
+ }
+ .standings tbody td.project{color:white}
 }
