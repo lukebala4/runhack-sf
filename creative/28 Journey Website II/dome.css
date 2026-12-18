@@ -1,0 +1,65 @@
+main .photo-reel.has-dome{
+  --dome-height:min(calc(100svh - var(--nav-height)),max(520px,56vw));
+  scroll-margin-top:var(--nav-height);padding:0;
+  margin-top:var(--gallery-gap);height:var(--dome-height);background:#090a0d;color:white;
+}
+.has-dome>header,.has-dome>.frames{display:none!important}
+.race-dome{position:relative;isolation:isolate;overflow:hidden;height:100%;width:100%;outline-offset:-5px;contain:layout paint}
+.race-dome:focus-visible{outline:3px solid white}
+.dome-stage{
+ position:absolute;inset:-9% 0 4%;display:grid;place-items:center;
+ perspective:calc(var(--radius)*2.05);perspective-origin:50% 50%;
+ touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab;
+}
+.dome-ball,.dome-column{position:absolute;width:0;height:0;top:50%;left:50%;transform-style:preserve-3d}
+.dome-ball{transform:translateZ(calc(-1 * var(--radius)));will-change:transform}
+.dome-column{pointer-events:none}
+.exposure{
+ --half-x:calc(var(--radius)*.152*var(--latitude));--half-y:calc(var(--radius)*.116);
+ position:absolute;inset:calc(0px - var(--half-y)) calc(0px - var(--half-x));
+ width:calc(2 * var(--half-x));height:calc(2 * var(--half-y));border-radius:clamp(7px,.9vw,20px);overflow:hidden;
+ pointer-events:auto;background:#18191d;backface-visibility:hidden;cursor:grab;
+}
+.exposure img{height:100%;width:100%;max-width:none;object-fit:cover;object-position:center 42%;display:block;transition:scale .55s cubic-bezier(.22,.7,.2,1);pointer-events:none}
+.exposure::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff1f}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .dome-stage:not(.grabbing) .exposure:hover img{scale:1.075}
+ .dome-stage:not(.grabbing) .exposure:hover::after{box-shadow:inset 0 0 0 2px #ffffffc9}
+}
+.dome-stage.grabbing,.dome-stage.grabbing .exposure{cursor:grabbing}
+.dome-stage.grabbing .exposure img{transition:none}
+
+.race-dome::after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(0deg,#07080a 0%,#07080ae6 7%,#07080a9c 17%,transparent 36%),radial-gradient(ellipse 72% 91% at 50% 44%,transparent 46%,#07080a5c 70%,#07080aee 100%)}
+.dome-caption{
+ position:absolute;inset:auto var(--m,5vw) clamp(22px,4svh,86px);z-index:2;pointer-events:none;
+ display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:12px;
+ font:600 clamp(15px,1.2vw,21px)/1.25 var(--text-face);color:white
+}
+.dome-caption h3{display:flex;gap:.14em;align-items:start;font:italic 800 clamp(62px,7.6vw,176px)/.97 var(--display-face);margin:0;color:white;letter-spacing:-.018em}
+.dome-caption h3 sup{font:700 .27em/1 var(--text-face);letter-spacing:-.03em;top:auto;margin-top:.36em}
+.dome-caption p{margin:.55em 0 0 .12em;font-size:1em;line-height:1.25}
+.dome-caption p span{display:none}
+.dome-dial{justify-self:center;text-align:center;font-size:.95em;margin-bottom:.25em}
+.dome-ticks{width:clamp(165px,18vw,340px);height:15px;position:relative;overflow:hidden;margin-top:13px;mask-image:linear-gradient(90deg,transparent,black 17% 83%,transparent)}
+.dome-ticks b{position:absolute;inset:0 -40px;background:linear-gradient(90deg,#ffffff8c 1px,transparent 1px) center/8px 7px repeat-x,linear-gradient(90deg,#ffffff99 1px,transparent 1px) center/40px 100% repeat-x;background-position-x:calc(50% + 4px),calc(50% + 20px)}
+.dome-ticks i{position:absolute;left:calc(50% - 1px);top:0;width:3px;height:15px;background:#fff}
+.dome-arrows{display:flex;justify-self:end;gap:.7em;pointer-events:auto}
+.photo-reel .dome-arrows button{
+ width:clamp(54px,5.1vw,92px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #ffffffa6;
+ background:#08091433;border-radius:50%;transition:background .17s,color .17s;
+}
+.photo-reel .dome-arrows button svg{width:50%;height:auto}
+.dome-arrows button:first-child svg{rotate:180deg}
+.photo-reel .dome-arrows button:hover,.photo-reel .dome-arrows button:focus-visible{color:#090a0d;background:white}
+@media(max-width:740px){
+ main .photo-reel.has-dome{--dome-height:min(88svh,153vw)}
+ .dome-caption{grid-template-columns:1fr auto;align-items:center;bottom:max(env(safe-area-inset-bottom),20px)}
+ .dome-caption h3{font-size:clamp(40px,12.6vw,76px)}
+ .dome-caption p{font-size:14px}
+ .dome-caption p span{display:inline}
+ .dome-arrows{gap:7px}
+ .photo-reel .dome-arrows button{width:clamp(44px,12vw,54px)}
+ .dome-dial{display:none}
+ .dome-stage{inset:-5% 0 5%}
+}
+@media(prefers-reduced-motion:reduce){.exposure img{transition:none}}

@@ -5,17 +5,27 @@
   display:grid;grid-template-rows:1fr auto;gap:3svh;background:var(--blue);color:var(--paper);
 }
 .race-scene,.race-scene::after,.race-scene img{position:absolute;inset:0;width:100%;height:100%}
-/* Fade the photograph into the house blue. All shadows stay inside the mask. */
-.race-scene{z-index:-1;left:auto;width:95%;mask-image:linear-gradient(90deg,transparent,#0008 13%,#000e 33%,black 46%)}
-.race-scene img{object-position:0 center}
+.race-scene{
+  --start:max(8vw,68vw - 64svh);
+  z-index:-1;left:var(--start);width:calc(100% - var(--start));
+  mask-image:linear-gradient(90deg,transparent,#0005 15%,#000e 36%,black 46%);
+}
+.race-scene img{object-position:left center}
 .race-scene::after{
   content:"";background:
-    linear-gradient(0deg,rgb(var(--blue-rgb) / 64%),rgb(var(--blue-rgb) / 32%) 9%,transparent 20%),
-    linear-gradient(180deg,#0008,transparent 20%),
-    linear-gradient(90deg,#0007 21%,transparent 48%);
+    linear-gradient(0deg,rgb(var(--blue-rgb)/.68),rgb(var(--blue-rgb)/.29) 10%,transparent 23%),
+    linear-gradient(180deg,rgb(var(--blue-rgb)/.84),rgb(var(--blue-rgb)/.63) 6%,transparent 18%),
+    linear-gradient(180deg,#0003,transparent 14%),
+    linear-gradient(90deg,rgb(var(--blue-rgb)/.48) 12%,transparent 46%);
 }
-@media(min-aspect-ratio:3/2){.race-scene img{transform:scale(1.08);transform-origin:left 38%}}
-@media(max-aspect-ratio:3/2){.race-scene img{object-position:21% center}}
+@media(min-aspect-ratio:1/1){
+  /* Reuse the landscape picture source for the soft edge behind the wordmark. */
+  .race-poster::before{
+    content:"";position:absolute;z-index:-2;inset:0;pointer-events:none;
+    background:url("../../assets/journey/mic-on-the-run-1920.webp") 0 55% / max(196vw,250svh) auto no-repeat;
+    mask-image:linear-gradient(90deg,transparent,#0005 25%,transparent 57%);opacity:.74;filter:blur(4px);
+  }
+}
 .race-invite{display:grid;justify-items:start;align-self:center;gap:clamp(16px,3.15svh,42px)}
 #race-title{width:min(48vw,79svh,990px);position:relative;margin-left:-.2vw}
 #race-title span{display:block;clip-path:inset(0 0 50%);filter:brightness(0) invert(1)}
@@ -119,9 +129,11 @@
 }
 @media(max-aspect-ratio:1/1){
   .race-poster{padding-top:35svh;gap:2svh;padding-bottom:max(3.5svh,env(safe-area-inset-bottom))}
-  .race-scene{width:100%;mask-image:linear-gradient(black 35%,#000b 52%,#0007 76%,#0002 100%)}
-  .race-scene img{object-position:center 38%}
-  .race-scene::after{background:linear-gradient(#000a,transparent 18% 31%,#0008 65%,#0005)}
+  .race-scene{height:96%;left:0;width:100%;mask-image:linear-gradient(black 30%,#000a 51%,#0004 80%,transparent 100%)}
+  .race-scene img{object-position:31% center}
+  .race-scene::after{
+    background:linear-gradient(180deg,rgb(var(--blue-rgb)/.89),rgb(var(--blue-rgb)/.69) 6%,transparent 15% 29%,rgb(var(--blue-rgb)/.48) 54%,transparent 92%);
+  }
   .race-invite{gap:clamp(14px,2.4svh,26px)}
   .start-line{font-size:clamp(28px,5vw,45px)}
   .race-pitch{width:min(100%,24em);margin-top:.35em;font-size:clamp(16px,3.72vw,19px)}
