@@ -1,4 +1,10 @@
-:root{color-scheme:only light;--nav-height:calc(60px + env(safe-area-inset-top))}
+/* London blue (#1311d1). All solid fills and photo tints use the same sRGB channels. */
+:root{
+  --blue-rgb:19 17 209;
+  --blue:rgb(var(--blue-rgb));
+  --nav-height:calc(60px + env(safe-area-inset-top));
+  color-scheme:only light;
+}
 @media(max-height:560px) and (orientation:landscape){:root{--nav-height:calc(50px + env(safe-area-inset-top))}}
 html:has(dialog[open]){overflow:hidden}
 @scope (.tour-ui){
@@ -9,7 +15,7 @@ html:has(dialog[open]){overflow:hidden}
   --motion:cubic-bezier(.22,.75,.14,1);
   --signal:#aec8ff;
   --nav-inset:env(safe-area-inset-top) max(clamp(16px,5vw,96px),env(safe-area-inset-right)) 0 max(clamp(16px,5vw,96px),env(safe-area-inset-left));
-  background:var(--blue); color:var(--paper); color-scheme:dark;
+  background:var(--blue); color:var(--paper);
   font:560 clamp(16px,1.35vw,24px)/1.32 var(--text-face);
   scroll-padding-top:var(--bar); -webkit-font-smoothing:antialiased;
 }
@@ -89,7 +95,7 @@ sup{display:inline-block;vertical-align:top;font:750 .196em/1 var(--text-face);l
 .sky .peek[data-for=london]{width:68%;object-position:50% 34%}
 .sky .peek[data-for=barcelona]{width:95%;object-position:50% 19%}
 .sky .peek[data-for=san-francisco]{width:66%;object-position:50% 38%}
-.future::before{content:"";position:absolute;inset:0;background:#2228ff;mix-blend-mode:color;opacity:0;transition:opacity .36s}
+.future::before{content:"";position:absolute;inset:0;background:var(--blue);mix-blend-mode:color;opacity:0;transition:opacity .36s}
 .opening[data-peek] .home-photo{opacity:0}
 .peek.on{opacity:1}
 .names{font-size:min(12.85vw,21svh);align-self:center;display:grid;justify-items:start;padding-bottom:.2em}
@@ -110,7 +116,7 @@ sup{display:inline-block;vertical-align:top;font:750 .196em/1 var(--text-face);l
 #london .name{font-size:min(22vw,38svh)}
 #barcelona .name{font-size:min(20vw,35svh)}
 .heading p{font-size:clamp(23px,2.8vw,60px);font-weight:700;letter-spacing:-.04em;margin-top:.48em}
-.future{background:#1212d8}
+.future{background:var(--blue)}
 .future .backdrop{mix-blend-mode:luminosity;opacity:.87;object-position:50% 34%}
 .future::before{z-index:-1;opacity:.87}
 .pause{width:48px;height:48px;display:grid;place-items:center}
