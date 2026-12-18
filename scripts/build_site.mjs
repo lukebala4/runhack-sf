@@ -17,11 +17,11 @@ const PUBLIC_PAGES = ['index.html', 'mechanics.html', 'blog.html'];
 const canonical = name => SITE + '/' + (name === 'index.html' ? '' : name);
 const FILES = [
   ...PUBLIC_PAGES, 'privacy.html', 'sign-up.html', 'type/lettering.css', 'site.css',
-  'blend.css', 'blend-cover.css', 'leaderboard.css', 'finish.css', 'globe.css',
+  'blend.css', 'blend-cover.css', 'leaderboard.css', 'finish.css',
   'invitation.css', 'relay.css', 'story.css', 'directory.css', 'chapter.css', 'edition.css', 'studies.css',
-  'site.js', 'dialogs.js', 'directory.js', 'chapters.js', 'globe.js', 'globe-land.js', 'mechanics.js',
+  'site.js', 'dialogs.js', 'directory.js', 'chapters.js', 'mechanics.js',
 ];
-const STATIC_FILES = ['atlas.svg', 'type/run-hack-display.woff2', 'type/run-hack-display-italic.woff2', 'favicon.ico', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png'];
+const STATIC_FILES = ['type/run-hack-display.woff2', 'type/run-hack-display-italic.woff2', 'favicon.ico', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png'];
 
 const fail = (why) => { console.error('build_site: ' + why); process.exit(1); };
 if (!fs.existsSync(path.join(SRC, 'index.html'))) fail(`run me from the repository root (no ${SRC}/index.html here)`);
@@ -113,7 +113,7 @@ function withNavigation(name) {
   const label = name === 'mechanics.html' ? 'Rules &amp; judging' : 'Race stories';
   const nav = [mast, dialog, waitlist].join('\n')
     .replace('<span class="where" hidden></span>', `<span class="where">${label}</span>`)
-    .replaceAll('href="#cities"', 'href="./"')
+    .replaceAll('href="#film"', 'href="./"')
     .replaceAll('href="#', 'href="./#')
     .replaceAll(`href="${name}#`, 'href="#')
     .replaceAll('href="mechanics.html"', name === 'mechanics.html' ? 'href="#relay"' : 'href="mechanics.html"');
@@ -123,11 +123,9 @@ const links = [...home.matchAll(styles)];
 if (!links.length) fail('no homepage stylesheets found');
 // Keep the existing cascade, including the scoped cover and footer styles.
 fs.writeFileSync(output('home.css'), links.map(m => bundleStyles(m[1])).join('\n'));
-const land = versioned('globe-land.js');
-fs.writeFileSync(output('globe.js'), built('globe.js').replace("'./globe-land.js'", "'./" + land + "'"));
 const bundledHome = home.replace(styles, (tag, name, offset) => offset === links[0].index
-  ? '<link rel="stylesheet" href="home.css">\n<link rel="modulepreload" href="globe-land.js">' : '');
-// Version the final CSS and JS after all source paths and globe imports have been rewritten.
+  ? '<link rel="stylesheet" href="home.css">' : '');
+// Version the final CSS and JS after rewriting source paths and bundling styles.
 const localResource = /(<(?:link|script)\b[^>]*?\s(?:href|src)="\/?)([\w./-]+\.(?:css|js))(?:\?[^"]*)?"/g;
 for (const name of PUBLIC_PAGES) {
   const page = name === 'index.html' ? bundledHome : withNavigation(name);

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#070a1d">
+  <meta name="theme-color" content="#1311d1">
   <title>Relay rules and judging | Running Hackathon San Francisco</title>
   <meta name="description" content="How teams of three build software by voice in a relay, how handovers work and how the San Francisco finalists and winners are chosen.">
   <meta name="robots" content="noindex">
@@ -36,7 +36,7 @@
   <header class="sitebar">
     <a href="./" class="wordmark" aria-label="Running Hackathon home"><img src="../../assets/catalogue/running-hackathon-wordmark-float-t.svg" alt="Running Hackathon" width="125" height="46"></a>
     <a href="blog.html">Race stories</a>
-    <a href="./#waitlist" class="lit">SF waitlist <span aria-hidden="true">↗</span></a>
+    <a href="./#waitlist" class="lit">Join the SF waitlist <span aria-hidden="true">↗</span></a>
   </header>
   <main id="content">
     <header class="splash">
@@ -86,16 +86,15 @@
           <h3 class="standings-label" id="sample-title">Example race <span id="clock">1 hour in</span></h3>
           <table aria-labelledby="sample-title" aria-describedby="explain">
             <caption class="sr">Four fictional teams ranked by distance, with company and independent teams together.</caption>
-            <colgroup><col class="position"><col class="team"><col class="project"><col class="distance-run"><col class="state"></colgroup>
-            <thead><tr><th scope="col">Rank</th><th scope="col">Team</th><th class="project" scope="col">Build</th><th scope="col">Distance</th><th scope="col">Status</th></tr></thead>
+            <colgroup><col class="position"><col class="team"><col class="project"><col class="distance-run"><col class="tokens"><col class="state"></colgroup>
+            <thead><tr><th scope="col">Rank</th><th scope="col">Team</th><th class="project" scope="col">Build</th><th scope="col">Distance</th><th scope="col">Tokens burned</th><th scope="col">Status</th></tr></thead>
             <tbody>
-              <tr><td>1</td><th scope="row">Last Lap<span>Independent</span></th><td class="project">Pace predictor</td><td>10.0 km</td><td class="running">Running</td></tr>
-              <tr><td>2</td><th scope="row">Outpost<span>Company</span></th><td class="project">AI run coach</td><td>9.2 km</td><td class="running">Running</td></tr>
-              <tr><td>3</td><th scope="row">Switchyard<span>Company</span></th><td class="project">Voice browser</td><td>8.8 km</td><td class="running">Running</td></tr>
-              <tr><td>4</td><th scope="row">False Start<span>Independent</span></th><td class="project">Hill finder</td><td>8.4 km</td><td>Handover</td></tr>
+              <tr data-team="last-lap"><td>1</td><th scope="row">Last Lap <span>Independent</span></th><td class="project">Pace predictor</td><td class="distance-run">10.0 km</td><td class="tokens">126,400</td><td class="state">Running</td></tr>
+              <tr data-team="outpost"><td>2</td><th scope="row">Outpost <span>Company</span></th><td class="project">AI run coach</td><td class="distance-run">9.2 km</td><td class="tokens">98,200</td><td class="state">Running</td></tr>
+              <tr data-team="switchyard"><td>3</td><th scope="row">Switchyard <span>Company</span></th><td class="project">Voice browser</td><td class="distance-run">8.8 km</td><td class="tokens">143,800</td><td class="state">Running</td></tr>
+              <tr data-team="false-start"><td>4</td><th scope="row">False Start <span>Independent</span></th><td class="project">Hill finder</td><td class="distance-run">8.4 km</td><td class="tokens">87,600</td><td class="state">Handover</td></tr>
             </tbody>
           </table>
-          <p class="lap-note">Each lap counts for 400 m.</p>
         </div>
       </div>
       <a class="judging-link" href="#judging">How judging works <span aria-hidden="true">↓</span></a>

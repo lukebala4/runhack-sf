@@ -1,13 +1,15 @@
+:root{--nav-height:calc(60px + env(safe-area-inset-top))}
+@media(max-width:740px),(max-height:560px){:root{--nav-height:calc(50px + env(safe-area-inset-top))}}
+html:has(dialog[open]){overflow:hidden}
 @scope (.tour-ui){
 /* Keep the site's own fonts, race footage and photography. */
 :scope {
-  --ink:#050610; --paper:#f8f8f3; --blue:#1311d1; --rule:1px solid #ffffff45;
+  --ink:#050610; --paper:#f8f8f3; --rule:1px solid #ffffff45;
   --edge:4.6vw; --bar:clamp(78px,7vw,110px); --space:clamp(82px,10vw,190px);
   --motion:cubic-bezier(.22,.75,.14,1);
   --signal:#aec8ff;
-  --nav-y:max(10px,env(safe-area-inset-top)); --nav-height:52px;
-  --nav-width:min(100% - 20px,clamp(700px,64%,1120px)); --nav-inset:0 7px 0 21px;
-  background:var(--ink); color:var(--paper); color-scheme:dark;
+  --nav-inset:env(safe-area-inset-top) max(clamp(16px,5vw,96px),env(safe-area-inset-right)) 0 max(clamp(16px,5vw,96px),env(safe-area-inset-left));
+  background:var(--blue); color:var(--paper); color-scheme:dark;
   font:560 clamp(16px,1.35vw,24px)/1.32 var(--text-face);
   scroll-padding-top:var(--bar); -webkit-font-smoothing:antialiased;
 }
@@ -44,25 +46,16 @@ sup{display:inline-block;vertical-align:top;font:750 .196em/1 var(--text-face);l
 .mast,.menu-top,.actions,.intro,.bottom,.rail,footer{display:flex;align-items:center;justify-content:space-between}
 /* Menu and Close share a baseline, including on phones with a notch. */
 .mast,.menu-top{padding:var(--nav-inset);height:var(--nav-height);flex:none;font-weight:660}
-.mast,#directory{position:fixed;inset:var(--nav-y) 0 auto;margin:0 auto;background:var(--night);border-radius:28px}
-.mast{z-index:10;width:var(--nav-width);background:#0c1023ef;box-shadow:0 3px 14px #03082024}
-.mast.solid{background:linear-gradient(110deg,#142775,#152c9d 56%,#102067);box-shadow:inset 0 0 0 1px #b4cbff50,0 3px 14px #0d185b22}
+.mast,#directory{position:fixed;inset:0 0 auto;width:100%;margin:0;background:var(--blue);border-radius:0}
+.mast{z-index:10}
 .brand{display:flex;align-items:center;min-height:44px;flex:none}
 .brand img{filter:brightness(0) invert(1);width:73px;height:auto}
 .actions{gap:clamp(16px,2vw,32px)}
 .actions button,.menu-top button{letter-spacing:.005em;text-transform:inherit}
 .actions button:first-child{gap:.42em}
 .actions .arr{width:1em;rotate:-39deg}
-.mast [data-open="directory"],.menu-top [data-close]{
-  position:relative;min-height:44px;justify-content:space-between;border-radius:30px;
-  width:clamp(94px,15vw,194px);padding-inline:clamp(13px,1.5vw,22px);
-}
-.mast [data-open="directory"]::before,.menu-top [data-close]::before{
-  content:"";position:absolute;inset:4px 0;border:1px solid #afc8ffab;border-radius:inherit;
-  background:linear-gradient(135deg,#6089ff20,#7298ff08);
-}
-:is(.mast [data-open="directory"],.menu-top [data-close]):is(:hover,:focus-visible)::before{border-color:white;background:#9dbdff24}
-.mast .actions>:is(a,[data-open="waitlist"]):is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.26em}
+.mast [data-open="directory"],.menu-top [data-close]{gap:.75em;justify-content:flex-end;min-width:5em}
+.mast .actions>:is(a,button):is(:hover,:focus-visible),.menu-top button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.26em}
 :is(.mast,.menu-top) :focus-visible{outline-offset:-2px}
 :is(.mast,.menu-top) .brand:focus-visible{outline:none}
 .brand:focus-visible img{outline:2px solid white;outline-offset:3px;border-radius:3px}
@@ -77,7 +70,6 @@ sup{display:inline-block;vertical-align:top;font:750 .196em/1 var(--text-face);l
 .cross::after{transform:rotate(-45deg)}
 .where{display:flex;align-items:center;min-height:44px;font-weight:600;white-space:nowrap;text-transform:none;font-size:13px}
 @media(max-width:740px){
-  :scope{--nav-height:46px;--nav-inset:0 6px 0 13px}
   .brand img{width:61px}
   .actions{gap:clamp(10px,3.5vw,18px)}
 }
@@ -89,10 +81,10 @@ sup{display:inline-block;vertical-align:top;font:750 .196em/1 var(--text-face);l
 .opening,.edition{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;overflow:clip;padding:var(--bar) var(--edge) clamp(26px,3.1vw,62px)}
 .sky,.sky img,.backdrop,.opening::after,.edition::after{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
 .sky,.backdrop{z-index:-2}
-.sky{background:#03040c;isolation:isolate;overflow:hidden}
+.sky{background:var(--blue);isolation:isolate;overflow:hidden}
 .sky img{width:82%;left:auto;object-position:49% 47%;mask-image:linear-gradient(to right,transparent,#000 49%)}
-.sky .home-photo{filter:contrast(1.08)}
-.opening::after,.edition::after{content:"";z-index:-1;background:linear-gradient(180deg,rgba(2,3,13,.48),transparent 24%,transparent 48%,rgba(3,4,14,.27) 65%,#03040af7 104%),linear-gradient(90deg,#04051085,transparent 85%)}
+.sky .home-photo{transition:opacity .28s var(--motion)}
+.opening::after,.edition::after{content:"";z-index:-1}
 .peek{opacity:0;transition:opacity .3s}
 .sky .peek[data-for=london]{width:68%;object-position:50% 34%}
 .sky .peek[data-for=barcelona]{width:95%;object-position:50% 19%}
@@ -101,16 +93,14 @@ sup{display:inline-block;vertical-align:top;font:750 .196em/1 var(--text-face);l
 .opening[data-peek] .home-photo{opacity:0}
 .peek.on{opacity:1}
 .names{font-size:min(12.85vw,21svh);align-self:center;display:grid;justify-items:start;padding-bottom:.2em}
-.names a{position:relative;padding-right:.9em}
+.names a{position:relative}
 .name{line-height:.842;display:block;width:max-content;white-space:nowrap;margin-left:-.025em;transition:transform .49s var(--motion),opacity .3s}
 .stamp{position:absolute;left:0;top:50%;transform:translate(-.45em,-40%);opacity:0;transition:opacity .23s,transform .42s var(--motion);font-size:clamp(15px,1.42vw,28px);font-weight:700;line-height:1.1;letter-spacing:-.025em;white-space:nowrap}
-.stamp>span{display:block}
-.next-note .arr{width:1.36em}
-.next-note{display:flex;align-items:center;gap:.6em;position:absolute;top:calc(100% + .65em);left:0;font-size:clamp(17px,1.65vw,32px);font-weight:680;letter-spacing:-.03em;white-space:pre;transition:opacity .25s}
-.opening[data-peek] .next-note{opacity:0}
 .opening[data-peek] a:not(.selected) .name{opacity:.5}
-.names .selected .name{transform:translateX(max(128px,10.8vw))}
-.names .selected .stamp{opacity:1;transform:translate(0,-40%)}
+@media(min-width:741px) and (min-height:561px) and (orientation:landscape){
+ .names .selected .name{transform:translateX(max(128px,10.8vw))}
+ .names .selected .stamp{opacity:1;transform:translate(0,-40%)}
+}
 .intro{align-items:end;gap:1em}
 .intro p{font-weight:600;line-height:1.18;font-size:clamp(18px,1.77vw,40px);letter-spacing:-.025em}
 .intro .text-link{font-size:clamp(17px,1.5vw,32px);min-height:1.5em}
@@ -214,25 +204,16 @@ cite{display:block;font-size:1rem;font-style:normal;margin-top:1.3em;letter-spac
 footer{border-top:var(--rule);padding:2em var(--edge);gap:2.3em;justify-content:start;font-size:.93em}
 footer a:nth-last-child(2){margin-left:auto}
 /* Put utilities one action away from every point on the tour. */
-:scope:has(dialog[open]){overflow:hidden}
 dialog{margin:auto;background:var(--ink);color:var(--paper);width:100%;max-width:none;max-height:100dvh;overscroll-behavior:contain}
 dialog::backdrop{background:#000c}
 .cinema{height:100dvh}
-#directory{
-  width:calc(100% - 20px);max-height:calc(100dvh - var(--nav-y) - 10px);background-color:rgba(11,12,21,.92);
-  --spread-x:max(0px, (100vw - min(100vw - 20px,clamp(680px,64vw,1120px)))/2 - 10px);
-}
-#directory::backdrop{background:#02031242}
-:scope:has(#directory[open]){scrollbar-gutter:stable}
 :scope:has(#directory[open]) .mast{visibility:hidden}
 #directory[open]{display:flex;flex-direction:column;animation:unfold .38s var(--motion)}
-.menu-top{position:sticky;top:0;z-index:1;animation:widen .38s var(--motion);background:linear-gradient(var(--ink),transparent)}
-#directory[open] .menu-main{animation:reveal-menu .25s .08s both}
+.menu-top{position:sticky;top:0;z-index:1;background:var(--blue)}
 @keyframes unfold{
-  from{clip-path:inset(0 var(--spread-x) calc(100% - var(--nav-height)) round 26px)}
-  to{clip-path:inset(0 round 22px)}
+  from{clip-path:inset(0 0 calc(100% - var(--nav-height)))}
+  to{clip-path:inset(0)}
 }
-@keyframes widen{from{margin-inline:var(--spread-x)}to{margin-inline:0}}
 @keyframes reveal-menu{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
 .menu-main{display:grid;grid-template-columns:1.37fr 1fr;align-items:center;padding:4vw var(--edge);column-gap:4vw;margin-block:auto}
 .menu-cities{display:grid}
@@ -272,15 +253,10 @@ dialog::backdrop{background:#000c}
  :scope{--edge:5vw;--bar:76px;--space:76px}
  .opening{padding-bottom:max(24px,4svh);grid-template-rows:1fr auto;gap:4svh}
  .sky img{width:100%;height:60%;object-position:50% 44%;mask-image:linear-gradient(#000 55%,transparent 100%)}
- .opening::after{background:linear-gradient(#0005,transparent 20%,#05061020 30%,#050610ab 52%,#050610 64%)}
  .names{align-self:end;font-size:min(16.35vw,10.5svh);gap:.21em;padding-bottom:0}
  .names a{padding:0;width:100%}
- .next-note{display:none}
- .names .stamp{opacity:1;position:static;display:flex;font-size:clamp(13px,1.72svh,18px);font-weight:620;gap:.6em;transform:none;margin-top:.5em}
- .names .stamp>span+span{display:flex;align-items:center;gap:.6em}
- .names .stamp>span+span::before{content:"";width:.25em;height:.25em;background:currentColor;border-radius:50%}
- .stamp::after{content:"→";margin-left:.15em}
- .names .selected .name{transform:none}
+ .names .stamp{opacity:1;position:static;display:block;font-size:clamp(13px,1.72svh,18px);font-weight:620;transform:none;margin-top:.5em}
+ .stamp::after{content:"→";margin-left:.6em}
  .intro{display:block}
  .intro p{font-size:clamp(17px,2.2svh,26px)}
  .intro .text-link{margin-top:.62em;min-height:40px}
@@ -319,7 +295,6 @@ dialog::backdrop{background:#000c}
  .map sup{align-self:center;transform:translateY(-1em)}
  footer{display:grid;grid-template-columns:1fr 1fr;gap:1.5em 1em}
  footer a:nth-last-child(2){margin:0}
- #directory{--spread-x:0px;height:calc(100dvh - var(--nav-y) - 10px)}
  .menu-main{grid-template-columns:1fr;gap:5svh;padding-top:2svh}
  .menu-cities a{font-size:min(12vw,10svh);padding-block:.3em}
  .menu-cities span{font-size:clamp(13px,3.15vw,17px)}
@@ -350,7 +325,6 @@ dialog::backdrop{background:#000c}
  .intro{display:flex}
  .intro p,.intro .text-link{font-size:15px}
  .sky img{width:75%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 55%)}
- .opening::after{background:linear-gradient(0deg,#0009,transparent)}
  .heading{padding-bottom:6svh}
  #london .name,#barcelona .name{font-size:30svh}
  .menu-art{display:none}

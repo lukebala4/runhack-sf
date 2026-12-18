@@ -26,6 +26,6 @@ python3 scripts/export_creative_workspace.py --source '/path/to/Runninghack SF P
 
 Review and commit the resulting `creative/` changes, then push `main`. Publishing does not synchronise edits back to the local planning collection.
 
-The London film streams from its existing public Vercel Blob URL, so continued playback depends on that external host. It has no supplied accurate caption track.
+The homepage plays the full London film from `assets/journey/london-overview.mp4`, a 1080p copy of the 91-second event film. The build copies it to `dist/` for local playback. It has no supplied accurate caption track.
 
 Geist and the supplied PostHog licence notices are retained in `assets/licenses/`. Sponsor marks and the official Devin mascot belong to their respective owners. The supplied mockup records the adapted PostHog running mascot as not approved for public use and does not establish SF sponsorship agreements. Publishing this copy does not resolve those permissions. Other artwork includes generated or edited images; no new artwork was generated for this deployment. No blanket licence is granted over third-party artwork.

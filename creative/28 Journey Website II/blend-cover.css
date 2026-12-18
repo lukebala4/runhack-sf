@@ -1,7 +1,12 @@
-html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 main [id]{scroll-margin-top:calc(68px + env(safe-area-inset-top))}
-main{--chapter-top:calc(clamp(84px,7.5vw,116px) + env(safe-area-inset-top))}
-main > :is(#london,#barcelona,#san-francisco,#impact,#join){scroll-margin-top:0}
+main{
+  --chapter-top:clamp(52px,7vw,112px);
+  --gallery-gap:clamp(32px,4vw,72px);
+  --heading-gap:clamp(16px,2vw,32px);
+  --anchor-clearance:calc(var(--nav-height) + 22px);
+}
+/* Include the existing section padding when landing below the fixed masthead. */
+main > :is(#london,#barcelona,#san-francisco,#impact){scroll-margin-top:max(0px, var(--anchor-clearance) - var(--chapter-top))}
 main .london,main .barcelona-intro,main .sf-heading{padding-top:var(--chapter-top)}
 .tour-ui .sky .peek[data-for=london]{object-position:14% 38%;mask-image:linear-gradient(to right,transparent,#000 36%)}
 /* Keep the runner's face in view in both Barcelona previews. */
@@ -11,45 +16,56 @@ main .barcelona :is(.photo,.film-b){background-color:var(--panel)}
 /* In Barcelona the film itself is the play/pause target. */
 #barcelona-film .film-pause{
   inset:0;width:100%;height:100%;background:transparent;border-radius:0;
+  justify-content:flex-end;align-items:flex-end;color:#fff;padding:0 27px 26px 0;
 }
-#barcelona-film .film-pause i,#barcelona-film .film-pause::after{display:none}
+#barcelona-film .film-pause::after{
+  inset:auto 12px 12px auto;width:44px;height:44px;border-radius:50%;
+  background:var(--blue);border:1px solid #fff9;
+}
+#barcelona-film .film-pause i{z-index:1;height:16px;width:4px}
+#barcelona-film .film-pause[aria-pressed="true"]{padding-right:26px}
+#barcelona-film .film-pause[aria-pressed="true"] i:first-child{border-width:8px 0 8px 13px}
+@media (hover:hover) and (pointer:fine){
+  #barcelona-film .film-pause[aria-pressed="false"]:not(:hover,:focus-visible){opacity:0}
+}
 #barcelona-film .film-pause:focus-visible{outline-offset:-5px;box-shadow:none}
 main .barcelona .gitlog{color:#4a4947}
-main .barcelona-intro h2{font-size:min(var(--section-title),10.5vw)}
-#barcelona-heading>span{display:inline-block}
+main :is(.section-heading,.barcelona-intro) h2{font-size:min(var(--section-title),10.5vw)}
+:is(#london-heading,#barcelona-heading)>span{display:inline-block}
 main .barcelona-quote{margin-top:.5em}
 main [tabindex="-1"]:focus,.opening:focus{outline:0}
-.tour-ui .opening{background:#060716;padding:clamp(82px,11svh,150px) var(--m) 3vw;min-height:100svh}
-.tour-ui .sky .home-photo{width:92%;object-position:45% center;mask-image:linear-gradient(to right,transparent,#000 44%)}
-.tour-ui .opening::after{background:linear-gradient(0deg,#050612b0,transparent 32%,transparent 86%,#03040a40),linear-gradient(90deg,#0506129e,transparent 68%)}
+.tour-ui .opening{background:var(--blue);padding:clamp(82px,11svh,150px) var(--m) 3vw;min-height:100svh}
+.tour-ui .sky .home-photo{width:72%;object-position:46% center;mask-image:linear-gradient(to right,transparent 7%,#000 46%)}
+.tour-ui .opening::after{background:linear-gradient(0deg,var(--blue),transparent 23%)}
 .title-group{align-self:center}
 .home-mark{width:clamp(160px,21vw,36svh);margin-bottom:clamp(14px,2.8svh,48px)}
 .home-mark img{width:100%;height:auto;filter:brightness(0) invert(1)}
-.tour-ui .names{font-size:min(9.55vw,15.3svh);padding-bottom:.3em}
-.tour-ui .next-note{display:none}
+.tour-ui .names{font-size:min(8.75vw,15.3svh);padding-bottom:.3em}
 .tour-ui .names a:last-child .stamp{
-  opacity:1;top:calc(100% + .65em);display:flex;gap:.5em;align-items:center;transform:none;
+  opacity:1;top:calc(100% + .65em);transform:none;
 }
-.tour-ui .names a:last-child .stamp>span+span::before{content:none}
 .tour-ui .opening[data-peek] .names a:last-child:not(.selected) .stamp{opacity:.5}
-.tour-ui .names a:last-child.selected .stamp{top:50%;display:block;transform:translateY(-40%)}
+@media(min-width:741px) and (min-height:561px) and (orientation:landscape){
+ .tour-ui .names a:last-child.selected .stamp{top:50%;transform:translateY(-40%)}
+ .tour-ui .names a:last-child.selected time{display:block}
+}
 .tour-ui .intro{padding-top:2.5rem;align-items:center}
 .tour-ui .intro .text-link{font:800 clamp(24px,2.3vw,42px)/1 var(--display-face);letter-spacing:0;gap:.36em}
 .tour-ui .intro .text-link .arr{width:1em}
-.tour-ui .cover-join{display:flex;align-items:center;gap:.35em;font:italic 800 clamp(30px,4.2vw,80px)/1 var(--display-face);letter-spacing:-.012em}
+.tour-ui .cover-join{display:flex;align-items:center;gap:.35em;font:italic 800 min(7.6vw,11.8svh)/1 var(--display-face);letter-spacing:-.012em}
 .cover-join span{text-decoration:underline .055em;text-underline-offset:.13em}
 .tour-ui .cover-join .arr{width:1.03em}
-.london .section-heading,.barcelona-intro{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.london .section-heading,.barcelona-intro{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding-bottom:var(--heading-gap)}
 .barcelona-quote{flex-basis:100%}
 main h2 sup{display:inline-block;vertical-align:top;margin:.5em 0 0 .34em;font:750 .31em/1 var(--text-face);letter-spacing:-.04em}
-.photo-link{border:0;cursor:pointer;background:none;padding:.6em 0;color:inherit;font:670 clamp(16px,1.4vw,24px)/1 var(--text-face)}
+.photo-link{display:inline-flex;align-items:center;min-height:44px;border:0;cursor:pointer;background:none;padding:.4em 0;color:inherit;font:670 clamp(16px,1.4vw,24px)/1 var(--text-face)}
 :is(.london,.barcelona) .photo-link{color:var(--blue)}
 .photo-link{text-decoration:none}
 .photo-link:hover{text-decoration:underline;text-underline-offset:.17em}
 
 /* The same gesture and picture scale on the paper and cobalt chapters. */
-main .photo-reel{scroll-margin-top:0;padding-top:var(--chapter-top);--frame-height:clamp(290px,min(34vw,60svh),660px)}
-main .photo-reel header{display:flex;align-items:center;gap:clamp(12px,1.75vw,36px);margin:0 var(--m) clamp(22px,2.4vw,46px)}
+main .photo-reel{scroll-margin-top:max(0px, var(--anchor-clearance) - var(--gallery-gap));padding-top:var(--gallery-gap);--frame-height:clamp(290px,min(34vw,60svh),660px)}
+main .photo-reel header{display:flex;align-items:center;gap:clamp(12px,1.75vw,36px);margin:0 var(--m) var(--heading-gap)}
 .photo-reel .h{font-size:var(--section-title);line-height:1;letter-spacing:-.012em;font-feature-settings:"ss01" 1}
 .frame-number{margin-left:auto;white-space:nowrap;font:600 clamp(15px,1.35vw,23px)/1 var(--text-face);font-variant-numeric:tabular-nums}
 .photo-reel button{border:0;background:none;padding:0;color:inherit;flex:none;cursor:pointer}
@@ -74,7 +90,7 @@ main .photo-reel header{display:flex;align-items:center;gap:clamp(12px,1.75vw,36
 .barcelona .photo-reel{padding-bottom:clamp(44px,6vw,96px)}
 @media(max-width:760px){
  main .photo-reel{--frame-height:min(85vw,57svh)}
- main .photo-reel header{gap:4px;margin-bottom:18px}
+ main .photo-reel header{gap:4px}
  .photo-reel header button{width:38px}
  .photo-reel .h{font-size:clamp(27px,7.6vw,44px)}
  .frame-number{font-size:13px;margin-right:6px}
@@ -85,22 +101,27 @@ main .photo-reel header{display:flex;align-items:center;gap:clamp(12px,1.75vw,36
  .photo-reel header svg{width:77%}
 }
 @media(max-width:370px){
- .photo-reel .h{max-width:6.7em}
+ .photo-reel .h{font-size:min(6.4vw,25px)}
  .frame-number{font-size:12px;margin-right:0}
 }
+@media (orientation:portrait),(max-width:740px) and (min-height:561px){
+ .tour-ui .sky .peek[data-for]{width:100%;height:61%;mask-image:linear-gradient(#000 58%,transparent)}
+ .tour-ui .sky .peek[data-for=london]{object-position:38% 38%}
+}
 @media (orientation:portrait),(max-width:740px){
- .tour-ui .opening{padding:76px var(--m) max(25px,4svh);gap:2.3svh}
+ .tour-ui .opening{padding:var(--nav-height) var(--m) max(25px,4svh);gap:1.6svh}
  .title-group{align-self:end}
- .tour-ui .sky .home-photo{width:100%;height:56%;object-position:50% 42%;mask-image:linear-gradient(#000 52%,transparent)}
- .tour-ui .opening::after{background:linear-gradient(#02031040,transparent 19%,#02041055 36%,#060716 55%)}
+ .tour-ui .sky .home-photo{width:100%;height:61%;object-position:50% 42%;mask-image:linear-gradient(#000 58%,transparent)}
+ .tour-ui .opening::after{background:none}
  .home-mark{width:min(42vw,22svh);margin-bottom:2.55svh}
- .tour-ui .names{font-size:min(14.9vw,9.45svh);padding:0;gap:1.7svh}
- .tour-ui .names a:last-child .stamp{display:flex;position:static;transform:none}
+ .tour-ui .names{font-size:min(14.9vw,8.65svh);padding:0;gap:1.4svh}
+ .tour-ui .names a:last-child .stamp{position:static}
  .tour-ui .intro{display:flex;padding:0}
  .tour-ui .intro .text-link{margin-top:0;font-size:21px}
- .tour-ui .cover-join{font-size:clamp(26px,7.65vw,42px)}
+ .tour-ui .cover-join{font-size:min(12.5vw,82px)}
 }
 @media(max-height:560px) and (orientation:landscape){
+ .tour-ui .cover-join{font-size:min(7.6vw,11.8svh)}
  .tour-ui .opening{padding-top:66px;padding-bottom:14px;gap:5px}
  .tour-ui .title-group{align-self:center}
  .home-mark{width:30svh;margin-bottom:2svh}
@@ -108,5 +129,5 @@ main .photo-reel header{display:flex;align-items:center;gap:clamp(12px,1.75vw,36
  .tour-ui .names a:last-child .stamp{display:none}
  .tour-ui .intro{padding:0}
  .tour-ui .sky .home-photo{width:83%;height:100%;mask-image:linear-gradient(to right,transparent,#000 44%)}
- .tour-ui .opening::after{background:linear-gradient(90deg,#0506129e,transparent 68%)}
+ .tour-ui .opening::after{background:linear-gradient(0deg,var(--blue),transparent 26%)}
 }

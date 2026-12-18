@@ -35,9 +35,33 @@
     }, arrived);
   } else arrived();
 
-  // films: fetched when near, playing only while on screen, with a pause button
-  const tall = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
   const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+  // The full film has native playback controls. Respect a manual pause when returning to it.
+  const hero = document.querySelector('#film video');
+  let visible = !io, active = false, resume = !quiet;
+  function syncHero() {
+    const showing = visible && !document.hidden && !document.querySelector('dialog[open]');
+    if (active === showing) return;
+    active = showing;
+    if (active) {
+      if (resume) hero.play().catch(() => {}); // The browser may require a tap.
+    } else {
+      resume = !hero.paused;
+      hero.pause();
+    }
+  }
+  if (io) {
+    new IntersectionObserver(entries => {
+      visible = entries[entries.length - 1].intersectionRatio >= .35;
+      syncHero();
+    }, { threshold: .35 }).observe(hero);
+  }
+  document.addEventListener('visibilitychange', syncHero);
+  document.addEventListener('dialog-change', syncHero);
+  syncHero();
+
+  // The Barcelona preview uses a short loop with a separate pause button.
+  const tall = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
   for (const fig of document.querySelectorAll('.film')) {
     const v = fig.querySelector('video.loop'), btn = fig.querySelector('.film-pause');
     if (!v) continue;
@@ -60,4 +84,8 @@
     sync();
   }
 
+  // the highlighter on the press clipping is drawn once
+  const clip = document.querySelector('.clip');
+  if (clip && io) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { clip.classList.add('seen'); o.disconnect(); } }, { threshold: 0.6 }).observe(clip);
+  else if (clip) clip.classList.add('seen');
 })();
