@@ -2,7 +2,7 @@ const films = [
   {
     id: 'london', city: 'London', edition: '01', date: '29 August 2026',
     uploadDate: '2026-12-18', seconds: 91, width: 1920, height: 1080,
-    description: 'Watch 32 teams race around a wet track in Stratford. Only the runner on the track could talk to the AI building their software.'
+    description: 'Watch 32 teams race around a wet track by the Olympic Stadium. Only the runner on the track could talk to the AI building their software.'
   },
   {
     id: 'barcelona', city: 'Barcelona', edition: '02', date: '24 September 2026',
