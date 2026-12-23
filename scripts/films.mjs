@@ -1,12 +1,13 @@
+// uploadDate is when each MP4 first went live on this site, in UTC.
 const films = [
   {
     id: 'london', city: 'London', edition: '01', date: '29 August 2026',
-    uploadDate: '2026-12-18', seconds: 91, width: 1920, height: 1080,
+    uploadDate: '2026-12-18T01:03:46Z', seconds: 91, width: 1920, height: 1080,
     description: 'Watch 32 teams race around a wet track by the Olympic Stadium. Only the runner on the track could talk to the AI building their software.'
   },
   {
     id: 'barcelona', city: 'Barcelona', edition: '02', date: '24 September 2026',
-    uploadDate: '2026-12-23', seconds: 64, width: 720, height: 1280,
+    uploadDate: '2026-12-23T00:26:46Z', seconds: 64, width: 720, height: 1280,
     description: 'Follow the runners along the Barcelona seafront as they build apps by voice, then head back to Claude Community House for the demos.'
   },
 ];
@@ -14,6 +15,9 @@ const films = [
 export function filmPages(site) {
   return Object.fromEntries(films.map(film => {
     const { id, city, seconds, description, uploadDate, width, height } = film;
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(uploadDate) || !Number.isFinite(Date.parse(uploadDate))) {
+      throw new Error(`Include a full UTC uploadDate for the ${city} film (YYYY-MM-DDTHH:mm:ssZ)`);
+    }
     const other = films.find(item => item !== film);
     const file = id + '-film.html';
     const url = site + '/' + file;

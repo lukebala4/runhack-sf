@@ -230,6 +230,7 @@ const entries = PUBLIC_PAGES.map(name => {
       <video:description>${film.video.description}</video:description>
       <video:content_loc>${film.video.contentUrl}</video:content_loc>
       <video:duration>${film.seconds}</video:duration>
+      <video:publication_date>${film.video.uploadDate}</video:publication_date>
     </video:video>` : '';
   return `  <url>\n    <loc>${canonical(name)}</loc>${lastmod}${video}\n  </url>`;
 });
