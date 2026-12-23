@@ -68,31 +68,57 @@
   </div>
   <div class="poster-floor">
     <a class="film-next" aria-label="Explore the races" href="#cities"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 2v19m-8-8 8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Explore the races</a>
-    <div class="film-control">
-      <a class="film-watch" href="../../assets/journey/london-overview.mp4" data-open="london-film" aria-haspopup="dialog" aria-controls="london-film">
-        <span class="film-still-preview" aria-hidden="true">
-          <video muted playsinline preload="none" data-src="../../assets/journey/london-film-preview.mp4"></video>
-          <svg viewBox="0 0 64 64" width="60" height="60" fill="white">
-            <circle cx="32" cy="32" r="25"/>
-            <path fill="var(--blue)" d="M26 22v20l17-10Z"/>
-          </svg>
-        </span>
-        Watch the London film
-      </a>
-      <time class="film-time" datetime="PT1M31S">1:31</time>
-      <div class="chapter-rail">
-        <input type="range" min="0" max="90" value="0" aria-label="London film start time" aria-valuetext="0:00">
+    <nav class="race-films" aria-label="Watch the race films">
+      <div class="film-control">
+        <a class="film-watch" href="london-film.html" data-open="london-film" aria-haspopup="dialog" aria-controls="london-film" aria-label="Watch the London film">
+          <span class="film-still-preview" aria-hidden="true">
+            <video muted playsinline preload="none" data-src="../../assets/journey/london-film-preview.mp4"></video>
+            <svg viewBox="0 0 64 64" width="60" height="60" fill="white">
+              <circle cx="32" cy="32" r="25"/>
+              <path fill="var(--blue)" d="M26 22v20l17-10Z"/>
+            </svg>
+          </span>
+          <span class="film-verb">Watch the </span>London<span class="film-verb"> film</span>
+        </a>
+        <time class="film-time" datetime="PT1M31S">1:31</time>
+        <div class="chapter-rail">
+          <input type="range" min="0" max="90" value="0" aria-label="London film start time" aria-valuetext="0:00">
+        </div>
       </div>
-    </div>
+      <div class="film-control">
+        <a class="film-watch" href="barcelona-film.html" data-open="barcelona-cinema" aria-haspopup="dialog" aria-controls="barcelona-cinema" aria-label="Watch the Barcelona film">
+          <span class="film-still-preview" aria-hidden="true">
+            <video muted playsinline preload="none" data-src="../../assets/journey/barcelona-film-preview.mp4"></video>
+            <svg viewBox="0 0 64 64" width="60" height="60" fill="white">
+              <circle cx="32" cy="32" r="25"/>
+              <path fill="var(--blue)" d="M26 22v20l17-10Z"/>
+            </svg>
+          </span>
+          <span class="film-verb">Watch the </span>Barcelona<span class="film-verb"> film</span>
+        </a>
+        <time class="film-time" datetime="PT1M4S">1:04</time>
+        <div class="chapter-rail">
+          <input type="range" min="0" max="63" value="0" aria-label="Barcelona film start time" aria-valuetext="0:00">
+        </div>
+      </div>
+    </nav>
   </div>
 </section>
 
-<dialog class="cinema" id="london-film" aria-label="London event film">
+<dialog class="cinema race-film" id="london-film" aria-label="London event film">
+  <a href="london-film.html">London film <span aria-hidden="true">↗</span></a>
   <button type="button" data-close autofocus>Close <i class="cross" aria-hidden="true"></i></button>
   <video controls playsinline preload="none" aria-label="Running Hackathon London, August 2026">
     <source media="(max-width: 740px), (max-height: 540px) and (pointer: coarse)" src="../../assets/journey/london-overview-mobile.mp4" type="video/mp4">
     <source src="../../assets/journey/london-overview.mp4" type="video/mp4">
     <a href="../../assets/journey/london-overview.mp4">Watch the London film</a>
+  </video>
+</dialog>
+<dialog class="cinema race-film" id="barcelona-cinema" aria-label="Barcelona event film">
+  <a href="barcelona-film.html">Barcelona film <span aria-hidden="true">↗</span></a>
+  <button type="button" data-close autofocus>Close <i class="cross" aria-hidden="true"></i></button>
+  <video controls playsinline preload="none" aria-label="Running Hackathon Barcelona, September 2026" src="../../assets/journey/barcelona-overview.mp4">
+    <a href="../../assets/journey/barcelona-overview.mp4">Watch the Barcelona film</a>
   </video>
 </dialog>
 <section id="cities" data-nav="">
@@ -170,7 +196,7 @@
       <div class="pass-card" aria-hidden="true">
         <img class="pass-front" src="../../assets/journey/pass/front.webp" alt="" width="768" height="1080" loading="lazy" draggable="false">
         <img class="pass-back" src="../../assets/journey/pass/back.webp" alt="" width="768" height="1080" loading="lazy" draggable="false">
-        <i class="pass-ring"></i><i class="pass-ring"></i>
+        <i class="pass-ring"></i>
       </div>
       <img class="strap-texture" hidden src="../../assets/journey/pass/strap.webp" width="665" height="142" alt="" loading="lazy">
     </div>

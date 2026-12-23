@@ -22,6 +22,7 @@ for(const dialog of document.querySelectorAll('dialog')){
   });
 }
 document.querySelectorAll('[data-open]:not([data-open=directory])').forEach(btn=>btn.onclick=e=>{
+  if (btn.matches('a') && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
   e.preventDefault();
   const dialog=document.getElementById(btn.dataset.open);
   if (btn.dataset.entry==='independent') {

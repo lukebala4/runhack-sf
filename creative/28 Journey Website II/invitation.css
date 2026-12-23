@@ -33,23 +33,37 @@
   position:absolute;left:50%;top:50%;translate:-50% -50%;
   transform-style:preserve-3d;touch-action:none;cursor:grab;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
-  border-radius:6% / 4.3%;box-shadow:10px 20px 28px #02072f40,2px 3px 6px #02072f1c;
+  border-radius:3.4% / 2.4%;box-shadow:10px 20px 28px #02072f40,2px 3px 6px #02072f1c;
 }
 .pass-stage.moving .pass-card{will-change:transform}
 .pass-stage.held .pass-card{cursor:grabbing}
 .pass-card img{
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
-  border-radius:inherit;object-fit:fill;background:var(--blue);
-  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  border-radius:inherit;object-fit:fill;background:var(--blue);box-shadow:0 0 0 1px #17234a3d,1px 2px 3px #1016343b;
 }
-.pass-front{transform:translateZ(1px)}
-.pass-back{transform:rotateY(180deg) translateZ(1px)}
-.pass-ring,.pass-ring::after{position:absolute;display:block;pointer-events:none;backface-visibility:hidden}
-.pass-ring{left:39%;width:22%;top:4%;height:3.2%;background:#d8d9de;box-shadow:inset 0 1px 3px #0006;border-radius:40px;transform:translateZ(1.5px)}
-.pass-ring + .pass-ring{transform:rotateY(180deg) translateZ(1.5px)}
+.pass-card.reverse{--pass-face:180deg}
+.pass-card.reverse .pass-front,.pass-card:not(.reverse) .pass-back{visibility:hidden}
+.pass-card img,.pass-card::after,.pass-ring{
+  transform:rotateY(var(--pass-face,0deg)) translateZ(1px);
+}
+.pass-card::after,.pass-ring,.pass-ring::after{
+  content:"";position:absolute;pointer-events:none;
+}
+.pass-card::after{
+  inset:-6.6% -2.5% -1.8%;border-radius:4.6% / 3.1%;border:1px solid #ffffffd6;
+  box-shadow:0 0 0 1px #27304b42,inset 1px 1px 1px #fff,inset -1px -1px 1px #30395066,
+    inset 0 0 0 3px #cad3e242,inset 0 0 0 4px #fff8,1px 2px 4px #191d3440;
+  background:
+    linear-gradient(121deg,#fff1 10%,#fff4 27%,#ffffff09 27.3%,#fff0 30%,#ffffff14 30.4%,transparent 35%,transparent 69%,#fff1 78%,#fff0 78.3%) var(--pass-glint,50%) 0 / 200% 100% no-repeat,
+    linear-gradient(#a1adc840 4%,#fff2 5.4%,#7f8aa333 6.1%,transparent 6.4%);
+}
+.pass-ring{
+  z-index:1;left:38.25%;width:23.5%;top:-4.75%;height:2.2%;border-radius:40px;
+  background:#cbd0da;box-shadow:inset 0 1.4px 2px #13172c80,0 1px 1px white;
+}
 .pass-ring::after{
-  content:"";height:329%;width:33%;left:33%;bottom:16%;border:clamp(2px,.27vw,5px) solid #767681;
-  border-radius:50%;box-shadow:1px 1px 2px #0004,inset 1px 1px 1px #fff9;
+  inset:auto 0 14%;height:523%;background:url('../../assets/journey/pass/clasp.svg') center/100% 100% no-repeat;
+  filter:drop-shadow(1px 2px 1px #17213b47);
 }
 #waitlist .jump .pass-flip,#waitlist .jump .pass-hint{
   position:absolute;z-index:1;bottom:14px;font:650 14px/1 var(--text-face);color:var(--blue);

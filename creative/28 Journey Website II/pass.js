@@ -1,8 +1,7 @@
 'use strict';
 
 // The Running Hackathon pass uses the React Bits Lanyard constraint solver
-// (David Haz, licence in assets/licenses/react-bits-LICENSE.txt). The moving
-// faces are compositor layers. Only the narrow fabric ribbon needs painting.
+// (David Haz, licence in assets/licenses/react-bits-LICENSE.txt).
 (() => {
 const dialog = document.getElementById('waitlist');
 const stage = dialog?.querySelector('.pass-stage');
@@ -16,11 +15,11 @@ const reduced = matchMedia('(prefers-reduced-motion:reduce)');
 const small = matchMedia('(max-width:740px)');
 const JOINTS = 4, NODE_WEIGHT = 20, MAX_STEP = 1 / 960, ITERATIONS = 2;
 const BEVEL = .007, THICKNESS = .018;
-const layout = {width:1.6, height:2.25, hangY:1.165};
+const layout = {width:1.6, height:2.25, hangY:1.40};
 const physics = {
   gravity:47.2, hold:175.49, stiffness:1888, spring:44.93, bandDamping:37.53,
   linearDrag:1.18, angularDrag:2.01, air:.15, broadside:.5, spinAir:.03,
-  nodeDrag:2, nodeAir:.2, twist:78, twistDamping:8, grip:40, gripDamping:6
+  nodeDrag:2, nodeAir:.2, twist:58, twistDamping:6, grip:40, gripDamping:6
 };
 
 // Small, reusable vectors keep per-step allocations out of the animation.
@@ -185,7 +184,7 @@ const placeHanging = (sim, layout, intro) => {
     nodes[i].y -= intro ? sim.rest * .99 : sim.rest;
   }
   body.quaternion.identity();
-  if (intro) body.quaternion.set(0, 0, Math.sin(.07), Math.cos(.07));
+  if (intro) body.quaternion.set(.035,-.14,.07,1).normalize();
   body.hang.set(0, layout.hangY, 0);
   const offset = scratch.a.copy(body.hang).applyQuaternion(body.quaternion);
   body.position.copy(nodes[JOINTS]).sub(offset);
@@ -326,15 +325,7 @@ function drawRibbon() {
     points[i].x = width/2+v.x*k;
     points[i].y = height/2-v.y*k;
   }
-  const hang = points[JOINTS];
   const widthAtCard = .3384 * unit * distance/(distance-sim.nodes[JOINTS].z);
-  const tip = points[JOINTS-1];
-  const tilt = Math.atan2(hang.y-tip.y,hang.x-tip.x);
-  const jaw = .179*unit;
-  // Pull the free end into the metal clamp.
-  const endX=hang.x, endY=hang.y;
-  hang.x-=Math.cos(tilt)*jaw;
-  hang.y-=Math.sin(tilt)*jaw;
   const printed = texture.naturalWidth && texture.complete;
   const uWidth = texture.naturalWidth || 665;
   const texels = (texture.naturalHeight||142)/widthAtCard;
@@ -368,24 +359,16 @@ function drawRibbon() {
     }
     along+=len;
   }
-  ctx.setTransform(scale,0,0,scale,endX*scale,endY*scale);
-  ctx.rotate(tilt-Math.PI/2);
-  const w=Math.max(3,widthAtCard*1.12*Math.abs(Math.cos(sim.twist)));
-  const h=.144*unit;
-  const metal=ctx.createLinearGradient(0,-jaw,0,-jaw+h);
-  metal.addColorStop(0,'#545565');metal.addColorStop(.1,'#bababf');
-  metal.addColorStop(.18,'#81818d');metal.addColorStop(.86,'#737483');metal.addColorStop(1,'#414351');
-  ctx.fillStyle=metal;
-  ctx.beginPath();
-  if(ctx.roundRect)ctx.roundRect(-w/2,-jaw,w,h,Math.min(w*.14,h*.21));
-  else ctx.rect(-w/2,-jaw,w,h);
-  ctx.fill();
 }
 
 function render() {
   const p=body.position, q=body.quaternion;
   const angle=2*Math.acos(Math.min(1,Math.max(-1,q.w)));
   card.style.transform='translate3d('+p.x*unit+'px,'+(-p.y*unit)+'px,'+p.z*unit+'px) rotate3d('+(-q.x)+','+q.y+','+(-q.z)+','+angle+'rad)';
+  normal.set(0,0,1).applyQuaternion(q);
+  card.classList.toggle('reverse', normal.dot(point.subVectors(camera,p))<0);
+  const light = scratch.a.set(1,.6,0).applyQuaternion(q);
+  card.style.setProperty('--pass-glint', Math.round(50+55*light.z+25*p.x)+'%');
   drawRibbon();
 }
 
@@ -446,10 +429,10 @@ function sync() {
   if(!reduced.matches)wake();
 }
 
-function flip() {
+function flip(side = 1) {
   if(!active||sim.grab)return;
-  const direction=sim.turn>0?-1:1;
-  sim.turn=sim.turn===0?Math.PI:0;
+  const direction=sim.turn===0?side:-Math.sign(sim.turn);
+  sim.turn=sim.turn===0?direction*Math.PI:0;
   if(reduced.matches) {
     sim.twist=sim.twistRaw=sim.turn;
     body.quaternion.set(0,Math.sin(sim.turn/2),0,Math.cos(sim.turn/2));
@@ -457,7 +440,7 @@ function flip() {
     render();
     return;
   }
-  body.angular.addScaledVector(normal.set(0,1,0).applyQuaternion(body.quaternion),14*direction);
+  body.angular.addScaledVector(normal.set(0,1,0).applyQuaternion(body.quaternion),11*direction);
   wake();
 }
 function aim(e) {
@@ -483,7 +466,7 @@ card.addEventListener('pointerdown',e=>{
   hint.classList.add('used');
   stage.classList.add('held');
   e.preventDefault();
-  wake();
+  if(!reduced.matches)wake();
 });
 card.addEventListener('pointermove',e=>{
   if(!press || press.id!==e.pointerId || !sim.grab)return;
@@ -494,13 +477,14 @@ card.addEventListener('pointermove',e=>{
 function release(e) {
   if(!press || press.id!==e.pointerId)return;
   const tap=e.type==='pointerup' && !press.moved && performance.now()-press.time<470;
+  const side=sim.grab?.local.x<0?-1:1;
   sim.grab=press=null;
   stage.classList.remove('held');
-  if(tap)flip();
+  if(tap)flip(side);
   else wake();
 }
 for(const name of ['pointerup','pointercancel','lostpointercapture'])card.addEventListener(name,release);
-dialog.querySelector('.pass-flip').addEventListener('click',flip);
+dialog.querySelector('.pass-flip').addEventListener('click',()=>flip());
 texture.addEventListener('load',()=>{if(active)drawRibbon()});
 
 // Keep the art out of the homepage's critical path. The card and form work

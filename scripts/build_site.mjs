@@ -8,18 +8,20 @@ import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { filmPages } from './films.mjs';
 
 const SRC = 'creative/28 Journey Website II';
 const OUT = 'dist';
 const SITE = 'https://www.runninghackathon.com';
 const PAGES_HOST = 'https://lukebala4.github.io/runhack-sf/';
 const ARTICLE_LABELS = { 'mechanics.html': 'Rules & judging', 'blog.html': 'Race stories' };
-const ARTICLE_PAGES = Object.keys(ARTICLE_LABELS);
+const FILMS = filmPages(SITE);
+const ARTICLE_PAGES = [...Object.keys(ARTICLE_LABELS), ...Object.keys(FILMS)];
 const PUBLIC_PAGES = ['index.html', ...ARTICLE_PAGES];
 const canonical = name => SITE + '/' + (name === 'index.html' ? '' : name);
 const FILES = [
   ...PUBLIC_PAGES, 'privacy.html', 'sign-up.html', 'type/lettering.css', 'site.css',
-  'blend.css', 'blend-cover.css', 'leaderboard.css', 'finish.css',
+  'blend.css', 'blend-cover.css', 'leaderboard.css', 'finish.css', 'film.css',
   'invitation.css', 'relay.css', 'story.css', 'directory.css', 'chapter.css', 'edition.css', 'studies.css',
   'site.js', 'dialogs.js', 'directory.js', 'chapters.js', 'mechanics.js', 'pass.js', 'dome.css',
 ];
@@ -43,7 +45,7 @@ function versioned(name, root = OUT) {
 const iconUrl = file => '/' + versioned(file, file.startsWith('assets/') ? '.' : SRC);
 
 for (const name of FILES) {
-  let text = fs.readFileSync(path.join(SRC, name), 'utf8');
+  let text = FILMS[name]?.html ?? fs.readFileSync(path.join(SRC, name), 'utf8');
   // Assets move to the root in dist. Nested stylesheets need one more directory step than the pages.
   const directory = path.posix.dirname(name);
   text = text.replace(/(?:\.\.\/)+(assets\/[A-Za-z0-9_\-./%]+)/g, (_, p) => path.posix.relative(directory, asset(p)));
@@ -58,7 +60,7 @@ for (const name of FILES) {
       (_, prefix, file) => prefix + iconUrl(file) + '"');
   }
   if (name === 'sign-up.html') text = text.replaceAll('./#waitlist', '/#waitlist');
-  if (ARTICLE_PAGES.includes(name)) {
+  if (ARTICLE_LABELS[name]) {
     const trail = {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -182,6 +184,8 @@ for (const name of PUBLIC_PAGES) {
 }
 
 for (const name of STATIC_FILES) fs.copyFileSync(path.join(SRC, name), path.join(OUT, name));
+// Search engines still fetch the previous site's SVG icon URL.
+fs.copyFileSync('assets/catalogue/running-hackathon-logo-float-t.svg', output('icon.svg'));
 
 // Copy Vercel Serverless Functions (e.g. api/waitlist.mjs) so `vercel deploy dist` deploys them alongside the site.
 if (fs.existsSync('api')) {
@@ -214,14 +218,24 @@ fs.writeFileSync(
 );
 // Use the last content commit, never the build date. Omit the date outside a Git checkout.
 const entries = PUBLIC_PAGES.map(name => {
-  const lastEdit = spawnSync('git', ['log', '-1', '--format=%cs', '--', path.join(SRC, name)], { encoding: 'utf8' });
+  const source = FILMS[name] ? 'scripts/films.mjs' : path.join(SRC, name);
+  const lastEdit = spawnSync('git', ['log', '-1', '--format=%cs', '--', source], { encoding: 'utf8' });
   const date = lastEdit.stdout?.trim();
   const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `\n    <lastmod>${date}</lastmod>` : '';
-  return `  <url>\n    <loc>${canonical(name)}</loc>${lastmod}\n  </url>`;
+  const film = FILMS[name];
+  const video = film ? `
+    <video:video>
+      <video:thumbnail_loc>${film.video.thumbnailUrl}</video:thumbnail_loc>
+      <video:title>${film.video.name}</video:title>
+      <video:description>${film.video.description}</video:description>
+      <video:content_loc>${film.video.contentUrl}</video:content_loc>
+      <video:duration>${film.seconds}</video:duration>
+    </video:video>` : '';
+  return `  <url>\n    <loc>${canonical(name)}</loc>${lastmod}${video}\n  </url>`;
 });
 fs.writeFileSync(
   path.join(OUT, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${entries.join('\n')}\n</urlset>\n`
 );
 
 console.log(`build_site: ${FILES.length + STATIC_FILES.length} site files and ${used.size} shared assets (${(bytes / 1048576).toFixed(1)} MB) written to ${OUT}/`);
